@@ -1,0 +1,38 @@
+{
+  "name": "GOGUEN_SMART_CONTRACTS_STENCIL",
+  "title": "Sovereign Logic of Goguen Plutus Validator",
+  "prompt": "Geometric stencil art of a mythical dragon compiling code. The dragon's body is composed of complex cryptographic line grids and Haskell logos. Fine stipple dot shading, sharp white lines on flat solid black background.",
+  "description": "Fragile smart contracts on other chains drain user funds daily, but side-effect-free functional programming compiles mathematical validation logic.\n\nThis premium Unisex Front & Back Printing Cotton Hoodie is composed of 100% Cotton in a standard fit with 285GSM weight, offering warmth and structure. Recommended care is machine wash cold with minimal heat.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Hoodie",
+    "Unisex",
+    "Outerwear",
+    "Cotton",
+    "DTG Print",
+    "Goguen",
+    "Dragon",
+    "Haskell",
+    "Smart Contracts",
+    "Cardano",
+    "ADA Crypto"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/goguen_smart_contracts_stencil.png",
+    "optimal_garment": "Unisex Front & Back Printing Cotton Hoodie",
+    "target_side": "Back",
+    "x_axis_alignment": 600,
+    "y_axis_drop": 1020,
+    "scaling_percentage": 70,
+    "visual_weight_adjustment": "Centered horizontally. Vertical drop set to 1020 pixels to ensure the design sits perfectly between the shoulder blades and remains fully visible when the hood is down."
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "products": {
+    "JJ58": {
+      "code": "JJ58",
+      "name": "Custom Brown Leather Flask Wrapped Stainless Steel 6oz",
+      "optimal_garment": "Custom Brown Leather Flask Wrapped Stainless Steel 6oz",
+      "target_side": "Front",
+      "upload_canvas_size": [1000, 1000],
+      "print_area_size": [750, 1000],
+      "aspect_ratio": "0.75:1",
+      "padding_type": "horizontal",
+      "visual_weight_adjustment": "Vertical portrait layout centered on leather wrap, keep 0.15in margins from seams. Pad left and right with transparency to form a 1:1 square canvas."
+    },
+    "JJ61": {
+      "code": "JJ61",
+      "name": "Personalized Engraved Camping Steel Knife Pocket Folding Knife",
+      "optimal_garment": "Personalized Engraved Camping Steel Knife Pocket Folding Knife for Men for Father",
+      "target_side": "Handle",
+      "upload_canvas_size": [1300, 1300],
+      "print_area_size": [1000, 250],
+      "aspect_ratio": "4:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Narrow horizontal engraving layout centered on wood handle inlay. Pad top and bottom with transparency to form a 1:1 square canvas."
+    },
+    "JJ86": {
+      "code": "JJ86",
+      "name": "500ml Stainless Steel Cola Can Shaped Coke Cups Travel Tumbler",
+      "optimal_garment": "500ml Stainless Steel Cola Can Shaped Coke Cups Travel Tumbler",
+      "target_side": "Wrap",
+      "upload_canvas_size": [3200, 3200],
+      "print_area_size": [3200, 2780],
+      "aspect_ratio": "1.15:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Cylindrical 360-degree wrap layout. Stretch to full width; pad top and bottom slightly if needed to prevent compression."
+    },
+    "JJ20Z": {
+      "code": "JJ20Z",
+      "name": "Engraved Brown Notebook Custom Journals Diary Gift for Friends Family",
+      "optimal_garment": "Engraved Brown Notebook Custom Journals Diary Gift for Friends Family",
+      "target_side": "Front",
+      "upload_canvas_size": [2700, 2700],
+      "print_area_size": [1915, 2700],
+      "aspect_ratio": "0.71:1",
+      "padding_type": "horizontal",
+      "visual_weight_adjustment": "A5 portrait vertical cover layout. Pad left and right with transparency to form a 1:1 square canvas, keeping 0.25in safe inset from spine crease."
+    },
+    "PSB9": {
+      "code": "PSB9",
+      "name": "All Over Printing Custom Logo Shoe Box",
+      "optimal_garment": "All Over Printing Custom Logo Shoe Box",
+      "target_side": "Top",
+      "upload_canvas_size": [4096, 3100],
+      "print_area_size": [4096, 2480],
+      "aspect_ratio": "1.65:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Top Panel placement. Bounding box restricted to 35% of the total lid surface area to preserve solid clean margins."
+    },
+    "JJ98": {
+      "code": "JJ98",
+      "name": "Custom 12oz Stainless Steel Coffee Mug Coffee Cup with Lid and Handle",
+      "optimal_garment": "Custom 12oz Stainless Steel Coffee Mug Coffee Cup with Lid and Handle",
+      "target_side": "Front",
+      "upload_canvas_size": [2500, 2500],
+      "print_area_size": [2500, 1000],
+      "aspect_ratio": "2.5:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Rectangular wrap layout centered vertically on the mug surface. Pad top and bottom with transparency to form a 1:1 square canvas."
+    },
+    "JJ231": {
+      "code": "JJ231",
+      "name": "Personalized Stainless Steel Grilling Tool Set with Engraved Wood Handle",
+      "optimal_garment": "Personalized Stainless Steel Grilling Tool Set with Engraved Wood Handle",
+      "target_side": "Handle",
+      "upload_canvas_size": [2000, 2000],
+      "print_area_size": [1600, 400],
+      "aspect_ratio": "4:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Linear engraving layout centered along wood handles. Pad top and bottom with transparency to form a 1:1 square canvas."
+    },
+    "ZC1244": {
+      "code": "ZC1244",
+      "name": "4 Designs Personalzied Round Wood Coaster 4 Pcs",
+      "optimal_garment": "4 Designs Personalzied Round Wood Coaster 4 Pcs",
+      "target_side": "Front",
+      "upload_canvas_size": [1200, 1200],
+      "print_area_size": [1200, 1200],
+      "aspect_ratio": "1:1",
+      "padding_type": "none",
+      "visual_weight_adjustment": "Circular engraving centered on top surface, maintaining a 0.2in boundary inset."
+    },
+    "JJ11": {
+      "code": "JJ11",
+      "name": "Rubber Gaming Mousepad Transparent LED RGB Keyboard Pad",
+      "optimal_garment": "Rubber Gaming Mousepad Transparent LED RGB Keyboard Pad",
+      "target_side": "Front",
+      "upload_canvas_size": [5700, 5700],
+      "print_area_size": [5700, 2135],
+      "aspect_ratio": "2.67:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Rectangular flat layout centered vertically on the mat surface. Pad top and bottom with transparency to form a 1:1 square canvas. Important elements must reside within the 2.25:1 safe zone."
+    },
+    "JJ27": {
+      "code": "JJ27",
+      "name": "Frosted 16oz Glass Cups Beer Can Tumbler",
+      "optimal_garment": "Frosted 16oz Glass Cups with Bamboo Lid Beer Can Tumbler",
+      "target_side": "Wrap",
+      "upload_canvas_size": [3200, 3200],
+      "print_area_size": [3200, 2269],
+      "aspect_ratio": "1.41:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Cylindrical wrap layout. High contrast vector artwork only (no white ink). Pad top and bottom with transparency to form a 1:1 square canvas."
+    },
+    "BD1": {
+      "code": "BD1",
+      "name": "100% Cotton Tote Bag (Single-sided Print)",
+      "optimal_garment": "100% Cotton Tote Bag (Single-sided Print)",
+      "target_side": "Front",
+      "upload_canvas_size": [2000, 2000],
+      "print_area_size": [2000, 2000],
+      "aspect_ratio": "1:1",
+      "padding_type": "none",
+      "visual_weight_adjustment": "Centered on display panel, maintaining a 1.0in margin inset from seams."
+    },
+    "ZC_15P": {
+      "code": "ZC_15P",
+      "name": "iPhone 15 Pro Phone Case",
+      "optimal_garment": "iPhone 15 Pro Phone Case",
+      "target_side": "Back",
+      "upload_canvas_size": [1400, 1400],
+      "print_area_size": [1068, 1400],
+      "aspect_ratio": "0.76:1",
+      "padding_type": "horizontal",
+      "visual_weight_adjustment": "Phone case back wrap layout. Pad left and right with transparency to form a 1:1 square canvas. Avoid camera bump area on the top-left."
+    },
+    "GC1223B": {
+      "code": "GC1223B",
+      "name": "All Over Printing Stainless Steel 20oz Car Tumbler",
+      "optimal_garment": "All Over Printing Stainless Steel 20oz Car Tumbler Personalized Gift",
+      "target_side": "Wrap",
+      "upload_canvas_size": [3800, 3800],
+      "print_area_size": [3800, 2695],
+      "aspect_ratio": "1.41:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Tapered/cylindrical full wrap design. Pad top and bottom with transparency to form a 1:1 square canvas."
+    },
+    "JJ26": {
+      "code": "JJ26",
+      "name": "Transparent Bamboo Covered Cup 16oz",
+      "optimal_garment": "Transparent Bamboo Covered Cup 16oz glass cups furniture with straw",
+      "target_side": "Wrap",
+      "upload_canvas_size": [1500, 1500],
+      "print_area_size": [1500, 1063],
+      "aspect_ratio": "1.41:1",
+      "padding_type": "vertical",
+      "visual_weight_adjustment": "Cylindrical wrap design. Pad top and bottom with transparency to form a 1:1 square canvas."
+    },
+    "ZC1245Y": {
+      "code": "ZC1245Y",
+      "name": "4 Designs Personalzied Round Ceramic Coasters 4 Pcs",
+      "optimal_garment": "4 Designs Personalzied Round Ceramic Coasters 4 Pcs",
+      "target_side": "Front",
+      "upload_canvas_size": [1300, 1300],
+      "print_area_size": [1300, 1300],
+      "aspect_ratio": "1:1",
+      "padding_type": "none",
+      "visual_weight_adjustment": "Circular sublimation centered on top surface, maintaining a 0.25in boundary inset."
+    }
+  }
+}

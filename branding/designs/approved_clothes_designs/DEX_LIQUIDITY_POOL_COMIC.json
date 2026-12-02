@@ -1,0 +1,38 @@
+{
+  "name": "DEX_LIQUIDITY_POOL_COMIC",
+  "title": "Sovereign Yield of eUTXO Liquidity Pool",
+  "prompt": "Cel-shaded comic art of a cybernetic water fountain flowing with gold ADA coins and liquidity tokens. Thick black outlines, bold boundaries, solid color blocks of deep navy and cryptographic copper, isolated on solid white background.",
+  "description": "Legacy finance locks your capital behind administrative gates and hidden fees, while non-custodial liquidity pools yield power without compromise.\n\nThis Double Side Printed Unisex Crew Neck Short Sleeve T Shirt is crafted from 100% American cotton in a standard fit and lightweight 180GSM structure, featuring a classic crew neck and short sleeves. Wash by hand or machine wash cold, do not bleach, tumble dry low, do not iron, do not dry clean.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Graphic Tee",
+    "Unisex",
+    "Cotton",
+    "Crew Neck",
+    "DTG Print",
+    "DEX",
+    "Liquidity",
+    "Cardano",
+    "ADA Crypto",
+    "eUTXO",
+    "Blockchain"
+  ],
+  "layout": {
+    "background_color": [
+      255,
+      255,
+      255
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/dex_liquidity_pool_comic.png",
+    "optimal_garment": "Double Side Printed Unisex Crew Neck Short Sleeve T Shirts (Only Ship by Your Label )",
+    "target_side": "Front",
+    "x_axis_alignment": 500,
+    "y_axis_drop": 850,
+    "scaling_percentage": 75,
+    "visual_weight_adjustment": "Centered horizontally. Vertical drop set to 850 pixels (approx. 2.8 inches) to position the design below the crewneck collar ribbing, adjusted upward by 4.5% optical offset to balance vertical gravity."
+  }
+}

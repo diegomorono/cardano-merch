@@ -1,0 +1,38 @@
+{
+  "name": "WYOMING_BISON_STENCIL",
+  "title": "Sovereign Security of Wyoming Bison Stencil",
+  "prompt": "Intricate geometric stencil art of a powerful Wyoming bison. The bison's body is composed of complex cryptographic line grids, Euler-style math circles, and Cardano logos. Fine stipple dot shading, woodcut engraving lines, high contrast monochrome white lines on flat solid black background, sharp boundaries, zero drop shadows.",
+  "description": "Traditional fiat currencies decay under infinite printing, but the sovereign security of proof-of-stake governance stands strong.\n\nThis premium Unisex Front & Back Printing Cotton Hoodie is composed of 100% Cotton in a standard fit with 285GSM weight, offering warmth and structure. Recommended care is machine wash cold with minimal heat.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Hoodie",
+    "Unisex",
+    "Outerwear",
+    "Cotton",
+    "DTG Print",
+    "Bison",
+    "Wyoming",
+    "Governance",
+    "Charles Hoskinson",
+    "Cardano",
+    "ADA Crypto"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/wyoming_bison_stencil.png",
+    "optimal_garment": "Unisex Front & Back Printing Cotton Hoodie",
+    "target_side": "Back",
+    "x_axis_alignment": 600,
+    "y_axis_drop": 1020,
+    "scaling_percentage": 70,
+    "visual_weight_adjustment": "Centered horizontally. Vertical drop set to 1020 pixels to ensure the design sits perfectly between the shoulder blades and remains fully visible when the hood is down."
+  }
+}

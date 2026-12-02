@@ -1,0 +1,38 @@
+{
+  "name": "SOVEREIGN_GENESIS_HEART",
+  "title": "Sovereign Pulse of Cardano Genesis Heart",
+  "prompt": "Intricate stipple-art engraving of an anatomical mechanical heart on a flat solid black background. Inside the heart chambers, clear gears and circuits form the Cardano logo, blockchain links, eUTXO node paths, and decentralized ledger grids. Sharp white lines, woodcut engraving textures, fine dot-shading gradients, high contrast monochrome, zero drop shadows, isolated on solid black background.",
+  "description": "Institutions demand permission and centralized controls, but our decentralized heartbeat is powered by user-governed consensus.\n\nThis premium Unisex Front & Back Printing Cotton Hoodie is composed of 100% Cotton in a standard fit with 285GSM weight, offering warmth and structure. Recommended care is machine wash cold with minimal heat.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Hoodie",
+    "Unisex",
+    "Outerwear",
+    "Cotton",
+    "DTG Print",
+    "Genesis",
+    "Ouroboros",
+    "Decentralization",
+    "eUTXO",
+    "Cardano",
+    "ADA Crypto"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/sovereign_genesis_heart.png",
+    "optimal_garment": "Unisex Front & Back Printing Cotton Hoodie",
+    "target_side": "Front",
+    "x_axis_alignment": 900,
+    "y_axis_drop": 1200,
+    "scaling_percentage": 55,
+    "visual_weight_adjustment": "Scaled down to 55% to maintain 2.0 inches clearance above kangaroo pocket seam and centered horizontally with 4.5% upward vertical optical shift."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "GHOSTCHAIN_UPTIME_BREW",
+  "title": "Ghostchain 100% Uptime Mainframe Mug — Zero-Outage Protocol Edition",
+  "prompt": "High contrast comic ink illustration of a clever spectral ghost wearing round cybernetic glasses operating a vintage mainframe terminal console while holding a steaming coffee mug, flanked by clean geometric binary streams and a subtle Cardano node emblem. Bold horizontal banner typography reading 'GHOSTCHAIN: UPTIME 100% SINCE GENESIS'. High contrast comic ink style, flat cel-shading, thick black ink outlines, solid color blocks of deep terracotta orange, dark slate navy, and warm cream, 100% opacity, CMYK safe analog colors, sharp clean boundaries, horizontal wide centered composition with generous clean margins top and bottom, isolated on absolute pure solid white background, zero drop shadows, zero soft gradients, zero glowing halos, zero airbrushing.",
+  "description": "VC-subsidized chains reboot their validators before your morning coffee cools down, while Cardano runs uninterrupted since Genesis. This Custom 12oz Stainless Steel Coffee Mug reclaims the Ghostchain slur as a permanent badge of 100% uptime and zero-outage resilience.\n\nEngineered from durable Stainless Steel in a standard 12oz capacity, thoughtfully built with a fitted lid and ergonomic handle for a comfortable grip at your workstation. Built for builders who rely on peer-reviewed consensus instead of marketing hype.\n\nOnly a strictly capped physical print run of these cryptographic artifacts will be minted. Claim your workstation vessel before this epoch closes forever.",
+  "tags": [
+    "Drinkware",
+    "Coffee Mug",
+    "12oz Mug",
+    "Stainless Steel",
+    "Mug With Lid",
+    "Sublimation Print",
+    "Cardano",
+    "Ghostchain",
+    "ADA Crypto",
+    "Uptime 100%",
+    "Web3 Merch",
+    "Decentralization"
+  ],
+  "layout": {
+    "background_color": [
+      255,
+      255,
+      255
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/not_approved/ghostchain_uptime_brew.png",
+    "optimal_garment": "Custom 12oz Stainless Steel Coffee Mug Coffee Cup with Lid and Handle",
+    "target_side": "Front",
+    "canvas_size": [
+      2500,
+      2500
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 0,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Rectangular wrap layout centered vertically on the mug surface. Pad top and bottom with transparency to form a 1:1 square canvas."
+  }
+}

@@ -116,7 +116,7 @@ const ZONE_OVERRIDES: Record<string, ZoneRateConfig> = {
 
 export function getShippingZoneAndRates(countryCode: string): { zone: string; rates: ZoneRateConfig } {
   const upper = countryCode.toUpperCase();
-  const data = deliveryData as any;
+  const data = deliveryData as unknown as { manufacturerZones: Record<string, { zone: string; countries: string[] }[]> };
   const zones = data.manufacturerZones["pop"] || [];
   
   let matchedZone = null;

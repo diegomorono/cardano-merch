@@ -1,0 +1,38 @@
+{
+  "name": "HYDRA_L2",
+  "title": "Sovereign Throughput of Hydra L2 Head",
+  "prompt": "Clean vector geometry of a multi-headed mythical Hydra beast. Each head has sharp, minimal geometric outlines, glowing with rich cyan and navy blue color blocks. Solid fills, flat shading, isolated on solid white background.",
+  "description": "Venture-backed scaling solutions sacrifice mainnet security for cheap transactions, but true scalability remains isomorphic and uncompromised.\n\nThis Double Side Printed Unisex Crew Neck Short Sleeve T Shirt is crafted from 100% American cotton in a standard fit and lightweight 180GSM structure, featuring a classic crew neck and short sleeves. Wash by hand or machine wash cold, do not bleach, tumble dry low, do not iron, do not dry clean.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Graphic Tee",
+    "Unisex",
+    "Cotton",
+    "Crew Neck",
+    "DTG Print",
+    "Hydra L2",
+    "Basho",
+    "Scaling",
+    "State Channels",
+    "Cardano",
+    "ADA Crypto"
+  ],
+  "layout": {
+    "background_color": [
+      255,
+      255,
+      255
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/Hydra L2.png",
+    "optimal_garment": "Double Side Printed Unisex Crew Neck Short Sleeve T Shirts (Only Ship by Your Label )",
+    "target_side": "Front",
+    "x_axis_alignment": 500,
+    "y_axis_drop": 850,
+    "scaling_percentage": 75,
+    "visual_weight_adjustment": "Centered horizontally. Vertical drop set to 850 pixels (approx. 2.8 inches) to position the design below the crewneck collar ribbing, adjusted upward by 4.5% optical offset to balance vertical gravity."
+  }
+}

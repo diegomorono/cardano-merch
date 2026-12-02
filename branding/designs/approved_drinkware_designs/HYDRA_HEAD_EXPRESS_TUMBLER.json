@@ -1,0 +1,42 @@
+{
+  "name": "HYDRA_HEAD_EXPRESS_TUMBLER",
+  "title": "Hydra Isomorphic State Channel 20oz Car Tumbler — Basho L2 Scaling Edition",
+  "prompt": "High contrast comic ink illustration of a fierce five-headed cybernetic Hydra beast whose necks weave into isomorphic geometric state-channel conduits labeled 'L1' and 'HYDRA HEAD', surrounding a central Ouroboros gear crest. Bold technical ribbon lettering reading 'ISOMORPHIC L2 - ZERO SLASHING'. High contrast comic ink style, flat cel-shading, thick black ink outlines, solid color blocks of deep ocean teal, burnt terracotta orange, charcoal black, and warm ivory, 100% opacity, CMYK safe analog colors, sharp clean boundaries, horizontal wrap composition with generous white margins top and bottom, isolated on absolute pure solid white background, zero drop shadows, zero soft gradients, zero glowing halos.",
+  "description": "Fragmented L2 rollups trap liquidity behind centralized sequencers, while Hydra Heads scale Cardano with isomorphic state channels inheriting pure mainnet eUTXO security. This All Over Printing Stainless Steel 20oz Car Tumbler channels Basho Era engineering onto your daily commute.\n\nCrafted from Stainless Steel in a standard 20oz car-tumbler form factor, designed for quick and easy cleaning with cold or hot water. High-contrast comic ink linework engineered for full-wrap sublimation clarity.\n\nOnly a limited batch of Basho scaling vessels will be struck. Lock in your Hydra tumbler before the head closes and decommits.",
+  "tags": [
+    "Drinkware",
+    "Car Tumbler",
+    "20oz Tumbler",
+    "Stainless Steel",
+    "Travel Cup",
+    "Sublimation Wrap",
+    "Cardano",
+    "Hydra L2",
+    "Basho Era",
+    "State Channels",
+    "ADA Crypto",
+    "Web3 Merch"
+  ],
+  "layout": {
+    "background_color": [
+      255,
+      255,
+      255
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/not_approved/hydra_head_express_tumbler.png",
+    "optimal_garment": "All Over Printing Stainless Steel 20oz Car Tumbler Personalized Gift",
+    "target_side": "Wrap",
+    "canvas_size": [
+      3315,
+      1286
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 0,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Tapered/cylindrical full wrap design. Pad top and bottom with transparency to form a 1:1 square canvas."
+  }
+}

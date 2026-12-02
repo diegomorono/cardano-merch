@@ -1,0 +1,38 @@
+{
+  "name": "DREP_STAMP_II",
+  "title": "Sovereign Ballot of Voltaire DRep Stamp II",
+  "prompt": "Geometric stencil art of a circular governance stamp with voting keys and mathematical proof marks. Stipple dot shading, sharp white lines on flat solid black background, zero drop shadows.",
+  "description": "Centralized boards and venture capitalists demand control over protocol decisions, but on-chain democracy returns absolute legislative agency to the community.\n\nThis premium Unisex Front & Back Printing Cotton Hoodie is composed of 100% Cotton in a standard fit with 285GSM weight, offering warmth and structure. Recommended care is machine wash cold with minimal heat.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Hoodie",
+    "Unisex",
+    "Outerwear",
+    "Cotton",
+    "DTG Print",
+    "DRep",
+    "Voltaire",
+    "Voting",
+    "Governance",
+    "Cardano",
+    "ADA Crypto"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/Drep Stamp II.png",
+    "optimal_garment": "Unisex Front & Back Printing Cotton Hoodie",
+    "target_side": "Back",
+    "x_axis_alignment": 600,
+    "y_axis_drop": 1020,
+    "scaling_percentage": 70,
+    "visual_weight_adjustment": "Centered horizontally. Vertical drop set to 1020 pixels to ensure the design sits perfectly between the shoulder blades and remains fully visible when the hood is down."
+  }
+}

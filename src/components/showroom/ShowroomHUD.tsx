@@ -2,7 +2,7 @@
 
 import { RefObject } from "react";
 import { motion } from "framer-motion";
-import { Info, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { SHOWROOM_WALLS, WallId } from "./types";
 
 interface ShowroomHUDProps {
@@ -12,7 +12,6 @@ interface ShowroomHUDProps {
   bagBounceTick: number;
   cartIconRef: RefObject<HTMLButtonElement | null>;
   onOpenBag: () => void;
-  onOpenInfo: () => void;
   onResetHome: () => void;
 }
 
@@ -23,7 +22,6 @@ export function ShowroomHUD({
   bagBounceTick,
   cartIconRef,
   onOpenBag,
-  onOpenInfo,
   onResetHome,
 }: ShowroomHUDProps) {
   return (
@@ -114,19 +112,6 @@ export function ShowroomHUD({
               </button>
             );
           })}
-
-          {/* Subtle Vertical Divider */}
-          <div className="w-px h-5 bg-white/14 mx-1" aria-hidden="true" />
-
-          {/* Info Trigger (i) */}
-          <button
-            type="button"
-            onClick={onOpenInfo}
-            aria-label="Showroom information and specifications"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors cursor-pointer border-none bg-transparent shrink-0"
-          >
-            <Info className="w-4 h-4" strokeWidth={2} />
-          </button>
         </div>
       </nav>
     </>

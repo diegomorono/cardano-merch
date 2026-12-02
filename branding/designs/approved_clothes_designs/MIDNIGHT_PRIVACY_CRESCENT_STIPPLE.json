@@ -1,0 +1,38 @@
+{
+  "name": "MIDNIGHT_PRIVACY_CRESCENT_STIPPLE",
+  "title": "Sovereign Shield of Midnight Privacy Crescent Stipple",
+  "prompt": "Intricate retro-futuristic stipple art of a dark crescent moon interwoven with matrix-style cascading vertical green binary code lines. Pixel-dither gradients, high contrast screen-print style, binary opacity, isolated on solid white background.",
+  "description": "Legacy database systems expose your confidential business data to the public web, but partner chains preserve absolute privacy by default.\n\nThis premium Unisex Front & Back Printing Cotton Hoodie is composed of 100% Cotton in a standard fit with 285GSM weight, offering warmth and structure. Recommended care is machine wash cold with minimal heat.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Hoodie",
+    "Unisex",
+    "Outerwear",
+    "Cotton",
+    "DTG Print",
+    "Midnight",
+    "Privacy",
+    "Cardano",
+    "ADA Crypto",
+    "eUTXO",
+    "Blockchain"
+  ],
+  "layout": {
+    "background_color": [
+      255,
+      255,
+      255
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/midnight_privacy_crescent_stipple.png",
+    "optimal_garment": "Unisex Front & Back Printing Cotton Hoodie",
+    "target_side": "Back",
+    "x_axis_alignment": 600,
+    "y_axis_drop": 1020,
+    "scaling_percentage": 70,
+    "visual_weight_adjustment": "Centered horizontally. Vertical drop set to 1020 pixels to ensure the design sits perfectly between the shoulder blades and remains fully visible when the hood is down."
+  }
+}

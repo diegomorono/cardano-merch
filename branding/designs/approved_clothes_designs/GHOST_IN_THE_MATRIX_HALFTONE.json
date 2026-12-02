@@ -1,0 +1,38 @@
+{
+  "name": "GHOST_IN_THE_MATRIX_HALFTONE",
+  "title": "Uptime Sovereign of eUTXO Mainframe",
+  "prompt": "Intricate cyberpunk dithered halftone illustration of a cybernetic ghost operating a retro mainframe computer. The screen displays high-contrast pixel code reading 'GHOSTCHAIN: UPTIME 100%'. Heavy comic ink outlines, flat cel-shading combined with stipple shading gradients, bold silhouettes, deep navy blue and copper orange accent colors, isolated on solid black background.",
+  "description": "Wall Street pundits and competing networks claimed it was a ghost chain, but we proved our network has maintained 100% uptime since genesis.\n\nThis Double Side Printed Unisex Crew Neck Short Sleeve T Shirt is crafted from 100% American cotton in a standard fit and lightweight 180GSM structure, featuring a classic crew neck and short sleeves. Wash by hand or machine wash cold, do not bleach, tumble dry low, do not iron, do not dry clean.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Graphic Tee",
+    "Unisex",
+    "Cotton",
+    "Crew Neck",
+    "DTG Print",
+    "Ghostchain",
+    "Mainframe",
+    "Halftone",
+    "Uptime",
+    "Cardano",
+    "ADA Crypto"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/ghost_in_the_matrix_halftone.png",
+    "optimal_garment": "Double Side Printed Unisex Crew Neck Short Sleeve T Shirts (Only Ship by Your Label )",
+    "target_side": "Front",
+    "x_axis_alignment": 500,
+    "y_axis_drop": 850,
+    "scaling_percentage": 75,
+    "visual_weight_adjustment": "Centered horizontally. Vertical drop set to 850 pixels (approx. 2.8 inches) to position the design below the crewneck collar ribbing, adjusted upward by 4.5% optical offset to balance vertical gravity."
+  }
+}

@@ -1,6 +1,20 @@
 import { productsCatalog } from "./catalog";
-import type { Product, ProductVariant, ShowroomCategory } from "./catalog";
+import type {
+  CreativeSignalAxis,
+  GarmentPlacementZone,
+  Product,
+  ProductCreativeBrief,
+  ProductVariant,
+  ShowroomCategory,
+} from "./catalog";
 
-export type { Product, ProductVariant, ShowroomCategory };
+export type {
+  CreativeSignalAxis,
+  GarmentPlacementZone,
+  Product,
+  ProductCreativeBrief,
+  ProductVariant,
+  ShowroomCategory,
+};
 
 export const products: Product[] = productsCatalog;

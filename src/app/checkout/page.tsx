@@ -7,6 +7,7 @@ import { ShoppingCart, ArrowLeft, Shield, Package, Trash2, Plus, Minus, Command,
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import countriesData from "@/lib/countries-data.json";
+import { ShippingOption } from "@/lib/shipping";
 
 interface ShippingForm {
   name: string;
@@ -131,12 +132,13 @@ function CountrySelect({ value, onChange }: CountrySelectProps) {
 
 function CheckoutContent() {
   const { items, updateQuantity, removeFromCart, clearCart, total } = useCart();
+  const itemsDependency = JSON.stringify(items.map((i) => ({ sku: i.sku, quantity: i.quantity })));
   const [shipping, setShipping] = useState<ShippingForm>(INITIAL_SHIPPING);
   const [loading, setLoading] = useState(false);
   const [orderStatus, setOrderStatus] = useState<{ ok: boolean; msg: string } | null>(null);
   
   // Shipping State Variables
-  const [shippingOptions, setShippingOptions] = useState<any[]>([]);
+  const [shippingOptions, setShippingOptions] = useState<ShippingOption[]>([]);
   const [selectedMethod, setSelectedMethod] = useState<"Standard" | "Express">("Standard");
   const [shippingCost, setShippingCost] = useState<number>(0);
   const [loadingShipping, setLoadingShipping] = useState<boolean>(false);
@@ -175,16 +177,16 @@ function CheckoutContent() {
         });
         if (res.ok) {
           const data = await res.json();
-          const options = data.options || [];
+          const options: ShippingOption[] = data.options || [];
           setShippingOptions(options);
 
           // Preserve user intent if the selected method is still available in the new options list.
           // Otherwise, fallback to Standard if available, or Express.
-          const hasPrev = options.some((o: any) => o.id === selectedMethod);
-          const nextMethod = hasPrev ? selectedMethod : (options.some((o: any) => o.id === "Standard") ? "Standard" : "Express");
+          const hasPrev = options.some((o: ShippingOption) => o.id === selectedMethod);
+          const nextMethod = hasPrev ? selectedMethod : (options.some((o: ShippingOption) => o.id === "Standard") ? "Standard" : "Express");
 
           setSelectedMethod(nextMethod);
-          const matched = options.find((o: any) => o.id === nextMethod);
+          const matched = options.find((o: ShippingOption) => o.id === nextMethod);
           setShippingCost(matched ? matched.cost : 0);
         }
       } catch (err) {
@@ -195,11 +197,11 @@ function CheckoutContent() {
     };
 
     fetchShippingOptions();
-  }, [shipping.country_code, items]);
+  }, [shipping.country_code, itemsDependency]);
 
   const handleMethodChange = (method: "Standard" | "Express") => {
     setSelectedMethod(method);
-    const matched = shippingOptions.find((o: any) => o.id === method);
+    const matched = shippingOptions.find((o: ShippingOption) => o.id === method);
     setShippingCost(matched ? matched.cost : 0);
   };
 
@@ -625,8 +627,8 @@ function CheckoutContent() {
                       maxLength={19} 
                       value={cardNumber} 
                       onChange={(e) => {
-                        let val = e.target.value.replace(/\D/g, "");
-                        let formatted = val.match(/.{1,4}/g)?.join(" ") || val;
+                        const val = e.target.value.replace(/\D/g, "");
+                        const formatted = val.match(/.{1,4}/g)?.join(" ") || val;
                         setCardNumber(formatted);
                       }} 
                       placeholder="4242 4242 4242 4242" 

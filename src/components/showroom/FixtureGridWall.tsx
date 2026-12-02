@@ -1,3 +1,13 @@
+/**
+ * Pseudo-code Logical Map:
+ * 1. Define StoreShelfRow sub-component rendering a realistic architectural boutique shelf:
+ *    - Vertical brushed-steel wall pilasters and recessed overhead LED spotlight wash.
+ *    - 3D perspective shelf deck where product bases sit flush with dual-layer AO contact shadows.
+ *    - Machined brushed-titanium shelf fascia lip, under-shelf LED diffuser, and steel L-brackets.
+ *    - Boutique retail shelf placards below each item displaying title and price.
+ * 2. Render Drinkware and Gear walls using the unified realistic store shelf architecture.
+ */
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -12,6 +22,152 @@ interface FixtureGridWallProps {
   isInspecting: boolean;
 }
 
+interface StoreShelfRowProps {
+  items: Product[];
+  isCompactSingle: boolean;
+  onInspectProduct: (product: Product) => void;
+}
+
+function StoreShelfRow({
+  items,
+  isCompactSingle,
+  onInspectProduct,
+}: StoreShelfRowProps) {
+  const gridColsClass =
+    items.length === 1
+      ? "grid-cols-1 max-w-sm mx-auto"
+      : items.length === 2
+        ? "grid-cols-2 max-w-2xl mx-auto"
+        : "grid-cols-3";
+
+  return (
+    <div className="relative pt-4 sm:pt-6 pb-2">
+      {/* Recessed Wall Niche & Overhead Store Spotlight Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-3 sm:inset-x-6 top-0 bottom-12 rounded-t-2xl bg-gradient-to-b from-white/[0.045] via-white/[0.015] to-transparent border-t border-x border-white/[0.06]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-12 top-0 h-28 bg-[radial-gradient(ellipse_at_top,rgba(205,222,255,0.16)_0%,rgba(0,85,255,0.05)_50%,transparent_80%)]"
+      />
+
+      {/* Left & Right Vertical Steel Wall Pilasters */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 bottom-6 left-2 sm:left-5 w-1.5 sm:w-2 rounded-full vault-shelf-pilaster opacity-85"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 bottom-6 right-2 sm:right-5 w-1.5 sm:w-2 rounded-full vault-shelf-pilaster opacity-85"
+      />
+
+      {/* Products Standing Directly on the Shelf Surface */}
+      <div
+        className={`relative z-20 grid ${gridColsClass} gap-2 sm:gap-8 px-5 sm:px-14 items-end`}
+      >
+        {items.map((item) => {
+          return (
+            <motion.button
+              key={item.id}
+              type="button"
+              data-testid={`fixture-item-${item.id}`}
+              whileHover={{ y: -6, scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
+              onClick={() => onInspectProduct(item)}
+              className="group relative flex flex-col items-center bg-transparent border-none p-0 cursor-pointer focus:outline-none"
+            >
+              {/* Product Silhouette Resting Flush on Shelf Deck */}
+              <div
+                className={`relative flex items-end justify-center w-full ${
+                  isCompactSingle
+                    ? "h-[clamp(140px,24dvh,220px)] max-w-[280px]"
+                    : "h-[clamp(112px,21dvh,195px)]"
+                }`}
+              >
+                {/* Wide Soft Cast Shadow on Shelf Top */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-1.5 w-[74%] max-w-[160px] h-4 rounded-full bg-black/75 blur-md transition-transform duration-300 group-hover:scale-90 group-hover:opacity-60"
+                />
+                {/* Tight Ambient-Occlusion Contact Shadow at Base */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-0.5 w-[56%] max-w-[125px] h-2 rounded-full bg-black/95 blur-[2px] transition-opacity duration-300 group-hover:opacity-70"
+                />
+
+                <img
+                  src={item.images[0]}
+                  alt={item.title}
+                  draggable={false}
+                  className="relative z-10 max-h-full max-w-full object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.72)] group-hover:brightness-110 transition-[filter] duration-300"
+                />
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
+
+      {/* 3D Perspective Shelf Surface (Top Depth Plane + Machined Front Lip + Brackets) */}
+      <div className="relative z-10 -mt-3 sm:-mt-3.5 mx-1 sm:mx-3">
+        {/* Horizontal Shelf Top Depth Plane */}
+        <div
+          aria-hidden="true"
+          className="mx-1.5 sm:mx-2.5 h-5 sm:h-7 rounded-t-sm vault-shelf-deck border-t border-white/[0.08]"
+          style={{
+            clipPath: "polygon(3% 0%, 97% 0%, 100% 100%, 0% 100%)",
+          }}
+        />
+
+        {/* Machined Anodized-Steel Front Fascia Lip */}
+        <div className="relative h-3.5 sm:h-4 w-full rounded-sm vault-shelf-ledge">
+          {/* Under-Shelf Recessed LED Diffuser Glow */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-10 -bottom-2.5 h-3.5 bg-[#6CA0FF]/18 blur-lg rounded-full"
+          />
+        </div>
+
+        {/* Left & Right Heavy-Duty Steel L-Brackets */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none flex justify-between px-4 sm:px-8"
+        >
+          <div className="w-2.5 sm:w-3 h-4 sm:h-5 bg-gradient-to-b from-[#2E3546] to-[#11141D] border-x border-b border-white/10 rounded-b-sm shadow-[0_6px_12px_rgba(0,0,0,0.8)]" />
+          <div className="w-2.5 sm:w-3 h-4 sm:h-5 bg-gradient-to-b from-[#2E3546] to-[#11141D] border-x border-b border-white/10 rounded-b-sm shadow-[0_6px_12px_rgba(0,0,0,0.8)]" />
+        </div>
+      </div>
+
+      {/* Boutique Retail Shelf Placards Aligned Below Each Product */}
+      <div
+        className={`relative z-20 grid ${gridColsClass} gap-2 sm:gap-8 px-5 sm:px-14 -mt-1.5`}
+      >
+        {items.map((item) => {
+          const price = item.variants[0]?.recommendPrice ?? 0;
+          return (
+            <button
+              key={`${item.id}-placard`}
+              type="button"
+              onClick={() => onInspectProduct(item)}
+              className="group flex flex-col items-center text-center bg-transparent border-none p-1 cursor-pointer focus:outline-none"
+            >
+              <div className="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#0C0F17]/85 border border-white/10 group-hover:border-[#0055FF]/55 backdrop-blur-md shadow-[0_10px_24px_rgba(0,0,0,0.6)] transition-colors w-full max-w-[190px]">
+                <p className="text-[10px] sm:text-xs font-semibold text-white/90 group-hover:text-[#8BB4FF] transition-colors line-clamp-2 leading-tight">
+                  {item.title}
+                </p>
+                <p className="text-[10px] sm:text-[11px] font-medium text-white/55 mt-0.5">
+                  ${price.toFixed(2)}
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function FixtureGridWall({
   variant,
   title,
@@ -20,21 +176,19 @@ export function FixtureGridWall({
   onInspectProduct,
   isInspecting,
 }: FixtureGridWallProps) {
-  const isDrinkware = variant === "drinkware";
-  const topShelf = isDrinkware ? items.slice(0, 2) : [];
-  const bottomShelf = isDrinkware ? items.slice(2) : [];
+  const isGear = variant === "gear";
 
   return (
     <section
       aria-label={`${title} Display Wall`}
-      className="relative w-full h-full flex flex-col items-center justify-center px-4 sm:px-10 pt-[84px] sm:pt-[94px] pb-[84px] sm:pb-[94px] overflow-y-auto no-scrollbar select-none"
+      className="relative w-full h-full flex flex-col items-center justify-center px-3 sm:px-10 pt-[84px] sm:pt-[94px] pb-[84px] sm:pb-[94px] overflow-y-auto no-scrollbar select-none"
     >
       <div className="w-full flex flex-col items-center justify-center my-auto">
         {/* Centered Wall Heading — Strictly bounded below Top HUD */}
         <motion.div
           animate={{ opacity: isInspecting ? 0.08 : 1 }}
           transition={{ duration: 0.4 }}
-          className="text-center mb-3 sm:mb-4 lg:mb-6 shrink-0"
+          className="text-center mb-4 sm:mb-6 lg:mb-8 shrink-0"
         >
           <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.34em] text-[#6CA0FF]">
             {subtitle}
@@ -50,129 +204,13 @@ export function FixtureGridWall({
             scale: isInspecting ? 0.94 : 1,
           }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className={`w-full ${isDrinkware ? "max-w-3xl" : "max-w-4xl"}`}
+          className={`w-full ${isGear ? "max-w-2xl" : "max-w-4xl"}`}
         >
-          {isDrinkware ? (
-            /* DRINKWARE WALL: Dual Floating Brushed-Steel Architectural Ledges */
-            <div className="space-y-4 sm:space-y-5 lg:space-y-7">
-              {[topShelf, bottomShelf].map((shelfItems, shelfIdx) => (
-                <div key={shelfIdx} className="relative">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-2 bottom-2 left-4 sm:left-8 w-[3px] bg-gradient-to-b from-white/15 via-white/8 to-transparent rounded-full"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-2 bottom-2 right-4 sm:right-8 w-[3px] bg-gradient-to-b from-white/15 via-white/8 to-transparent rounded-full"
-                  />
-
-                  <div className="grid grid-cols-2 gap-3 sm:gap-10 px-4 sm:px-14 pb-1.5 relative z-10 items-end">
-                    {shelfItems.map((item) => {
-                      const price = item.variants[0]?.recommendPrice ?? 0;
-                      return (
-                        <motion.button
-                          key={item.id}
-                          type="button"
-                          data-testid={`fixture-item-${item.id}`}
-                          whileHover={{ y: -5, scale: 1.03 }}
-                          whileTap={{ scale: 0.98 }}
-                          transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                          onClick={() => onInspectProduct(item)}
-                          className="group relative flex flex-col items-center bg-transparent border-none p-1 cursor-pointer focus:outline-none"
-                        >
-                          <div className="relative w-[clamp(96px,16dvh,156px)] h-[clamp(96px,16dvh,156px)] flex items-end justify-center">
-                            <div
-                              aria-hidden="true"
-                              className="absolute bottom-1 w-20 sm:w-24 h-3.5 rounded-full bg-black/75 blur-md"
-                            />
-                            <img
-                              src={item.images[0]}
-                              alt={item.title}
-                              draggable={false}
-                              className="relative z-10 max-h-full max-w-full object-contain garment-contact-shadow group-hover:brightness-110 transition-[filter] duration-300"
-                            />
-                          </div>
-                          <div className="mt-1.5 text-center w-full max-w-[175px] sm:max-w-[230px]">
-                            <p className="text-[11px] sm:text-xs font-semibold text-white/90 group-hover:text-[#8BB4FF] transition-colors line-clamp-2 leading-tight">
-                              {item.title}
-                            </p>
-                            <p className="text-[10px] sm:text-[11px] text-white/50 mt-0.5">
-                              ${price.toFixed(2)}
-                            </p>
-                          </div>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="relative h-2.5 sm:h-3 w-full rounded-full vault-shelf-ledge">
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-10 -bottom-2 h-3 bg-[#0055FF]/20 blur-lg rounded-full"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            /* GEAR WALL: Architectural Perforated Steel Pegboard Display Frame */
-            <div className="vault-pegboard-panel rounded-3xl p-3.5 sm:p-5 lg:p-7 border border-white/12 relative">
-              <span aria-hidden="true" className="absolute top-3 left-3 w-2 h-2 rounded-full bg-white/25" />
-              <span aria-hidden="true" className="absolute top-3 right-3 w-2 h-2 rounded-full bg-white/25" />
-              <span aria-hidden="true" className="absolute bottom-3 left-3 w-2 h-2 rounded-full bg-white/25" />
-              <span aria-hidden="true" className="absolute bottom-3 right-3 w-2 h-2 rounded-full bg-white/25" />
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-5 items-stretch">
-                {items.map((item) => {
-                  const price = item.variants[0]?.recommendPrice ?? 0;
-                  const isWide = item.id === "hydra-desk-mat";
-                  return (
-                    <motion.button
-                      key={item.id}
-                      type="button"
-                      data-testid={`fixture-item-${item.id}`}
-                      whileHover={{ y: -4, scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                      onClick={() => onInspectProduct(item)}
-                      className={`group relative rounded-2xl bg-[#0D1018]/78 hover:bg-[#131826]/92 border border-white/10 hover:border-[#0055FF]/55 p-3 sm:p-3.5 lg:p-4 flex flex-col items-center justify-between gap-2 shadow-[0_18px_40px_rgba(0,0,0,0.65)] transition-colors cursor-pointer focus:outline-none ${
-                        isWide ? "col-span-2 sm:col-span-2" : ""
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="w-2 h-2 rounded-full bg-gradient-to-b from-white/50 to-white/15 border border-black/60 shadow-sm shrink-0"
-                      />
-
-                      <div
-                        className={`relative flex items-center justify-center ${
-                          isWide
-                            ? "w-full h-[clamp(72px,13dvh,114px)]"
-                            : "w-[clamp(74px,13dvh,114px)] h-[clamp(74px,13dvh,114px)]"
-                        }`}
-                      >
-                        <img
-                          src={item.images[0]}
-                          alt={item.title}
-                          draggable={false}
-                          className="max-h-full max-w-full object-contain garment-contact-shadow group-hover:brightness-110 transition-[filter] duration-300"
-                        />
-                      </div>
-
-                      <div className="text-center w-full">
-                        <p className="text-[11px] sm:text-xs font-semibold text-white/90 group-hover:text-[#8BB4FF] transition-colors line-clamp-2 leading-tight">
-                          {item.title}
-                        </p>
-                        <p className="text-[10px] sm:text-[11px] text-white/50 mt-0.5">
-                          ${price.toFixed(2)}
-                        </p>
-                      </div>
-                    </motion.button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          <StoreShelfRow
+            items={items}
+            isCompactSingle={items.length === 1}
+            onInspectProduct={onInspectProduct}
+          />
         </motion.div>
       </div>
     </section>

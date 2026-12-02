@@ -1,0 +1,42 @@
+{
+  "name": "HYDRA_HEAD_MULTIPLAYER",
+  "title": "Hydra Head Multiplayer",
+  "prompt": "Retro 80s arcade gaming terminal cabinet showing a high-contrast battle against a glowing vector three-headed Hydra boss. Cyberpunk dithered halftone grid, neon green and dark indigo accent colors, flat comic outlines, isolated on black background.",
+  "description": "Conquering high-throughput challenges. This Rubber LED Gaming Mousepad features the retro arcade Hydra Head boss screen. Durable RGB edge LED lighting.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Office Goods",
+    "Mousepad",
+    "LED Mousepad",
+    "Keyboard Pad",
+    "Sublimation",
+    "Rubber",
+    "Cardano",
+    "Hydra L2",
+    "ADA Crypto",
+    "Arcade",
+    "Web3 Merch",
+    "Retro Gaming"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/not_approved/hydra_head_multiplayer.png",
+    "optimal_garment": "Rubber Gaming Mousepad Transparent LED RGB Keyboard Pad",
+    "target_side": "Front",
+    "canvas_size": [
+      5700,
+      5700
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 0,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Rectangular flat layout centered vertically. Pad top and bottom for 1:1 canvas."
+  }
+}

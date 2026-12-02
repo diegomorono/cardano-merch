@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 const puppeteer = require('puppeteer');
 
 async function main() {
@@ -46,7 +47,7 @@ async function main() {
   });
 
   console.log("2. Navigating to POPCustoms portal. Please log in...");
-  await page.goto('https://i.popcustoms.com/login');
+  await page.goto('https://i.popcustoms.com/');
   
   console.log("\nINSTRUCTIONS:");
   console.log("  a. Log into your POPCustoms partner account in the browser window.");

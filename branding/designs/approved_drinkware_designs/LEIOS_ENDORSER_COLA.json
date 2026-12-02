@@ -1,0 +1,42 @@
+{
+  "name": "LEIOS_ENDORSER_COLA",
+  "title": "Ouroboros Leios Input Endorser Cola Can Tumbler — High-Throughput Edition",
+  "prompt": "Retro-futuristic vintage sci-fi beverage label wrap graphic for 'LEIOS CONSENSUS' featuring an intricate schematic of parallel Input Blocks, Endorsement Blocks, and Ranking Blocks flowing through geometric turbine conduits around a central Ouroboros infinity crest. Bold technical monospaced typography reading 'OUROBOROS LEIOS // INPUT ENDORSERS // ZERO COMPROMISE'. Dithered halftone illustration, retro-futuristic stipple art, cyberpunk dot-matrix, pixel-dither gradients, binary opacity shading, limited CMYK safe palette of deep crimson red, cobalt navy blue, warm copper, and charcoal black, high contrast screen-print style, balanced square-to-wide wrap composition centered on pure solid white background, zero drop shadows, zero smooth glow, zero blur.",
+  "description": "Centralized chains sacrifice decentralization for raw TPS benchmarks, while Ouroboros Leios re-engineers throughput from mathematical first principles with Input Endorsers. This 500ml Stainless Steel Cola Can Shaped Travel Tumbler brings peer-reviewed high-throughput consensus to your daily hydration.\n\nConstructed from Stainless Steel in a standard 17oz (500ml) cola-can profile, compatible with cold or hot water washing and dishwasher safe for effortless daily maintenance. Full wrap sublimation engineered for high-contrast architectural clarity.\n\nProduced in a strictly limited edition for protocol architects and Voltaire-era builders. Secure your Leios vessel before the endorsement pipeline seals.",
+  "tags": [
+    "Drinkware",
+    "Cola Can Tumbler",
+    "Travel Tumbler",
+    "500ml Tumbler",
+    "Stainless Steel",
+    "Sublimation Wrap",
+    "Cardano",
+    "Ouroboros Leios",
+    "Input Endorsers",
+    "ADA Crypto",
+    "Web3 Merch",
+    "Blockchain Scaling"
+  ],
+  "layout": {
+    "background_color": [
+      255,
+      255,
+      255
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/not_approved/leios_endorser_cola.png",
+    "optimal_garment": "500ml Stainless Steel Cola Can Shaped Coke Cups Travel Tumbler",
+    "target_side": "Wrap",
+    "canvas_size": [
+      2979,
+      784
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 0,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Cylindrical 360-degree wrap layout. Stretch to full width; pad top and bottom slightly if needed to prevent compression."
+  }
+}

@@ -95,10 +95,36 @@ h1, h2, h3, .heading-xl {
 }
 
 .vault-shelf-ledge {
-  background: linear-gradient(180deg, #363D4E 0%, #1F2430 48%, #10131B 100%);
+  background: linear-gradient(180deg, #434B5E 0%, #262C3A 42%, #131722 88%, #0B0D14 100%);
   box-shadow:
-    0 16px 34px rgba(0, 0, 0, 0.82),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    0 20px 42px rgba(0, 0, 0, 0.88),
+    0 4px 10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+}
+
+.vault-shelf-deck {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 24, 34, 0.96) 0%,
+    rgba(34, 40, 54, 0.94) 55%,
+    rgba(50, 57, 74, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 12px 24px rgba(0, 0, 0, 0.78),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.vault-shelf-pilaster {
+  background: linear-gradient(
+    90deg,
+    #141821 0%,
+    #2C3344 45%,
+    #181C26 100%
+  );
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    2px 0 10px rgba(0, 0, 0, 0.65);
 }
 
 .rack-perspective-stage {

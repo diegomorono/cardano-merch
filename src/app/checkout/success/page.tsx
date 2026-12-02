@@ -1,45 +1,44 @@
 "use client";
-
+ 
 import { useEffect, useState, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Command, Shield, AlertTriangle, ArrowLeft } from "lucide-react";
+import { Command, AlertTriangle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
-
+ 
 function SuccessContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const sessionId = searchParams.get("session_id");
   const { clearCart } = useCart();
-
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+ 
+  const [loading, setLoading] = useState(!!sessionId);
+  const [error, setError] = useState<string | null>(
+    sessionId ? null : "No session ID found. Cannot confirm transaction."
+  );
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
-
+ 
   useEffect(() => {
     if (!sessionId) {
-      setError("No session ID found. Cannot confirm transaction.");
-      setLoading(false);
       return;
     }
-
+ 
     let isMounted = true;
-
+ 
     async function confirmOrder() {
       try {
         const res = await fetch(`/api/orders/confirm?session_id=${sessionId}`);
         const data = await res.json();
         
         if (!isMounted) return;
-
+ 
         if (res.ok && data.success) {
           setOrderNumber(data.order_number);
           clearCart();
         } else {
           setError(data.message || "Failed to confirm payment with Stripe.");
         }
-      } catch (err: any) {
+      } catch {
         if (isMounted) {
           setError("Network timeout verifying payment. Please contact support.");
         }
@@ -49,14 +48,14 @@ function SuccessContent() {
         }
       }
     }
-
+ 
     confirmOrder();
-
+ 
     return () => {
       isMounted = false;
     };
   }, [sessionId, clearCart]);
-
+ 
   return (
     <div className="relative z-10 max-w-2xl mx-auto px-6 py-20 min-h-[70vh] flex flex-col justify-center">
       <AnimatePresence mode="wait">
@@ -136,8 +135,6 @@ function SuccessContent() {
 }
 
 export default function SuccessPage() {
-  const router = useRouter();
-  
   return (
     <main className="min-h-screen bg-charcoal text-white font-body selection:bg-cardano-blue selection:text-white">
       {/* Dynamic Grid Background */}

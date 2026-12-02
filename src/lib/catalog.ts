@@ -1,213 +1,211 @@
-import { Product, ProductVariant, ShowroomCategory } from "@/components/showroom/types";
+/**
+ * Pseudo-code Logical Map:
+ * 1. Import compiled POPCustoms apparel catalog (26 garments).
+ * 2. Define real POPCustoms Drinkware products from productos/Drinkware/designs-data-*.xlsx
+ *    paired with transparent studio cutouts in /public/showroom/products/.
+ * 3. Define real POPCustoms Gear / Pads products from productos/Pads/designs-data-*.xlsx
+ *    paired with transparent studio cutouts in /public/showroom/products/.
+ * 4. Export unified productsCatalog array for showroom walls and /api/products.
+ */
+
+import {
+  CreativeSignalAxis,
+  GarmentPlacementZone,
+  Product,
+  ProductCreativeBrief,
+  ProductVariant,
+  ShowroomCategory,
+} from "@/components/showroom/types";
 import { popcustomsApparelCatalog } from "./popcustoms-apparel";
 
-export type { Product, ProductVariant, ShowroomCategory };
+export type {
+  CreativeSignalAxis,
+  GarmentPlacementZone,
+  Product,
+  ProductCreativeBrief,
+  ProductVariant,
+  ShowroomCategory,
+};
 
 const drinkwareAndGearCatalog: Product[] = [
   // =========================================================================
-  // DRINKWARE WALL (4 Architectural Vessels — Preserved)
+  // DRINKWARE WALL (Real POPCustoms Products from productos/Drinkware)
   // =========================================================================
   {
-    id: "compiler-fuel-tumbler",
-    title: "Compiler Fuel 500ml Tumbler",
+    id: "pc-1013998-ghostchain-mug",
+    popcustomsId: "1013998",
+    title: "Ghostchain Mug (14 oz)",
     description:
-      "Double-wall vacuum-insulated 500ml stainless steel cola-can tumbler wrapped in dithered retro-futuristic Plutus compiler telemetry. Keeps espresso hot through multi-epoch compilation cycles.",
-    color: "Matte Obsidian Steel",
-    colorHex: "#1A1E26",
+      "VC-subsidized chains reboot their validators before your morning coffee cools down, while Cardano runs uninterrupted since Genesis. This 14oz Stainless Steel Coffee Mug reclaims the Ghostchain slur as a permanent badge of 100% uptime and zero-outage resilience, built with a fitted lid and ergonomic handle for your workstation.",
+    color: "Silver",
+    colorHex: "#C0C7D2",
+    availableColors: ["Silver", "Black"],
+    colorImages: {
+      Silver: [
+        "/showroom/products/1013998-silver.webp",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-1-rYJcGaBkrJ.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-3-rYJcGaBkrJ.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-5-rYJcGaBkrJ.jpeg",
+      ],
+      Black: [
+        "/showroom/products/1013998-black.webp",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-2-rYJcGaBkrJ.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-4-rYJcGaBkrJ.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-6-rYJcGaBkrJ.jpeg",
+      ],
+    },
     category: "drinkware",
-    eyebrow: "500ml Insulated Steel Vessel",
-    era: "Goguen · Haskell Plutus",
-    fabricSpec: "304 Stainless Steel · 360° Sublimation",
+    eyebrow: "14oz Insulated Travel Mug",
+    era: "Genesis · 100% Uptime",
+    fabricSpec: "304 Stainless Steel · Fitted Lid",
     specs: [
-      "500ml Double-Wall Vacuum Seal",
-      "360° Cylindrical Sublimation Wrap",
-      "Brushed Titanium Rim & Leak Cap",
-      "Dishwasher Safe Finish",
+      "14oz Insulated Stainless Steel Core",
+      "Ergonomic Grip Handle & Tapered Base",
+      "Spill-Resistant Fitted Travel Lid",
+      "Available in Silver & Black",
     ],
-    images: ["/showroom/products/drinkware-compiler-fuel-tumbler.png"],
+    images: [
+      "/showroom/products/1013998-silver.webp",
+      "/showroom/products/1013998-black.webp",
+    ],
     variants: [
-      { sku: "CM-JJ86-500", size: "500ML", color: "Matte Obsidian", weight: 320, dropshippingPrice: 13.5, recommendPrice: 28.0 },
+      {
+        sku: "W086JG2N-1",
+        size: "Universal",
+        color: "Silver",
+        weight: 400,
+        dropshippingPrice: 16.63,
+        recommendPrice: 34.0,
+      },
+      {
+        sku: "W086JG2N-2",
+        size: "Universal",
+        color: "Black",
+        weight: 400,
+        dropshippingPrice: 16.63,
+        recommendPrice: 34.0,
+      },
     ],
   },
   {
-    id: "ouroboros-epoch-mug",
-    title: "Ouroboros Epoch 12oz Mug",
+    id: "pc-1014001-ouroboros-leios-mug",
+    popcustomsId: "1014001",
+    title: "Ouroboros Leios 12oz Stainless Steel Coffee Mug",
     description:
-      "12oz insulated stainless steel studio coffee mug featuring the five-era Ouroboros clockwork wheel from Byron through Voltaire. Precision handle-clear sublimation layout.",
-    color: "Matte Slate Steel",
-    colorHex: "#1E222C",
+      "Centralized chains sacrifice decentralization for raw TPS benchmarks, while Ouroboros Leios re-engineers throughput from mathematical first principles with Input Endorsers. This 12oz Stainless Steel Coffee Mug brings peer-reviewed high-throughput consensus to your daily hydration with full-wrap architectural sublimation.",
+    color: "White",
+    colorHex: "#ECEFF4",
+    availableColors: ["White"],
+    colorImages: {
+      White: [
+        "/showroom/products/1014001-white.webp",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ98/20261125/1795539111-1-ipQ7Mdz2Be.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ98/20261125/1795539111-3-ipQ7Mdz2Be.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ98/20261125/1795539111-7-ipQ7Mdz2Be.jpeg",
+      ],
+    },
     category: "drinkware",
-    eyebrow: "12oz Thermal Desk Mug",
-    era: "Byron → Voltaire",
-    fabricSpec: "Stainless Steel · Thermal Lid",
+    eyebrow: "12oz Stainless Steel Mug",
+    era: "Voltaire · Ouroboros Leios",
+    fabricSpec: "Stainless Steel · Full-Wrap Sublimation",
     specs: [
-      "12oz Insulated Thermal Core",
-      "Ergonomic Matte Side Handle",
-      "Clear Press-Fit Travel Lid",
-      "High-Contrast Clockwork Print",
+      "12oz Insulated Stainless Steel Body",
+      "Hot & Cold Thermal Retention",
+      "Clear Press-Fit Sipper Lid",
+      "High-Contrast Leios Schematic Wrap",
     ],
-    images: ["/showroom/products/drinkware-ouroboros-mug.png"],
+    images: ["/showroom/products/1014001-white.webp"],
     variants: [
-      { sku: "CM-JJ98-12OZ", size: "12OZ", color: "Matte Slate", weight: 290, dropshippingPrice: 11.5, recommendPrice: 24.0 },
+      {
+        sku: "W1JMLXMY-2",
+        size: "12oz",
+        color: "White",
+        weight: 335,
+        dropshippingPrice: 13.79,
+        recommendPrice: 28.0,
+      },
     ],
   },
   {
-    id: "midnight-zk-glass",
-    title: "Zero-Knowledge 16oz Frosted Glass",
+    id: "pc-1014201-isomorphic-state-tumbler",
+    popcustomsId: "1014201",
+    title: "Isomorphic State 12 oz Tumbler",
     description:
-      "16oz frosted borosilicate can tumbler topped with a sealed natural bamboo lid and steel straw. Printed with high-contrast Midnight zero-knowledge cipher geometry engineered for translucency.",
-    color: "Smoked Frost + Bamboo",
-    colorHex: "#8C9AB0",
+      "Fragmented L2 rollups trap liquidity behind centralized sequencers, while Hydra Heads scale Cardano with isomorphic state channels inheriting pure mainnet eUTXO security. This 12oz Stainless Steel Tumbler channels Basho Era engineering onto your daily commute with a fitted lid for cold and hot drinks.",
+    color: "White",
+    colorHex: "#ECEFF4",
+    availableColors: ["White"],
+    colorImages: {
+      White: [
+        "/showroom/products/1014201-white.webp",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ133/20261125/1795539204-2-ozXjmmhnFA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ133/20261125/1795539204-4-ozXjmmhnFA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ133/20261125/1795539204-6-ozXjmmhnFA.jpeg",
+      ],
+    },
     category: "drinkware",
-    eyebrow: "16oz Frosted Glass Tumbler",
-    era: "Midnight Sidechain",
-    fabricSpec: "Frosted Glass · Natural Bamboo",
+    eyebrow: "12oz Insulated Tumbler",
+    era: "Basho · Hydra L2",
+    fabricSpec: "Stainless Steel · 360° Sublimation",
     specs: [
-      "16oz Frosted Glass Cylinder",
-      "Natural Bamboo Silicone-Seal Lid",
-      "Reusable Stainless Steel Straw",
-      "High-Contrast Dark Cipher Ink",
+      "12oz Curved Stainless Steel Tumbler",
+      "Cold & Hot Drink Thermal Seal",
+      "360° Comic-Ink Ouroboros & Hydra Wrap",
+      "Clear Press-Fit Lid Included",
     ],
-    images: ["/showroom/products/drinkware-midnight-zk-glass.png"],
+    images: ["/showroom/products/1014201-white.webp"],
     variants: [
-      { sku: "CM-JJ27-16OZ", size: "16OZ", color: "Smoked Frost", weight: 340, dropshippingPrice: 10.5, recommendPrice: 22.0 },
-    ],
-  },
-  {
-    id: "mithril-bamboo-vessel",
-    title: "Mithril Light Client 16oz Vessel",
-    description:
-      "Minimalist frosted glass desk vessel bearing the concentric Mithril multi-signature aggregation seal. Designed with crisp dark linework that stays razor-sharp against any cold brew or tonic.",
-    color: "Crystal Frost + Bamboo",
-    colorHex: "#A8B4C6",
-    category: "drinkware",
-    eyebrow: "16oz Studio Glass Vessel",
-    era: "Mithril Multi-Sig",
-    fabricSpec: "Frosted Glass · Bamboo Cap",
-    specs: [
-      "16oz Heavy-Base Glass Body",
-      "Bamboo Lid & Steel Straw Included",
-      "Intricate Stencil Line-Art",
-      "Zero-Fade Kiln Sublimation",
-    ],
-    images: ["/showroom/products/drinkware-mithril-vessel.png"],
-    variants: [
-      { sku: "CM-JJ26-16OZ", size: "16OZ", color: "Crystal Frost", weight: 335, dropshippingPrice: 10.5, recommendPrice: 22.0 },
+      {
+        sku: "W1JML7VY-1",
+        size: "12oz",
+        color: "White",
+        weight: 250,
+        dropshippingPrice: 11.39,
+        recommendPrice: 24.0,
+      },
     ],
   },
 
   // =========================================================================
-  // GEAR WALL (5 Sovereign Carry & Desk Artifacts — Preserved)
+  // GEAR WALL (Real POPCustoms Products from productos/Pads)
   // =========================================================================
   {
-    id: "eutxo-tote-bag",
-    title: "eUTXO Parallel Engine Tote",
+    id: "pc-1014168-retro-hydra-mousepad",
+    popcustomsId: "1014168",
+    title: "Retro Hydra Mouse Mat Pad",
     description:
-      "Heavy-duty 100% cotton canvas carryall stamped with the high-contrast eUTXO Parallel Transaction Engine schematic. Built for hardware wallets, laptops, and conference carry.",
-    color: "Obsidian Canvas",
-    colorHex: "#1C2028",
+      "Conquering high-throughput challenges. This rubber gaming mousepad features the retro arcade Hydra Head boss screen with crisp neon wireframe geometry and low-friction micro-weave tracking surface.",
+    color: "Black",
+    colorHex: "#17191F",
+    availableColors: ["Black"],
+    colorImages: {
+      Black: [
+        "/showroom/products/1014168-black.webp",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/V/20261124/1795526557-2-YOFEJdVWzV.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/V/20261124/1795526557-3-YOFEJdVWzV.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/V/20261124/1795526557-4-YOFEJdVWzV.jpeg",
+      ],
+    },
     category: "gear",
-    eyebrow: "100% Cotton Utility Tote",
-    era: "Basho · Concurrency",
-    fabricSpec: "Heavyweight 100% Cotton Canvas",
-    specs: [
-      "Reinforced Twin Webbing Handles",
-      "High-Contrast Comic Ink DTG",
-      "Fits 16-Inch Laptop + Hardware",
-      "1-Inch Safe-Seam Print Margin",
-    ],
-    images: ["/showroom/products/gear-eutxo-tote.png"],
-    variants: [
-      { sku: "CM-BD1-OS", size: "ONE SIZE", color: "Obsidian Canvas", weight: 240, dropshippingPrice: 11.8, recommendPrice: 26.0 },
-    ],
-  },
-  {
-    id: "daedalus-iphone-case",
-    title: "Daedalus Synced iPhone 15 Pro Case",
-    description:
-      "Impact-resistant matte polycarbonate shell featuring the vintage Daedalus full-node 99.9% sync terminal graphic, precision-aligned below the triple-lens camera array.",
-    color: "Matte Titanium Black",
-    colorHex: "#14171E",
-    category: "gear",
-    eyebrow: "Protective Polycarbonate Shell",
-    era: "Byron · Daedalus Node",
-    fabricSpec: "Matte PC Shell · UV Flatbed Print",
-    specs: [
-      "Raised Camera Bezel Protection",
-      "Anti-Fingerprint Matte Coat",
-      "Scratch-Resistant UV Flatbed Ink",
-      "Precision Tactile Side Buttons",
-    ],
-    images: ["/showroom/products/gear-daedalus-case.png"],
-    variants: [
-      { sku: "CM-ZC15P-15P", size: "iPhone 15 Pro", color: "Matte Black", weight: 65, dropshippingPrice: 12.2, recommendPrice: 29.0 },
-      { sku: "CM-ZC15P-15PM", size: "15 Pro Max", color: "Matte Black", weight: 72, dropshippingPrice: 12.2, recommendPrice: 29.0 },
-    ],
-  },
-  {
-    id: "plutus-leather-journal",
-    title: "Plutus Playground A5 Journal",
-    description:
-      "Hardcover PU leather A5 field notebook engineered for drafting formal Plutus validators, governance rationales, and cold-storage architecture diagrams.",
-    color: "Espresso Obsidian",
-    colorHex: "#2C221E",
-    category: "gear",
-    eyebrow: "Laser-Engraved A5 Notebook",
-    era: "Goguen · Ada Lovelace",
-    fabricSpec: "PU Leather Cover · 192 Ruled Pages",
-    specs: [
-      "Precision Laser-Engraved Cover",
-      "Heavy Elastic Closure Band",
-      "Lay-Flat Stitched Spine Binding",
-      "A5 Architect Format",
-    ],
-    images: ["/showroom/products/gear-plutus-journal.png"],
-    variants: [
-      { sku: "CM-JJ20Z-A5", size: "A5", color: "Espresso Obsidian", weight: 310, dropshippingPrice: 15.5, recommendPrice: 34.0 },
-    ],
-  },
-  {
-    id: "sovereign-key-flask",
-    title: "The Sovereign Key 6oz Flask",
-    description:
-      "6oz stainless steel pocket reserve wrapped in dark charcoal PU leather with knurled steel screw cap. Engraved with the Private Key Reserve heraldic seal.",
-    color: "Charcoal Leather + Steel",
-    colorHex: "#2A2628",
-    category: "gear",
-    eyebrow: "6oz Leather-Wrapped Hip Flask",
-    era: "Byron · Sovereign Custody",
-    fabricSpec: "304 Stainless Steel · PU Leather",
-    specs: [
-      "6oz Food-Grade Stainless Core",
-      "Laser-Ablated Charcoal Wrap",
-      "Captive Knurled Screw Cap",
-      "Arrives in Presentation Box",
-    ],
-    images: ["/showroom/products/gear-sovereign-flask.png"],
-    variants: [
-      { sku: "CM-JJ58-6OZ", size: "6OZ", color: "Charcoal Leather", weight: 210, dropshippingPrice: 16.0, recommendPrice: 36.0 },
-    ],
-  },
-  {
-    id: "hydra-desk-mat",
-    title: "Hydra Head L2 LED Desk Mat",
-    description:
-      "Full-width low-friction rubber workstation mat bordered by Cardano Blue edge piping. Displays the isomorphic Hydra Head state-channel execution schematic in crisp high-contrast print.",
-    color: "Carbon + Cardano Blue",
-    colorHex: "#12151C",
-    category: "gear",
-    eyebrow: "Wide LED Workstation Mat",
+    eyebrow: "Retro Arcade Workstation Pad",
     era: "Basho · Hydra L2",
-    fabricSpec: "Micro-Weave Rubber · 800×300mm",
+    fabricSpec: "Micro-Weave Cloth · Non-Slip Rubber",
     specs: [
-      "800×300mm Full Keyboard Surface",
-      "Cardano Blue LED Fiber Edge",
+      "Low-Friction Precision Tracking Surface",
       "Anti-Slip Vulcanized Rubber Base",
-      "Full-Bleed 5700px Master Print",
+      "High-Contrast Retro Arcade Hydra Print",
+      "Reinforced Stitched Perimeter",
     ],
-    images: ["/showroom/products/gear-hydra-deskmat.png"],
+    images: ["/showroom/products/1014168-black.webp"],
     variants: [
-      { sku: "CM-JJ11-XL", size: "800×300MM", color: "Carbon Blue", weight: 580, dropshippingPrice: 19.5, recommendPrice: 42.0 },
+      {
+        sku: "W3E48VMW-1",
+        size: "Universal",
+        color: "Black",
+        weight: 75,
+        dropshippingPrice: 10.19,
+        recommendPrice: 22.0,
+      },
     ],
   },
 ];

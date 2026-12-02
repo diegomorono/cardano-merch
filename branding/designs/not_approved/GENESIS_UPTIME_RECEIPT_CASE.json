@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0",
+  "name": "GENESIS_UPTIME_RECEIPT_CASE",
+  "title": "Ghostchain Archival Receipt iPhone 15 Case",
+  "prompt": "Flat 2D full-bleed vertical rectangular brutalist editorial print design (3:4 portrait aspect ratio) covering 100% of the canvas edge-to-edge on solid Warm Archival Paper Cream (#EAE4D7). Leave the entire top-left quadrant (48% width by 38% height) completely plain open Warm Archival Paper Cream with zero graphics or text for iPhone camera island clearance, keeping clean 12% margins from all outer edges. In the top-right safe area place a subtle small Prussian Cobalt (#0033AD) geometric ring of concentric Cardano dots. Across the middle and lower-center optical zone, render a crisp archival ledger slip in Sharp Charcoal Typewriter Ink (#14161B) with clean thin horizontal rules and legible monospace lines reading: 'GENESIS: 2017-09-29 / DOWNTIME: 0000 / SLASHING: NONE / STATUS: GHOSTCHAIN / UPTIME: 100.00%'. Below the list, place a clean solid Oxidized Stamp Red (#B03A2E) rectangular stamp reading 'VERIFIED'. Flat 2D printmaking aesthetic, 100% opaque ink, zero drop shadows, zero 3D phone mockup.",
+  "description": "They meant Ghostchain as an insult. Seven years of unbroken block production turned it into the dryest punchline in crypto.\n\nPrinted edge-to-edge on a rigid matte polycarbonate shell for iPhone 15 with full top-left camera island clearance and clean wrap bevel margins. Wipe gently with a clean dry cloth to maintain the crisp archival ink finish.\n\nReads like an exhibition receipt from a Swiss design archive while quietly settling the uptime debate.",
+  "tags": [
+    "Phone Case",
+    "iPhone 15",
+    "Polycarbonate",
+    "Protective Case",
+    "Archival Cream",
+    "Sublimation Wrap",
+    "Cardano",
+    "Ghostchain",
+    "Uptime 100%",
+    "Editorial Print",
+    "ADA",
+    "Dry Wit"
+  ],
+  "layout": {
+    "background_color": [234, 228, 215],
+    "exclude_from_foreground": false,
+    "aggressiveness": 1
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/not_approved/genesis_uptime_receipt_case.png",
+    "optimal_garment": "iPhone 15 Phone Case",
+    "target_side": "Back",
+    "canvas_size": [2136, 2800],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 0,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Full-bleed 2136x2800 (0.76:1) polycarbonate back wrap keeping top-left [0,0,1020,1020] camera safe zone open cream and 0.25in bevel margin inset."
+  },
+  "creative_brief": {
+    "collection": "Defiance Archive",
+    "storyHook": "Turning the Ghostchain nickname into a deadpan archival uptime receipt with zero defensive shouting.",
+    "artDirection": "Editorial Brutalist Archival Print",
+    "emotionalAxis": "contrarian-edge",
+    "placementZone": "front-center",
+    "wearabilityContext": "Warm bone paper-tone editorial phone case made to sit face-down at coffee tables and meetups.",
+    "socialHeadline": "Downtime: 0000. Slashing: None. The deadpan Ghostchain receipt for iPhone 15."
+  },
+  "wearability_audit": {
+    "public_context_passed": true,
+    "dual_attraction_passed": true,
+    "anti_slop_passed": true,
+    "dtg_physics_passed": true,
+    "wearability_passed": true
+  },
+  "social_distribution": {
+    "x_post": "GENESIS: 2017-09-29\nDOWNTIME: 0000\nSLASHING: NONE\nSTATUS: GHOSTCHAIN\n\nDry archival ink on matte polycarbonate for iPhone 15.\n\nhttps://cardano-merch.vercel.app",
+    "register": "Confident Contrarian Edge"
+  }
+}

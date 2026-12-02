@@ -19,7 +19,6 @@ import {
   SHOWROOM_WALLS,
   WallId,
 } from "./types";
-import { VaultInfoModal } from "./VaultInfoModal";
 
 interface SpatialRoomStageProps {
   initialProductId?: string | null;
@@ -59,7 +58,6 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
     return matched ? matched.id : null;
   });
   const [isBagOpen, setIsBagOpen] = useState<boolean>(false);
-  const [isInfoOpen, setIsInfoOpen] = useState<boolean>(false);
   const [flyClones, setFlyClones] = useState<FlyCloneItem[]>([]);
   const [bagBounceTick, setBagBounceTick] = useState<number>(0);
 
@@ -193,15 +191,13 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
       if (event.key === "Escape") {
         if (isBagOpen) {
           setIsBagOpen(false);
-        } else if (isInfoOpen) {
-          setIsInfoOpen(false);
         } else if (inspectedProductId) {
           setInspectedProductId(null);
         }
         return;
       }
 
-      if (isBagOpen || isInfoOpen) return;
+      if (isBagOpen) return;
 
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         const delta = event.key === "ArrowRight" ? 1 : -1;
@@ -237,7 +233,6 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
     inspectedProductId,
     inspectedSiblings,
     isBagOpen,
-    isInfoOpen,
     handleSelectSibling,
   ]);
 
@@ -388,7 +383,7 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
                 <FixtureGridWall
                   variant="drinkware"
                   title="Drinkware"
-                  subtitle="Architectural Steel & Frosted Vessels"
+                  subtitle="Insulated Steel Mugs & Tumblers"
                   items={drinkwareItems}
                   onInspectProduct={handleInspectProduct}
                   isInspecting={Boolean(inspectedProduct)}
@@ -399,7 +394,7 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
                 <FixtureGridWall
                   variant="gear"
                   title="Gear"
-                  subtitle="Sovereign Carry & Desk Hardware"
+                  subtitle="Workstation Pads & Desk Hardware"
                   items={gearItems}
                   onInspectProduct={handleInspectProduct}
                   isInspecting={Boolean(inspectedProduct)}
@@ -427,12 +422,7 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
         bagBounceTick={bagBounceTick}
         cartIconRef={cartIconRef}
         onOpenBag={() => {
-          setIsInfoOpen(false);
           setIsBagOpen(true);
-        }}
-        onOpenInfo={() => {
-          setIsBagOpen(false);
-          setIsInfoOpen(true);
         }}
         onResetHome={handleResetHome}
       />
@@ -448,12 +438,6 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
         isOpen={isBagOpen}
         onClose={() => setIsBagOpen(false)}
         products={catalog}
-      />
-
-      {/* VAULT INFO MODAL */}
-      <VaultInfoModal
-        isOpen={isInfoOpen}
-        onClose={() => setIsInfoOpen(false)}
       />
     </main>
   );

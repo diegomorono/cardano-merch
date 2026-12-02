@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.0",
+  "name": "HYDRA_ISOMORPHIC_HEADS_CASE",
+  "title": "Hydra Isomorphic Heads iPhone 15 Pro Max Case",
+  "prompt": "2D flat full-bleed vertical rectangular print design (3:4 portrait aspect ratio) covering 100% of the canvas edge-to-edge in solid Matte Obsidian Charcoal (#111318) for an iPhone 15 Pro Max case. Leave the entire top-left quadrant (48% width by 38% height) completely plain unbroken Matte Obsidian Charcoal (#111318) with zero graphics or text for the iPhone camera bump clearance. Anchored in the center-to-lower-right optical area sits a high-contrast dithered retro-futuristic stipple illustration of a cybernetic three-headed Hydra serpent rendered in binary halftone dot-matrix engraving, its three metallic heads converging into a single crystalline L1 state-channel core at the lower center. Rendered in oxidized copper (#C86D32), Cardano cobalt (#0033AD), and titanium silver (#C8CDD6) with heavy ink contours (>5px). Lower-center clean monospace lettering reads 'HYDRA · L2 HEADS'. Zero smooth airbrush glow, zero radial transparency blur, zero drop shadows, zero 3D phone mockup.",
+  "description": "Isomorphic state channels take L1 deterministic security and multiply throughput off-chain without breaking UTXO rules. This stipple-engraved cybernetic Hydra captures that architecture in copper and cobalt.\n\nBuilt on a matte polycarbonate shell for iPhone 15 Pro Max with unobstructed upper-left camera island clearance and full wrap-bevel margins. Wipe gently with a clean dry cloth.\n\nEngineered for builders who appreciate clean Layer 2 math in daily carry.",
+  "tags": [
+    "Phone Case",
+    "iPhone 15 Pro Max",
+    "Polycarbonate",
+    "Protective Case",
+    "Matte Obsidian",
+    "Sublimation Wrap",
+    "Cardano",
+    "Hydra L2",
+    "Dithered Retro-Futurism",
+    "Basho Era",
+    "ADA",
+    "State Channels"
+  ],
+  "layout": {
+    "background_color": [
+      17,
+      19,
+      24
+    ],
+    "exclude_from_foreground": false,
+    "aggressiveness": 1
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/not_approved/hydra_isomorphic_heads_case.png",
+    "optimal_garment": "iPhone 15 Pro Max Phone Case",
+    "target_side": "Back",
+    "canvas_size": [
+      2136,
+      2800
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 0,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Full-bleed 2136x2800 (0.76:1) polycarbonate back wrap with unobstructed top-left [0,0,1020,1020] camera safe zone and 0.25in bevel clearance."
+  },
+  "creative_brief": {
+    "collection": "Basho Velocity",
+    "visualStyle": "Dithered Retro-Futurism",
+    "loreAnchor": "Basho Era Hydra Isomorphic State Channels",
+    "storyHook": "Cybernetic three-headed Hydra engraved in binary halftone stipples converging on an L1 state-channel core.",
+    "artDirection": "Dithered Retro-Futurism in oxidized copper, cobalt, and titanium silver on matte obsidian",
+    "emotionalAxis": "intellectual-craft",
+    "placementZone": "front-center",
+    "wearabilityContext": "Dark technical daily carry for protocol engineers and Cardano builders.",
+    "socialHeadline": "Three metallic heads, one deterministic L1 core. Stipple-engraved Hydra case for iPhone 15 Pro Max."
+  },
+  "wearability_audit": {
+    "public_context_passed": true,
+    "dual_attraction_passed": true,
+    "anti_slop_passed": true,
+    "dtg_physics_passed": true,
+    "wearability_passed": true
+  },
+  "social_distribution": {
+    "x_post": "Isomorphic state channels: three cybernetic Hydra heads converging on one deterministic L1 core.\n\nBinary stipple engraving on matte obsidian polycarbonate for iPhone 15 Pro Max.\n\nhttps://cardano-merch.vercel.app",
+    "register": "Technical Swagger & Builder Wit"
+  }
+}

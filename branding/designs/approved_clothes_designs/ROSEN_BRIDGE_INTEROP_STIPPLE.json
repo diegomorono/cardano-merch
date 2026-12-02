@@ -1,0 +1,38 @@
+{
+  "name": "ROSEN_BRIDGE_INTEROP_STIPPLE",
+  "title": "Sovereign Bridge of Rosen Interoperability Grid",
+  "prompt": "Intricate geometric stencil art mapping a cryptographic bridge connecting two blockchains. Complex circuit line grids, Euler math diagrams, and stipple dot shading. Neon orange and charcoal colors on a flat solid white background.",
+  "description": "Centralized bridge operators suffer multi-million dollar hacks, but trustless cross-chain interoperability keeps your assets secure.\n\nThis Double Side Printed Unisex Crew Neck Short Sleeve T Shirt is crafted from 100% American cotton in a standard fit and lightweight 180GSM structure, featuring a classic crew neck and short sleeves. Wash by hand or machine wash cold, do not bleach, tumble dry low, do not iron, do not dry clean.\n\nOnly a limited run of these physical cryptographic monuments will be produced. Secure your place in ledger history before the block time runs out.",
+  "tags": [
+    "Apparel",
+    "Graphic Tee",
+    "Unisex",
+    "Cotton",
+    "Crew Neck",
+    "DTG Print",
+    "Rosen Bridge",
+    "Interoperability",
+    "Cardano",
+    "ADA Crypto",
+    "eUTXO",
+    "Blockchain"
+  ],
+  "layout": {
+    "background_color": [
+      255,
+      255,
+      255
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/rosen_bridge_interop_stipple.png",
+    "optimal_garment": "Double Side Printed Unisex Crew Neck Short Sleeve T Shirts (Only Ship by Your Label )",
+    "target_side": "Front",
+    "x_axis_alignment": 500,
+    "y_axis_drop": 850,
+    "scaling_percentage": 75,
+    "visual_weight_adjustment": "Centered horizontally. Vertical drop set to 850 pixels (approx. 2.8 inches) to position the design below the crewneck collar ribbing, adjusted upward by 4.5% optical offset to balance vertical gravity."
+  }
+}
