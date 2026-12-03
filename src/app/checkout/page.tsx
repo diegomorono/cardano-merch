@@ -156,6 +156,12 @@ function CheckoutContent() {
   // Success States
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [trackingNumber, setTrackingNumber] = useState<string | null>(null);
+  const [confirmedSnapshot, setConfirmedSnapshot] = useState<{
+    items: typeof items;
+    subtotal: number;
+    shippingCost: number;
+    shippingMethod: "Standard" | "Express";
+  } | null>(null);
 
   // Fetch shipping options whenever country code or cart items change
   useEffect(() => {
@@ -283,6 +289,14 @@ function CheckoutContent() {
       const data = await res.json();
 
       if (res.ok && data.success) {
+        // Snapshot purchased items & totals before clearing the cart
+        setConfirmedSnapshot({
+          items: [...items],
+          subtotal: total,
+          shippingCost,
+          shippingMethod: selectedMethod,
+        });
+
         // Clear order cart from localStorage via React context
         clearCart();
         
@@ -303,6 +317,11 @@ function CheckoutContent() {
   };
 
   const labelClass = "block text-[10px] font-black uppercase tracking-[0.2em] text-white/40 mb-3 ml-1";
+  const isConfirmed = Boolean(orderNumber && confirmedSnapshot);
+  const displayItems = isConfirmed ? confirmedSnapshot!.items : items;
+  const displaySubtotal = isConfirmed ? confirmedSnapshot!.subtotal : total;
+  const displayShippingCost = isConfirmed ? confirmedSnapshot!.shippingCost : shippingCost;
+  const displayShippingMethod = isConfirmed ? confirmedSnapshot!.shippingMethod : selectedMethod;
 
   return (
     <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -311,16 +330,18 @@ function CheckoutContent() {
       <div className="lg:col-span-5 space-y-10 order-1 lg:order-1">
         <div className="space-y-2">
           <h2 className="text-4xl font-black font-heading tracking-tighter uppercase">Order Vault</h2>
-          <p className="text-white/40 text-sm font-light uppercase tracking-widest">Verify your selection</p>
+          <p className="text-white/40 text-sm font-light uppercase tracking-widest">
+            {isConfirmed ? "Confirmed order manifest" : "Verify your selection"}
+          </p>
         </div>
 
         <div className="vault-card rounded-[2.5rem] p-10 space-y-8">
           <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-4 custom-scrollbar">
             <AnimatePresence mode="popLayout">
-              {items.length === 0 ? (
+              {displayItems.length === 0 ? (
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-white/20 text-center py-10 uppercase tracking-[0.3em] font-black italic">Vault Empty</motion.p>
               ) : (
-                items.map((c) => (
+                displayItems.map((c) => (
                   <motion.div 
                     layout
                     key={c.sku} 
@@ -336,17 +357,23 @@ function CheckoutContent() {
                         <span className="opacity-30">|</span>
                         <span>SKU: {c.sku.split('-').pop()}</span>
                       </div>
-                      <div className="flex items-center gap-4 pt-2">
-                        <div className="flex items-center bg-white/5 rounded-lg border border-white/10 px-2 py-1">
-                          <button onClick={() => updateQuantity(c.sku, c.quantity - 1)} className="p-1 hover:text-white text-white/30 border-none bg-transparent cursor-pointer"><Minus size={12} /></button>
-                          <span className="text-xs font-black font-heading w-6 text-center">{c.quantity}</span>
-                          <button onClick={() => updateQuantity(c.sku, c.quantity + 1)} className="p-1 hover:text-white text-white/30 border-none bg-transparent cursor-pointer"><Plus size={12} /></button>
+                      {isConfirmed ? (
+                        <p className="text-[11px] font-bold uppercase tracking-widest text-white/45 pt-1">
+                          Qty: {c.quantity}
+                        </p>
+                      ) : (
+                        <div className="flex items-center gap-4 pt-2">
+                          <div className="flex items-center bg-white/5 rounded-lg border border-white/10 px-2 py-1">
+                            <button onClick={() => updateQuantity(c.sku, c.quantity - 1)} className="p-1 hover:text-white text-white/30 border-none bg-transparent cursor-pointer"><Minus size={12} /></button>
+                            <span className="text-xs font-black font-heading w-6 text-center">{c.quantity}</span>
+                            <button onClick={() => updateQuantity(c.sku, c.quantity + 1)} className="p-1 hover:text-white text-white/30 border-none bg-transparent cursor-pointer"><Plus size={12} /></button>
+                          </div>
+                          <button onClick={() => removeFromCart(c.sku)} className="text-white/20 hover:text-red-500 transition-colors border-none bg-transparent cursor-pointer flex items-center gap-1">
+                            <Trash2 size={12} />
+                            <span className="text-[10px] font-black uppercase tracking-widest">Eject</span>
+                          </button>
                         </div>
-                        <button onClick={() => removeFromCart(c.sku)} className="text-white/20 hover:text-red-500 transition-colors border-none bg-transparent cursor-pointer flex items-center gap-1">
-                          <Trash2 size={12} />
-                          <span className="text-[10px] font-black uppercase tracking-widest">Eject</span>
-                        </button>
-                      </div>
+                      )}
                     </div>
                     <p className="font-heading font-black text-xl text-white/90">${(c.price * c.quantity).toFixed(2)}</p>
                   </motion.div>
@@ -358,16 +385,16 @@ function CheckoutContent() {
           <div className="pt-6 space-y-4">
             <div className="flex justify-between text-white/40 text-xs uppercase tracking-[0.2em]">
               <span>Subtotal</span>
-              <span>${total.toFixed(2)}</span>
+              <span>${displaySubtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-white/40 text-xs uppercase tracking-[0.2em]">
-              <span>Shipping ({selectedMethod})</span>
-              <span>{shippingCost === 0 ? "FREE" : `$${shippingCost.toFixed(2)}`}</span>
+              <span>Shipping ({displayShippingMethod})</span>
+              <span>{displayShippingCost === 0 ? "FREE" : `$${displayShippingCost.toFixed(2)}`}</span>
             </div>
             <div className="border-t border-white/10 pt-6 flex justify-between items-baseline">
               <span className="font-heading font-black text-2xl uppercase tracking-tighter italic">Total Amount</span>
               <div className="text-right">
-                <span className="block text-4xl font-heading font-black text-cardano-blue italic tracking-tighter">${(total + shippingCost).toFixed(2)}</span>
+                <span className="block text-4xl font-heading font-black text-cardano-blue italic tracking-tighter">${(displaySubtotal + displayShippingCost).toFixed(2)}</span>
                 <span className="text-[10px] font-bold text-white/20 uppercase tracking-widest">USD Only</span>
               </div>
             </div>
