@@ -1,7 +1,9 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Command, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Command, Globe, ShieldCheck, Sparkles, X } from "lucide-react";
+import type { CountryShippingSummary } from "@/lib/shipping/types";
 
 interface VaultInfoModalProps {
   isOpen: boolean;
@@ -23,6 +25,26 @@ const CONTROLS = [
 ] as const;
 
 export function VaultInfoModal({ isOpen, onClose }: VaultInfoModalProps) {
+  const [zones, setZones] = useState<CountryShippingSummary[]>([]);
+  const [rateMeta, setRateMeta] = useState<{ rateVersion?: string; isFallback?: boolean } | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let cancelled = false;
+    fetch("/api/shipping?country=US")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data) {
+          setZones(Array.isArray(data.zones) ? data.zones : []);
+          setRateMeta(data.metadata ?? null);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen]);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -100,6 +122,56 @@ export function VaultInfoModal({ isOpen, onClose }: VaultInfoModalProps) {
                     </div>
                   ))}
                 </div>
+
+                {/* Global Shipping Summary */}
+                {zones.length > 0 && (
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-white/50">
+                      <span className="flex items-center gap-2">
+                        <Globe className="w-3.5 h-3.5 text-[#4D88FF]" />
+                        <span>Global Shipping Matrix</span>
+                      </span>
+                      {rateMeta?.rateVersion && (
+                        <span className="text-[9px] font-mono text-white/35">
+                          v{rateMeta.rateVersion.slice(0, 8)}
+                          {rateMeta.isFallback ? " · Fallback" : ""}
+                        </span>
+                      )}
+                    </div>
+                    <div className="rounded-2xl bg-black/30 border border-white/8 divide-y divide-white/8 max-h-44 overflow-y-auto">
+                      {zones.map((z) => (
+                        <div
+                          key={z.countryCode}
+                          className="flex items-center justify-between gap-3 px-4 py-2 text-[11px]"
+                        >
+                          <span className="font-semibold text-white/85">{z.zoneName}</span>
+                          <div className="flex items-center gap-2 text-right">
+                            <span
+                              className={
+                                z.freeStandardShipping
+                                  ? "text-emerald-300 font-semibold"
+                                  : z.standardAvailable
+                                    ? "text-white/70"
+                                    : "text-white/35"
+                              }
+                            >
+                              Std:{" "}
+                              {!z.standardAvailable
+                                ? "N/A"
+                                : z.freeStandardShipping
+                                  ? "FREE"
+                                  : `$${(z.standardBaseRateUsd ?? 0).toFixed(2)}`}
+                            </span>
+                            <span className="text-white/20">|</span>
+                            <span className="text-white/75">
+                              Exp: ${(z.expressBaseRateUsd ?? 0).toFixed(2)}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {/* Spatial Navigation Controls */}
                 <div className="space-y-2.5">

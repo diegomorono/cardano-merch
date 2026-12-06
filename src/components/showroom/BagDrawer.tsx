@@ -1,9 +1,12 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { ArrowRight, Globe, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import countriesData from "@/lib/countries-data.json";
+import { ShippingOption } from "@/lib/shipping/types";
 import { Product } from "./types";
 
 interface BagDrawerProps {
@@ -15,6 +18,49 @@ interface BagDrawerProps {
 export function BagDrawer({ isOpen, onClose, products }: BagDrawerProps) {
   const { items, updateQuantity, removeFromCart, total } = useCart();
   const router = useRouter();
+  const [estimateCountry, setEstimateCountry] = useState<string>("US");
+  const [estimatedOptions, setEstimatedOptions] = useState<ShippingOption[]>([]);
+  const [estimateReason, setEstimateReason] = useState<string>("");
+  const [loadingEstimate, setLoadingEstimate] = useState<boolean>(false);
+
+  const itemsSignature = JSON.stringify(items.map((i) => ({ sku: i.sku, quantity: i.quantity })));
+
+  useEffect(() => {
+    if (!isOpen || items.length === 0) {
+      return;
+    }
+
+    let cancelled = false;
+    const fetchEstimate = async () => {
+      setLoadingEstimate(true);
+      try {
+        const res = await fetch("/api/shipping", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cart: items.map(({ sku, quantity }) => ({ sku, quantity })),
+            country_code: estimateCountry,
+            subtotal: total,
+          }),
+        });
+        if (!res.ok || cancelled) return;
+        const data = await res.json();
+        if (!cancelled) {
+          setEstimatedOptions(data.options || []);
+          setEstimateReason(data.freeShipping?.reason || "");
+        }
+      } catch {
+        // Retain prior estimate on transient network failure
+      } finally {
+        if (!cancelled) setLoadingEstimate(false);
+      }
+    };
+
+    void fetchEstimate();
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, estimateCountry, itemsSignature, items, total]);
 
   const totalCount = items.reduce((acc, item) => acc + item.quantity, 0);
 
@@ -177,6 +223,52 @@ export function BagDrawer({ isOpen, onClose, products }: BagDrawerProps) {
 
             {/* Footer */}
             <div className="px-6 py-5 border-t border-white/10 bg-[#090B10]/90 space-y-4">
+              {items.length > 0 && (
+                <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">
+                      <Globe className="w-3 h-3 text-[#4D88FF]" />
+                      Shipping Estimator
+                    </span>
+                    <select
+                      aria-label="Estimate shipping country"
+                      value={estimateCountry}
+                      onChange={(e) => setEstimateCountry(e.target.value)}
+                      className="bg-[#111520] border border-white/15 rounded-lg px-2 py-1 text-[10px] font-semibold text-white uppercase tracking-wider focus:outline-none focus:border-[#4D88FF]"
+                    >
+                      {countriesData.map((c) => (
+                        <option key={c.code} value={c.code} className="bg-[#111520] text-white">
+                          {c.name} ({c.code})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {loadingEstimate ? (
+                    <p className="text-[11px] text-white/40 animate-pulse">Calculating shipping rates...</p>
+                  ) : (
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap gap-2">
+                        {estimatedOptions.map((opt) => (
+                          <span
+                            key={opt.id}
+                            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${
+                              opt.cost === 0
+                                ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-300"
+                                : "bg-white/5 border-white/10 text-white/75"
+                            }`}
+                          >
+                            {opt.id}: {opt.cost === 0 ? "FREE" : `$${opt.cost.toFixed(2)}`}
+                          </span>
+                        ))}
+                      </div>
+                      {estimateReason && (
+                        <p className="text-[10px] text-white/45 leading-snug">{estimateReason}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
               <div className="flex items-center justify-between">
                 <span className="text-xs uppercase tracking-[0.2em] text-white/50">
                   Estimated Subtotal
@@ -186,7 +278,7 @@ export function BagDrawer({ isOpen, onClose, products }: BagDrawerProps) {
                 </span>
               </div>
               <p className="text-[11px] text-white/40">
-                Global POPCustoms fulfillment &amp; live shipping rates calculated at checkout.
+                Verified POPCustoms shipping &amp; final totals confirmed at checkout.
               </p>
               <button
                 type="button"

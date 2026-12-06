@@ -59,9 +59,10 @@ export async function GET(req: Request) {
     }
 
     console.log(`[Confirm Order]: Fulfilling order ${orderNumber} via POPCustoms...`);
+    const shippingMethod = metadata.shipping_method === "Express" ? "Express" : "Standard";
     
     // submitOrderToPopCustoms is fully idempotent and resolves duplication errors internally
-    const result = await submitOrderToPopCustoms(cart, shipping, orderNumber);
+    const result = await submitOrderToPopCustoms(cart, shipping, orderNumber, shippingMethod);
     console.log(`[Confirm Order]: POPCustoms Fulfillment complete:`, result);
 
     return NextResponse.json({

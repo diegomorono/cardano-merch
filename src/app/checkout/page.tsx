@@ -7,7 +7,7 @@ import { ShoppingCart, ArrowLeft, Shield, Package, Trash2, Plus, Minus, Command,
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import countriesData from "@/lib/countries-data.json";
-import { ShippingOption } from "@/lib/shipping";
+import { FreeShippingEvaluation, ResolvedShippingMetadata, ShippingOption } from "@/lib/shipping";
 
 interface ShippingForm {
   name: string;
@@ -142,6 +142,9 @@ function CheckoutContent() {
   const [selectedMethod, setSelectedMethod] = useState<"Standard" | "Express">("Standard");
   const [shippingCost, setShippingCost] = useState<number>(0);
   const [loadingShipping, setLoadingShipping] = useState<boolean>(false);
+  const [freeShippingInfo, setFreeShippingInfo] = useState<FreeShippingEvaluation | null>(null);
+  const [shippingMeta, setShippingMeta] = useState<ResolvedShippingMetadata | null>(null);
+  const [isCountryMapped, setIsCountryMapped] = useState<boolean>(true);
 
   // E2E Test State
   const [showStripeOverlay, setShowStripeOverlay] = useState(false);
@@ -179,12 +182,17 @@ function CheckoutContent() {
           body: JSON.stringify({
             cart: items.map(({ sku, quantity }) => ({ sku, quantity })),
             country_code: shipping.country_code,
+            region_code: shipping.state,
+            subtotal: total,
           }),
         });
         if (res.ok) {
           const data = await res.json();
           const options: ShippingOption[] = data.options || [];
           setShippingOptions(options);
+          setFreeShippingInfo(data.freeShipping ?? null);
+          setShippingMeta(data.metadata ?? null);
+          setIsCountryMapped(data.destination?.isCountryMapped ?? true);
 
           // Preserve user intent if the selected method is still available in the new options list.
           // Otherwise, fallback to Standard if available, or Express.
@@ -497,7 +505,25 @@ function CheckoutContent() {
 
             {/* Dynamic Shipping Selection Strategy Section */}
             <div className="space-y-4">
-              <label className={labelClass}>Delivery Strategy</label>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className={labelClass + " mb-0"}>Delivery Strategy</label>
+                {shippingMeta?.isFallback && (
+                  <span className="text-[9px] font-bold uppercase tracking-widest text-white/40">
+                    {!isCountryMapped ? "Unmapped Region · Rest of World Rates" : "Estimated Fallback Rates"}
+                  </span>
+                )}
+              </div>
+              {freeShippingInfo && (
+                <div
+                  className={`px-4 py-2.5 rounded-xl border text-[11px] font-medium tracking-wide ${
+                    freeShippingInfo.qualified
+                      ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-300"
+                      : "bg-white/5 border-white/10 text-white/60"
+                  }`}
+                >
+                  {freeShippingInfo.reason}
+                </div>
+              )}
               {loadingShipping ? (
                 <div className="text-white/30 text-xs font-heading font-black uppercase tracking-widest py-6 border border-white/5 bg-white/5 rounded-2xl text-center animate-pulse">
                   Recalculating Transit Options...

@@ -1,0 +1,338 @@
+/**
+ * @jest-environment node
+ */
+
+import { productsCatalog } from "@/lib/catalog";
+import { resolveShippingOptions } from "@/lib/shipping/resolver";
+import {
+  clearShippingRateCache,
+  getActiveRateSnapshot,
+  loadStaticFallbackSnapshot,
+} from "@/lib/shipping/rate-store";
+import { validatePopCustomsRateResponse } from "@/lib/shipping/schema";
+import { syncShippingRates } from "@/lib/shipping/popcustoms-sync";
+import { ShippingRateSnapshot } from "@/lib/shipping/types";
+import { POST as syncPost } from "@/app/api/shipping/sync/route";
+import { POST as shippingPost, GET as shippingGet } from "@/app/api/shipping/route";
+import { GET as healthGet } from "@/app/api/shipping/health/route";
+import { POST as checkoutPost } from "@/app/api/checkout/route";
+
+// Mock Stripe so /api/checkout can be tested without live Stripe network calls
+const mockPaymentIntentsCreate = jest.fn(async (params: Record<string, unknown>) => ({
+  client_secret: "pi_test_secret_123",
+  amount: params.amount,
+  metadata: params.metadata,
+}));
+
+jest.mock("stripe", () => {
+  return jest.fn().mockImplementation(() => ({
+    paymentIntents: {
+      create: mockPaymentIntentsCreate,
+    },
+  }));
+});
+
+function findSkuByCodePrefix(popcustomsId: string): string {
+  const product = productsCatalog.find((p) => p.popcustomsId === popcustomsId);
+  if (!product || product.variants.length === 0) {
+    throw new Error(`Test fixture product ${popcustomsId} not found in catalog`);
+  }
+  return product.variants[0].sku;
+}
+
+describe("Shipping Architecture: Resolver, Sync, Fallback & Server Integrity", () => {
+  const originalEnv = process.env;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    clearShippingRateCache();
+    process.env = { ...originalEnv };
+    delete process.env.DATABASE_URL;
+    delete process.env.POPCUSTOMS_SHIPPING_API_URL;
+    delete process.env.POPCUSTOMS_ACCOUNT;
+    delete process.env.POPCUSTOMS_PASSWORD;
+    delete process.env.POPCUSTOMS_STORE_ID;
+  });
+
+  afterAll(() => {
+    process.env = originalEnv;
+  });
+
+  test("resolves free standard shipping for US, EU, and JP, paid standard for MX/AU, and Express-only for Rest Of World", () => {
+    const snapshot = loadStaticFallbackSnapshot();
+    const mugSku = findSkuByCodePrefix("1013998"); // GC1211
+
+    // 1. US -> Free Standard + Express ($24.26 for GC1211)
+    const us = resolveShippingOptions(
+      { destination: { countryCode: "US" }, items: [{ sku: mugSku, quantity: 1 }] },
+      snapshot
+    );
+    expect(us.destination.isCountryMapped).toBe(true);
+    expect(us.freeShipping.qualified).toBe(true);
+    expect(us.freeShipping.status).toBe("qualified");
+    const usStd = us.options.find((o) => o.id === "Standard");
+    const usExp = us.options.find((o) => o.id === "Express");
+    expect(usStd?.cost).toBe(0);
+    expect(usStd?.isFree).toBe(true);
+    expect(usExp?.cost).toBe(24.26);
+
+    // 2. DE (Europe) -> Free Standard + Express ($30.76 for GC1211)
+    const de = resolveShippingOptions(
+      { destination: { countryCode: "DE" }, items: [{ sku: mugSku, quantity: 1 }] },
+      snapshot
+    );
+    expect(de.freeShipping.qualified).toBe(true);
+    expect(de.options.find((o) => o.id === "Standard")?.cost).toBe(0);
+    expect(de.options.find((o) => o.id === "Express")?.cost).toBe(30.76);
+
+    // 3. MX (Mexico) -> Paid Standard ($2.00 for GC1211) + Express ($28.26)
+    const mx = resolveShippingOptions(
+      { destination: { countryCode: "MX" }, items: [{ sku: mugSku, quantity: 1 }] },
+      snapshot
+    );
+    expect(mx.freeShipping.qualified).toBe(false);
+    expect(mx.options.find((o) => o.id === "Standard")?.cost).toBe(2);
+    expect(mx.options.find((o) => o.id === "Express")?.cost).toBe(28.26);
+
+    // 4. BR (Rest Of World) -> Standard unavailable, Express required ($89.26 for GC1211)
+    const br = resolveShippingOptions(
+      { destination: { countryCode: "BR" }, items: [{ sku: mugSku, quantity: 1 }] },
+      snapshot
+    );
+    expect(br.freeShipping.status).toBe("not_available");
+    expect(br.options.find((o) => o.id === "Standard")).toBeUndefined();
+    expect(br.options.find((o) => o.id === "Express")?.cost).toBe(89.26);
+  });
+
+  test("aggregates multi-item and mixed-SKU carts deterministically in integer cents", () => {
+    const snapshot = loadStaticFallbackSnapshot();
+    const hoodieProduct = productsCatalog.find((p) => p.garmentType === "hoodie");
+    if (!hoodieProduct) throw new Error("Expected a hoodie in catalog");
+    const hoodieSku = hoodieProduct.variants[0].sku; // GLD_C7
+    const mugSku = findSkuByCodePrefix("1013998"); // GC1211
+
+    // In US: GLD_C7 express = 24.99 base + 3.99 next; GC1211 express = 24.26 base + 4.26 next
+    // Anchor = GLD_C7 (24.99) + additional GC1211 (4.26) = 29.25
+    const mixedUs = resolveShippingOptions(
+      {
+        destination: { countryCode: "US" },
+        items: [
+          { sku: hoodieSku, quantity: 1 },
+          { sku: mugSku, quantity: 1 },
+        ],
+      },
+      snapshot
+    );
+
+    expect(mixedUs.metadata.mixedSku).toBe(true);
+    expect(mixedUs.metadata.itemCount).toBe(2);
+    expect(mixedUs.options.find((o) => o.id === "Standard")?.cost).toBe(0);
+    expect(mixedUs.options.find((o) => o.id === "Express")?.cost).toBe(29.25);
+  });
+
+  test("handles threshold-based free shipping rules cleanly", () => {
+    const customSnapshot: ShippingRateSnapshot = {
+      rateVersion: "test-threshold-v1",
+      source: "popcustoms_api",
+      status: "HEALTHY",
+      generatedAt: new Date().toISOString(),
+      lastSyncedAt: new Date().toISOString(),
+      rates: [
+        {
+          countryCode: "US",
+          regionCode: "",
+          productCode: "DEFAULT",
+          zoneName: "United States",
+          manufacturer: "pop",
+          shippingMethod: "standard",
+          available: true,
+          baseRateCents: 600,
+          perItemRateCents: 200,
+          freeShippingEnabled: true,
+          freeShippingThresholdCents: 7500,
+          currency: "USD",
+          estimatedDaysMin: 7,
+          estimatedDaysMax: 12,
+          sourceUpdatedAt: null,
+        },
+        {
+          countryCode: "US",
+          regionCode: "",
+          productCode: "DEFAULT",
+          zoneName: "United States",
+          manufacturer: "pop",
+          shippingMethod: "express",
+          available: true,
+          baseRateCents: 2100,
+          perItemRateCents: 0,
+          freeShippingEnabled: false,
+          freeShippingThresholdCents: null,
+          currency: "USD",
+          estimatedDaysMin: 3,
+          estimatedDaysMax: 5,
+          sourceUpdatedAt: null,
+        },
+      ],
+    };
+
+    const below = resolveShippingOptions(
+      {
+        destination: { countryCode: "US" },
+        items: [{ sku: "UNKNOWN-SKU-1", quantity: 1 }],
+        subtotalUsd: 50,
+      },
+      customSnapshot
+    );
+    expect(below.freeShipping.status).toBe("threshold_not_met");
+    expect(below.freeShipping.qualified).toBe(false);
+    expect(below.freeShipping.amountRemainingUsd).toBe(25);
+    expect(below.options.find((o) => o.id === "Standard")?.cost).toBe(6);
+
+    const above = resolveShippingOptions(
+      {
+        destination: { countryCode: "US" },
+        items: [{ sku: "UNKNOWN-SKU-1", quantity: 1 }],
+        subtotalUsd: 80,
+      },
+      customSnapshot
+    );
+    expect(above.freeShipping.status).toBe("qualified");
+    expect(above.freeShipping.qualified).toBe(true);
+    expect(above.freeShipping.amountRemainingUsd).toBe(0);
+    expect(above.options.find((o) => o.id === "Standard")?.cost).toBe(0);
+  });
+
+  test("falls back safely on unmapped/invalid country codes without returning $0 or NaN", () => {
+    const snapshot = loadStaticFallbackSnapshot();
+    const mugSku = findSkuByCodePrefix("1013998");
+
+    const unmapped = resolveShippingOptions(
+      { destination: { countryCode: "ZZ" }, items: [{ sku: mugSku, quantity: 1 }] },
+      snapshot
+    );
+
+    expect(unmapped.destination.isCountryMapped).toBe(false);
+    expect(unmapped.metadata.isFallback).toBe(true);
+    expect(unmapped.options.find((o) => o.id === "Standard")).toBeUndefined();
+    const exp = unmapped.options.find((o) => o.id === "Express");
+    expect(exp).toBeDefined();
+    expect(Number.isFinite(exp?.cost)).toBe(true);
+    expect(exp!.cost).toBeGreaterThan(0);
+  });
+
+  test("validates external POPCustoms payloads and preserves active rates when sync fails", async () => {
+    // 1. Reject malformed payload
+    const bad = validatePopCustomsRateResponse({ data: [{ country_code: "INVALID", base_rate: -5 }] });
+    expect(bad.ok).toBe(false);
+
+    // 2. Seed cache first, then simulate failed live POPCustoms sync (HTTP 500)
+    const initialSnap = await getActiveRateSnapshot();
+    expect(initialSnap.rates.length).toBeGreaterThan(100);
+
+    process.env.POPCUSTOMS_SHIPPING_API_URL = "https://mock.popcustoms.local/rates";
+    const failingFetch = jest.fn(async () => new Response("Internal Error", { status: 500 })) as unknown as typeof fetch;
+
+    const failResult = await syncShippingRates({
+      source: "popcustoms",
+      fetchImpl: failingFetch,
+    });
+
+    expect(failResult.ok).toBe(false);
+    expect(failResult.status).toBe("DEGRADED");
+
+    // Existing cached rates must remain intact
+    const afterFailSnap = await getActiveRateSnapshot();
+    expect(afterFailSnap.rateVersion).toBe(initialSnap.rateVersion);
+    expect(afterFailSnap.rates.length).toBe(initialSnap.rates.length);
+  });
+
+  test("enforces auth on /api/shipping/sync and exposes health & summary endpoints", async () => {
+    // Fail closed when secrets are missing
+    delete process.env.CRON_SECRET;
+    delete process.env.ADMIN_API_SECRET;
+    const unconfiguredRes = await syncPost(
+      new Request("http://localhost/api/shipping/sync", { method: "POST" })
+    );
+    expect(unconfiguredRes.status).toBe(503);
+
+    // Reject wrong secret
+    process.env.CRON_SECRET = "super-secret-cron";
+    const unauthorizedRes = await syncPost(
+      new Request("http://localhost/api/shipping/sync", {
+        method: "POST",
+        headers: { Authorization: "Bearer wrong-secret" },
+      })
+    );
+    expect(unauthorizedRes.status).toBe(401);
+
+    // Allow valid secret with seed dryRun
+    const authorizedRes = await syncPost(
+      new Request("http://localhost/api/shipping/sync", {
+        method: "POST",
+        headers: { Authorization: "Bearer super-secret-cron" },
+        body: JSON.stringify({ source: "seed", dryRun: true }),
+      })
+    );
+    expect(authorizedRes.status).toBe(200);
+    const syncJson = await authorizedRes.json();
+    expect(syncJson.ok).toBe(true);
+    expect(syncJson.totalRules).toBeGreaterThan(100);
+
+    // Health and Summary GET/POST
+    const healthRes = await healthGet();
+    expect(healthRes.status).toBe(200);
+
+    const summaryRes = await shippingGet(new Request("http://localhost/api/shipping?country=US"));
+    expect(summaryRes.status).toBe(200);
+    const summaryJson = await summaryRes.json();
+    expect(summaryJson.summary.freeStandardShipping).toBe(true);
+
+    const mugSku = findSkuByCodePrefix("1013998");
+    const quoteRes = await shippingPost(
+      new Request("http://localhost/api/shipping", {
+        method: "POST",
+        body: JSON.stringify({ cart: [{ sku: mugSku, quantity: 1 }], country_code: "DE" }),
+      })
+    );
+    expect(quoteRes.status).toBe(200);
+    const quoteJson = await quoteRes.json();
+    expect(quoteJson.freeShipping.qualified).toBe(true);
+  });
+
+  test("computes checkout shipping server-side and ignores client-tampered prices", async () => {
+    process.env.STRIPE_SECRET_KEY = "sk_test_mock_key";
+    const mugSku = findSkuByCodePrefix("1013998"); // $34.00 mug, GC1211
+
+    // Request Standard for BR (Rest Of World where Standard is unavailable) + attempt fake shippingCost
+    const res = await checkoutPost(
+      new Request("http://localhost/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cart: [{ sku: mugSku, quantity: 1 }],
+          shippingMethod: "Standard",
+          shippingCost: 0, // tampered client field must be ignored
+          shipping: {
+            name: "Ada Lovelace",
+            email: "ada@example.com",
+            address: "100 Main St",
+            city: "Sao Paulo",
+            state: "SP",
+            country_code: "BR",
+            zip_code: "01000-000",
+            phone_number: "+5511999999999",
+          },
+        }),
+      })
+    );
+
+    expect(res.status).toBe(200);
+    const json = await res.json();
+    // BR Express for GC1211 is $89.26; product is $34.00 => total = $123.26 (12326 cents)
+    expect(json.shippingMethod).toBe("Express");
+    expect(json.shippingCost).toBe(89.26);
+    expect(mockPaymentIntentsCreate).toHaveBeenCalledTimes(1);
+    const stripeArgs = mockPaymentIntentsCreate.mock.calls[0][0] as { amount: number };
+    expect(stripeArgs.amount).toBe(12326);
+  });
+});

@@ -1,22 +1,16 @@
 /**
  * Pseudo-code Logical Map:
- * 1. Import NextResponse.
- * 2. Import submitOrderToPopCustoms, CartItem, ShippingData.
- * 3. Define OrdersRequestBody with optional shippingMethod.
- * 4. Within the POST handler:
- *    - Extract cart, shipping, and shippingMethod from the body.
- *    - Generate a unique ADA order number.
- *    - Validate presence of shipping data.
- *    - If POPCUSTOMS_TEST_MODE is true:
- *      - Construct popCustomsPayload with dynamic shipping_method (Standard/Express).
- *      - Log the payload and return mock success.
- *    - If test mode is false:
- *      - Submit order directly via submitOrderToPopCustoms (we will modify submitOrderToPopCustoms to accept shippingMethod).
- *      - Return gateway response.
+ * 1. Import NextResponse, productsCatalog, resolveShippingQuote, and submitOrderToPopCustoms.
+ * 2. Validate cart SKUs and quantities against productsCatalog (server-side).
+ * 3. Re-compute shipping option and cost server-side via resolveShippingQuote().
+ * 4. If POPCUSTOMS_TEST_MODE === "true", log mock payload with server-verified shippingMethod and return mock success.
+ * 5. Otherwise dispatch to submitOrderToPopCustoms with server-verified shippingMethod.
  */
 
 import { NextResponse } from "next/server";
+import { productsCatalog } from "@/lib/catalog";
 import { submitOrderToPopCustoms, CartItem, ShippingData } from "@/lib/popcustoms";
+import { resolveShippingQuote } from "@/lib/shipping";
 
 interface OrdersRequestBody {
   cart?: CartItem[];
@@ -29,7 +23,7 @@ export async function POST(req: Request) {
     const body = (await req.json()) as OrdersRequestBody;
     const cart = body.cart || [];
     const shipping = body.shipping;
-    const shippingMethod = body.shippingMethod || "Standard";
+    const requestedMethod = body.shippingMethod === "Express" ? "Express" : "Standard";
     const orderNumber = `ADA-${Date.now()}`;
 
     if (!shipping) {
@@ -39,18 +33,60 @@ export async function POST(req: Request) {
       );
     }
 
+    if (!cart.length) {
+      return NextResponse.json(
+        { message: "VALIDATION ERROR: Cart is empty." },
+        { status: 400 }
+      );
+    }
+
+    let subtotalUsd = 0;
+    for (const item of cart) {
+      const qty = Math.floor(Number(item.quantity || 0));
+      if (!Number.isFinite(qty) || qty <= 0) {
+        return NextResponse.json(
+          { message: `VALIDATION ERROR: Invalid quantity for SKU ${item.sku}.` },
+          { status: 400 }
+        );
+      }
+
+      const variant = productsCatalog
+        .flatMap((p) => p.variants)
+        .find((v) => v.sku === item.sku);
+
+      if (!variant) {
+        return NextResponse.json(
+          { message: `VALIDATION ERROR: SKU ${item.sku} not found in catalog.` },
+          { status: 400 }
+        );
+      }
+      subtotalUsd += variant.recommendPrice * qty;
+    }
+
+    const quote = await resolveShippingQuote({
+      destination: {
+        countryCode: shipping.country_code || "US",
+        regionCode: shipping.state,
+      },
+      items: cart,
+      subtotalUsd,
+    });
+
+    const chosenOption =
+      quote.options.find((opt) => opt.id === requestedMethod) ?? quote.options[0];
+    const resolvedMethod = chosenOption ? chosenOption.id : "Express";
+
     // Check if POPCustoms test mode is enabled
     if (process.env.POPCUSTOMS_TEST_MODE === "true") {
       const cleanLineItems = cart.map((item) => ({
         sku: (item.sku || "").trim(),
-        quantity: Number(item.quantity || 1)
+        quantity: Number(item.quantity || 1),
       }));
 
-      // Construct and log mock payload matching POPCustoms format
       const popCustomsPayload = {
         order_number: orderNumber,
         line_items: cleanLineItems,
-        shipping_method: shippingMethod,
+        shipping_method: resolvedMethod,
         shipping_address: {
           name: (shipping.name || "").trim(),
           address: (shipping.address || "").trim(),
@@ -59,8 +95,8 @@ export async function POST(req: Request) {
           state: (shipping.state || "").trim(),
           country_code: (shipping.country_code || "US").toUpperCase().trim(),
           zip_code: (shipping.zip_code || "").trim(),
-          email: (shipping.email || "").trim()
-        }
+          email: (shipping.email || "").trim(),
+        },
       };
 
       console.log("[POPCustoms Mock Request Payload]:", JSON.stringify(popCustomsPayload, null, 2));
@@ -70,20 +106,23 @@ export async function POST(req: Request) {
           success: true,
           order_number: orderNumber,
           tracking_number: "TEST-TRK-9999",
-          message: "MOCK FULFILLMENT SUCCESSFUL (TEST MODE)"
+          shippingMethod: resolvedMethod,
+          shippingCost: chosenOption ? chosenOption.cost : 0,
+          message: "MOCK FULFILLMENT SUCCESSFUL (TEST MODE)",
         },
         { status: 200 }
       );
     }
 
-    // Call POPCustoms submit wrapper (which we will update to pass shippingMethod)
-    const result = await submitOrderToPopCustoms(cart, shipping, orderNumber, shippingMethod);
+    const result = await submitOrderToPopCustoms(cart, shipping, orderNumber, resolvedMethod);
 
     return NextResponse.json(
       {
         success: true,
         order_number: orderNumber,
-        gatewayData: result
+        shippingMethod: resolvedMethod,
+        shippingCost: chosenOption ? chosenOption.cost : 0,
+        gatewayData: result,
       },
       { status: 200 }
     );

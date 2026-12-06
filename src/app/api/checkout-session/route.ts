@@ -1,6 +1,15 @@
+/**
+ * Pseudo-code Logical Map:
+ * 1. Validate cart and shipping inputs.
+ * 2. Compute line items and subtotal strictly from productsCatalog (server-side).
+ * 3. Resolve shipping quote server-side via resolveShippingQuote() and append Shipping line item if > 0.
+ * 4. Create Stripe Checkout Session with server-verified shipping_method, shipping_cost, and rate_version in metadata.
+ */
+
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { productsCatalog } from "@/lib/catalog";
+import { resolveShippingQuote } from "@/lib/shipping";
 
 interface CartItemInput {
   sku: string;
@@ -21,6 +30,7 @@ interface ShippingDataInput {
 interface CheckoutSessionRequestBody {
   cart?: CartItemInput[];
   shipping?: ShippingDataInput;
+  shippingMethod?: "Standard" | "Express";
 }
 
 export async function POST(req: Request) {
@@ -28,6 +38,7 @@ export async function POST(req: Request) {
     const body = (await req.json()) as CheckoutSessionRequestBody;
     const cart: CartItemInput[] = body.cart || [];
     const shipping = body.shipping;
+    const requestedMethod = body.shippingMethod === "Express" ? "Express" : "Standard";
 
     if (!shipping) {
       return NextResponse.json(
@@ -55,9 +66,17 @@ export async function POST(req: Request) {
     // Resolve details and verify pricing to avoid client tampering
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
     const validatedCartDetails: Array<{ sku: string; quantity: number; title: string; price: number }> = [];
+    let productsSubtotalUsd = 0;
 
     for (const item of cart) {
-      // Find item in local catalog
+      const qty = Math.floor(Number(item.quantity || 0));
+      if (!Number.isFinite(qty) || qty <= 0) {
+        return NextResponse.json(
+          { message: `VALIDATION ERROR: Invalid quantity for SKU ${item.sku}.` },
+          { status: 400 }
+        );
+      }
+
       const match = productsCatalog
         .map((p) => {
           const variant = p.variants.find((v) => v.sku === item.sku);
@@ -79,6 +98,8 @@ export async function POST(req: Request) {
         );
       }
 
+      productsSubtotalUsd += match.price * qty;
+
       lineItems.push({
         price_data: {
           currency: "usd",
@@ -88,23 +109,54 @@ export async function POST(req: Request) {
               sku: match.sku,
             },
           },
-          unit_amount: Math.round(match.price * 100), // Stripe expects cents
+          unit_amount: Math.round(match.price * 100),
         },
-        quantity: item.quantity,
+        quantity: qty,
       });
 
       validatedCartDetails.push({
         sku: match.sku,
-        quantity: item.quantity,
+        quantity: qty,
         title: match.title,
         price: match.price,
       });
     }
 
-    // Generate a unique order/manifest ID
-    const orderNumber = `ADA-${Date.now()}`;
+    // Server-side shipping calculation
+    const shippingQuote = await resolveShippingQuote({
+      destination: {
+        countryCode: shipping.country_code,
+        regionCode: shipping.state,
+      },
+      items: validatedCartDetails.map((d) => ({ sku: d.sku, quantity: d.quantity })),
+      subtotalUsd: productsSubtotalUsd,
+    });
 
-    // Metadata limit in Stripe is 50 key-value pairs, keys under 40 chars, values under 500 chars.
+    const chosenOption =
+      shippingQuote.options.find((opt) => opt.id === requestedMethod) ??
+      shippingQuote.options[0];
+
+    if (!chosenOption) {
+      return NextResponse.json(
+        { message: "SHIPPING ERROR: No delivery options available for destination." },
+        { status: 400 }
+      );
+    }
+
+    if (chosenOption.costCents > 0) {
+      lineItems.push({
+        price_data: {
+          currency: "usd",
+          product_data: {
+            name: `${chosenOption.name} (${shippingQuote.destination.zoneName})`,
+          },
+          unit_amount: chosenOption.costCents,
+        },
+        quantity: 1,
+      });
+    }
+
+    const orderNumber = `ADA-${Date.now()}`;
     const cartMetadataString = JSON.stringify(
       validatedCartDetails.map((item) => ({ sku: item.sku, qty: item.quantity }))
     );
@@ -121,6 +173,9 @@ export async function POST(req: Request) {
       metadata: {
         order_number: orderNumber,
         cart_data: cartMetadataString,
+        shipping_method: chosenOption.id,
+        shipping_cost: String(chosenOption.cost),
+        shipping_rate_version: shippingQuote.metadata.rateVersion,
         shipping_name: shipping.name,
         shipping_email: shipping.email,
         shipping_address: shipping.address,
@@ -137,6 +192,8 @@ export async function POST(req: Request) {
     return NextResponse.json({
       url: session.url,
       order_number: orderNumber,
+      shippingCost: chosenOption.cost,
+      shippingMethod: chosenOption.id,
     });
   } catch (error) {
     const errorMsg = error instanceof Error ? error.message : "Session creation failed";

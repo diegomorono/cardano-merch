@@ -354,6 +354,10 @@ function InspectionDialogContent({
             {product.description}
           </p>
 
+          <p className="text-[10px] text-emerald-300/85 font-medium tracking-wide">
+            Free Standard Shipping (US · EU · CA · JP · CN) · Global Express Available
+          </p>
+
           {/* Configuration Controls: Fit (Men / Women) -> Colour -> Size */}
           <div className="pt-2.5 border-t border-white/10 space-y-2.5 sm:space-y-3">
             {/* Prominent Men / Women Cut Selector */}

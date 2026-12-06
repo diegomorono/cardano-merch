@@ -1,24 +1,18 @@
 /**
  * Pseudo-code Logical Map:
- * 1. Import NextResponse.
- * 2. Import Stripe.
- * 3. Import productsCatalog.
- * 4. Import calculateShippingCost from @/lib/shipping.
- * 5. Handle POST request:
- *    - Retrieve cart, shipping, and shippingMethod from request JSON body.
- *    - Verify Stripe secret key in environment.
- *    - Calculate total product catalog amount.
- *    - Calculate shipping cost dynamically using calculateShippingCost.
- *    - Sum product total and shipping cost to compute grandTotal.
- *    - Create Stripe Payment Intent with grandTotal in cents.
- *    - Populate metadata fields (including shipping address, method, and cost) so the Stripe Webhook can read them.
- *    - Return clientSecret and shippingCost.
+ * 1. Import NextResponse, Stripe, productsCatalog, and resolveShippingQuote from @/lib/shipping.
+ * 2. Validate request body (cart, shipping, requested shippingMethod).
+ * 3. Calculate productsAmount strictly server-side from productsCatalog.
+ * 4. Resolve shipping options server-side via resolveShippingQuote({ destination, items, subtotalUsd }).
+ *    - Match requestedMethod or fall back deterministically to the first available option (Standard -> Express).
+ *    - Never trust client-supplied shipping prices.
+ * 5. Compute grandTotal in integer cents and create Stripe PaymentIntent with server-verified metadata.
  */
 
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { productsCatalog } from "@/lib/catalog";
-import { calculateShippingCost } from "@/lib/shipping";
+import { resolveShippingQuote } from "@/lib/shipping";
 
 interface CartItem {
   sku: string;
@@ -47,7 +41,7 @@ export async function POST(req: Request) {
     const body = (await req.json()) as CheckoutRequestBody;
     const cart = body.cart || [];
     const shipping = body.shipping;
-    const shippingMethod = body.shippingMethod || "Standard";
+    const requestedMethod = body.shippingMethod === "Express" ? "Express" : "Standard";
 
     if (!process.env.STRIPE_SECRET_KEY) {
       return NextResponse.json(
@@ -68,6 +62,14 @@ export async function POST(req: Request) {
     // 1. Calculate total product catalog amount securely on the server
     let productsAmount = 0;
     for (const item of cart) {
+      const qty = Math.floor(Number(item.quantity || 0));
+      if (!Number.isFinite(qty) || qty <= 0) {
+        return NextResponse.json(
+          { message: `VALIDATION ERROR: Invalid quantity for SKU ${item.sku}.` },
+          { status: 400 }
+        );
+      }
+
       const match = productsCatalog
         .map((p) => {
           const variant = p.variants.find((v) => v.sku === item.sku);
@@ -78,35 +80,57 @@ export async function POST(req: Request) {
         })
         .find((x) => x !== null);
 
-      if (!match) {
+      if (match === undefined || match === null) {
         return NextResponse.json(
           { message: `VALIDATION ERROR: SKU ${item.sku} not found in catalog.` },
           { status: 400 }
         );
       }
-      productsAmount += match * item.quantity;
+      productsAmount += match * qty;
     }
 
-    // 2. Calculate shipping cost dynamically
+    // 2. Resolve shipping cost deterministically on the server
     let shippingCost = 0;
+    let resolvedMethod: "Standard" | "Express" = requestedMethod;
+    let rateVersion = "static";
+
     if (shipping && shipping.country_code) {
-      shippingCost = calculateShippingCost(
-        cart,
-        shipping.country_code,
-        shippingMethod
-      );
+      const quote = await resolveShippingQuote({
+        destination: {
+          countryCode: shipping.country_code,
+          regionCode: shipping.state,
+        },
+        items: cart,
+        subtotalUsd: productsAmount,
+      });
+
+      const chosen =
+        quote.options.find((opt) => opt.id === requestedMethod) ??
+        quote.options[0];
+
+      if (!chosen) {
+        return NextResponse.json(
+          { message: "SHIPPING ERROR: No delivery options available for destination." },
+          { status: 400 }
+        );
+      }
+
+      shippingCost = chosen.cost;
+      resolvedMethod = chosen.id;
+      rateVersion = quote.metadata.rateVersion;
     }
 
-    const grandTotal = productsAmount + shippingCost;
+    const grandTotalCents = Math.round((productsAmount + shippingCost) * 100);
 
     // 3. Create Stripe Payment Intent (unit in cents)
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: Math.round(grandTotal * 100),
+      amount: grandTotalCents,
       currency: "usd",
       metadata: {
         cart_data: JSON.stringify(cart.map((item) => ({ sku: item.sku, qty: item.quantity }))),
-        shipping_method: shippingMethod,
+        shipping_method: resolvedMethod,
         shipping_cost: String(shippingCost),
+        shipping_rate_version: rateVersion,
         shipping_name: shipping?.name || "",
         shipping_email: shipping?.email || "",
         shipping_address: shipping?.address || "",
@@ -121,6 +145,8 @@ export async function POST(req: Request) {
     return NextResponse.json({
       clientSecret: paymentIntent.client_secret,
       shippingCost,
+      shippingMethod: resolvedMethod,
+      rateVersion,
     });
   } catch (error) {
     const errorMsg = error instanceof Error ? error.message : "Payment intent creation failed";
