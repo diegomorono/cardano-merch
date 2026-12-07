@@ -242,6 +242,7 @@ export function validateShippingRateSnapshot(raw: unknown): ValidationResult<Shi
       generatedAt:
         typeof raw.generatedAt === "string" ? raw.generatedAt : new Date().toISOString(),
       lastSyncedAt: typeof raw.lastSyncedAt === "string" ? raw.lastSyncedAt : null,
+      remoteUpdatedAt: typeof raw.remoteUpdatedAt === "string" ? raw.remoteUpdatedAt : null,
       rates: validatedRates,
     },
     errors: [],
@@ -320,8 +321,8 @@ export function validatePopCustomsRateResponse(
       thresholdCents = usdToCents(rec.free_shipping_threshold);
     }
 
-    const defaultMin = rawMethod === "standard" ? 7 : 3;
-    const defaultMax = rawMethod === "standard" ? 12 : 5;
+    const defaultMin = rawMethod === "standard" ? 8 : 3;
+    const defaultMax = rawMethod === "standard" ? 15 : 7;
     const minDays =
       isFiniteNonNegativeNumber(rec.estimated_days_min) && Number.isInteger(rec.estimated_days_min)
         ? rec.estimated_days_min

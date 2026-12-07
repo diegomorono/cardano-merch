@@ -104,6 +104,28 @@ describe("Shipping Architecture: Resolver, Sync, Fallback & Server Integrity", (
     expect(br.options.find((o) => o.id === "Express")?.cost).toBe(89.26);
   });
 
+  test("resolves exact Spain (ES) shirt quotes: Standard $0.00 (8-15 days) and Express $30.20 (3-7 days)", () => {
+    const snapshot = loadStaticFallbackSnapshot();
+    const shirtProduct = productsCatalog.find((p) => p.garmentType === "shirt");
+    if (!shirtProduct) throw new Error("Expected a shirt in catalog");
+    const mensVariant = shirtProduct.variants.find((v) => v.fit === "Men") ?? shirtProduct.variants[0];
+    const womensVariant = shirtProduct.variants.find((v) => v.fit === "Women") ?? shirtProduct.variants[0];
+
+    for (const variant of [mensVariant, womensVariant]) {
+      const es = resolveShippingOptions(
+        { destination: { countryCode: "ES" }, items: [{ sku: variant.sku, quantity: 1 }] },
+        snapshot
+      );
+      const std = es.options.find((o) => o.id === "Standard");
+      const exp = es.options.find((o) => o.id === "Express");
+
+      expect(std?.cost).toBe(0);
+      expect(std?.estimated).toBe("8-15 Business Days");
+      expect(exp?.cost).toBe(30.2);
+      expect(exp?.estimated).toBe("3-7 Business Days");
+    }
+  });
+
   test("aggregates multi-item and mixed-SKU carts deterministically in integer cents", () => {
     const snapshot = loadStaticFallbackSnapshot();
     const hoodieProduct = productsCatalog.find((p) => p.garmentType === "hoodie");
@@ -244,6 +266,63 @@ describe("Shipping Architecture: Resolver, Sync, Fallback & Server Integrity", (
     const afterFailSnap = await getActiveRateSnapshot();
     expect(afterFailSnap.rateVersion).toBe(initialSnap.rateVersion);
     expect(afterFailSnap.rates.length).toBe(initialSnap.rates.length);
+  });
+
+  test("syncs via native POPCustoms login + shipping_fee/batch and skips unchanged remote timestamps", async () => {
+    delete process.env.POPCUSTOMS_SHIPPING_API_URL;
+    process.env.POPCUSTOMS_ACCOUNT = "merchant@example.com";
+    process.env.POPCUSTOMS_PASSWORD = "secret";
+
+    const mockFetch = jest.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const u = String(url);
+      if (u.endsWith("/abroad_quotes_update_time")) {
+        return new Response(JSON.stringify({ data: { update_time: "2026-12-07 12:04:04" } }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (u.endsWith("/login")) {
+        return new Response(JSON.stringify({ data: { token: "jwt-test-token" } }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (u.endsWith("/shipping_fee/batch")) {
+        const body = JSON.parse(String(init?.body || "{}")) as {
+          batch?: Array<{ id: string; country_code: string; skus: Array<{ quantity: number }> }>;
+        };
+        const results = (body.batch ?? []).map((item) => {
+          const qty = item.skus[0]?.quantity ?? 1;
+          const isRow = item.country_code === "BR";
+          const quotes = isRow
+            ? [{ shipping_method: "express", shipping_fee: 86.7 + (qty - 1) * 10, delivery_time: "3-7 days" }]
+            : [
+                { shipping_method: "standard", shipping_fee: 0, delivery_time: "8-15 days" },
+                { shipping_method: "express", shipping_fee: 30.2, delivery_time: "3-7 days" },
+              ];
+          return { id: item.id, quotes };
+        });
+        return new Response(JSON.stringify({ data: results }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      return new Response("Not Found", { status: 404 });
+    }) as unknown as typeof fetch;
+
+    const firstSync = await syncShippingRates({ source: "popcustoms", fetchImpl: mockFetch });
+    expect(firstSync.ok).toBe(true);
+    expect(firstSync.source).toBe("popcustoms_api");
+    expect(firstSync.remoteUpdatedAt).toBe("2026-12-07 12:04:04");
+    expect(firstSync.totalRules).toBeGreaterThan(100);
+
+    // Second run with same remote update_time skips batch API calls
+    const callsBeforeSecond = (mockFetch as unknown as jest.Mock).mock.calls.length;
+    const secondSync = await syncShippingRates({ source: "popcustoms", fetchImpl: mockFetch });
+    expect(secondSync.ok).toBe(true);
+    expect(secondSync.skippedUnchanged).toBe(true);
+    const callsAfterSecond = (mockFetch as unknown as jest.Mock).mock.calls.length;
+    expect(callsAfterSecond - callsBeforeSecond).toBe(1); // Only abroad_quotes_update_time checked
   });
 
   test("enforces auth on /api/shipping/sync and exposes health & summary endpoints", async () => {

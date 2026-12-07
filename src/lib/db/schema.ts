@@ -91,6 +91,7 @@ export const shippingSyncState = pgTable('shipping_sync_state', {
   status: shippingSyncStatusEnum('status').default('IDLE').notNull(),
   source: text('source').notNull(),
   totalRules: integer('total_rules').default(0).notNull(),
+  remoteUpdatedAt: text('remote_updated_at'),
   lastSyncedAt: timestamp('last_synced_at', { withTimezone: true }),
   lastError: text('last_error'),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),

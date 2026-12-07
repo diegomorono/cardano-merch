@@ -38,6 +38,7 @@ export interface ShippingRateSnapshot {
   status: ShippingSyncStatus;
   generatedAt: string;
   lastSyncedAt: string | null;
+  remoteUpdatedAt?: string | null;
   rates: NormalizedShippingRate[];
 }
 
@@ -127,6 +128,7 @@ export interface ShippingSyncHealth {
   source: ShippingRateSource;
   totalRules: number;
   lastSyncedAt: string | null;
+  remoteUpdatedAt?: string | null;
   isStale: boolean;
   lastError: string | null;
 }

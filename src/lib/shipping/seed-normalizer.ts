@@ -97,6 +97,10 @@ export async function buildSnapshotFromDeliveryData(
 
       const defaultZoneRates =
         defaultProductRates[zoneName] ?? defaultProductRates["Rest Of World"] ?? {};
+      const womensTeeZoneRates =
+        products["GLD_C5-W"]?.rates?.[zoneName] ??
+        products["GLD_C5-W"]?.rates?.["Rest Of World"] ??
+        {};
 
       // Standard shipping normalization
       const stdFirst = Number(zoneRates.standard_first ?? 0);
@@ -121,17 +125,23 @@ export async function buildSnapshotFromDeliveryData(
         freeShippingEnabled,
         freeShippingThresholdCents: null,
         currency: "USD",
-        estimatedDaysMin: 7,
-        estimatedDaysMax: 12,
+        estimatedDaysMin: 8,
+        estimatedDaysMax: 15,
         sourceUpdatedAt: null,
       });
 
-      // Express shipping normalization (fallback to DEFAULT benchmark if blank sheet has 0/0)
+      // Express shipping normalization:
+      // For GLD_C5-M (missing express in delivery-data.json), inherit GLD_C5-W cotton tee rates first, then DEFAULT.
       let expFirst = Number(zoneRates.express_first ?? 0);
       let expNext = Number(zoneRates.express_next ?? 0);
       if (expFirst === 0 && expNext === 0) {
-        expFirst = Number(defaultZoneRates.express_first ?? 25);
-        expNext = Number(defaultZoneRates.express_next ?? 0);
+        if (productCode === "GLD_C5-M" && Number(womensTeeZoneRates.express_first ?? 0) > 0) {
+          expFirst = Number(womensTeeZoneRates.express_first ?? 0);
+          expNext = Number(womensTeeZoneRates.express_next ?? 0);
+        } else {
+          expFirst = Number(defaultZoneRates.express_first ?? 25);
+          expNext = Number(defaultZoneRates.express_next ?? 0);
+        }
       }
 
       rates.push({
@@ -148,7 +158,7 @@ export async function buildSnapshotFromDeliveryData(
         freeShippingThresholdCents: null,
         currency: "USD",
         estimatedDaysMin: 3,
-        estimatedDaysMax: 5,
+        estimatedDaysMax: 7,
         sourceUpdatedAt: null,
       });
     }

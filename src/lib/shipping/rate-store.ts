@@ -120,6 +120,7 @@ async function loadSnapshotFromDatabase(): Promise<ShippingRateSnapshot | null> 
       status: (state?.status as ShippingSyncStatus) ?? "HEALTHY",
       generatedAt: state?.updatedAt ? state.updatedAt.toISOString() : new Date().toISOString(),
       lastSyncedAt: state?.lastSyncedAt ? state.lastSyncedAt.toISOString() : null,
+      remoteUpdatedAt: state?.remoteUpdatedAt ?? null,
       rates: normalized,
     };
 
@@ -220,6 +221,7 @@ export async function persistRateSnapshot(
 
   const existingVersion = existingStates[0]?.rateVersion;
   const changed = Boolean(options.force) || existingVersion !== validSnapshot.rateVersion;
+  const remoteUpdatedAt = validSnapshot.remoteUpdatedAt ?? existingStates[0]?.remoteUpdatedAt ?? null;
 
   if (!changed) {
     // Content hash unchanged: skip expensive bulk writes, only bump lastSyncedAt
@@ -231,6 +233,7 @@ export async function persistRateSnapshot(
         status: "HEALTHY",
         source: validSnapshot.source,
         totalRules: validSnapshot.rates.length,
+        remoteUpdatedAt,
         lastSyncedAt: now,
         lastError: null,
         updatedAt: now,
@@ -241,6 +244,7 @@ export async function persistRateSnapshot(
           status: "HEALTHY",
           source: validSnapshot.source,
           totalRules: validSnapshot.rates.length,
+          remoteUpdatedAt,
           lastSyncedAt: now,
           lastError: null,
           updatedAt: now,
@@ -319,6 +323,7 @@ export async function persistRateSnapshot(
         status: "HEALTHY",
         source: validSnapshot.source,
         totalRules: validSnapshot.rates.length,
+        remoteUpdatedAt,
         lastSyncedAt: now,
         lastError: null,
         updatedAt: now,
@@ -330,6 +335,7 @@ export async function persistRateSnapshot(
           status: "HEALTHY",
           source: validSnapshot.source,
           totalRules: validSnapshot.rates.length,
+          remoteUpdatedAt,
           lastSyncedAt: now,
           lastError: null,
           updatedAt: now,
@@ -403,6 +409,7 @@ export async function getShippingSyncHealth(): Promise<ShippingSyncHealth> {
           source: rows[0].source as ShippingRateSource,
           totalRules: rows[0].totalRules,
           lastSyncedAt,
+          remoteUpdatedAt: rows[0].remoteUpdatedAt ?? null,
           isStale: isTimestampStale(lastSyncedAt),
           lastError: rows[0].lastError ?? null,
         };
@@ -422,6 +429,7 @@ export async function getShippingSyncHealth(): Promise<ShippingSyncHealth> {
     source: snapshot.source,
     totalRules: snapshot.rates.length,
     lastSyncedAt: snapshot.lastSyncedAt,
+    remoteUpdatedAt: snapshot.remoteUpdatedAt ?? null,
     isStale: isTimestampStale(snapshot.lastSyncedAt),
     lastError: null,
   };
