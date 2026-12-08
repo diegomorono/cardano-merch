@@ -32,6 +32,7 @@ export const GLOBAL_SYNC_STATE_ID = "popcustoms_global";
 const FRESH_TTL_MS = 5 * 60 * 1000; // 5 minutes
 const STALE_TTL_MS = 60 * 60 * 1000; // 60 minutes
 const SYNC_STALE_THRESHOLD_MS = 26 * 60 * 60 * 1000; // 26 hours (daily cron + buffer)
+const BACKGROUND_SYNC_COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes between auto-heal attempts
 const UPSERT_BATCH_SIZE = 400;
 
 interface CachedEntry {
@@ -42,11 +43,15 @@ interface CachedEntry {
 const globalCache = globalThis as unknown as {
   __cardanoShippingCache?: CachedEntry;
   __cardanoShippingInflight?: Promise<ShippingRateSnapshot>;
+  __cardanoLastAutoSyncAttemptMs?: number;
+  __cardanoAutoSyncInflight?: Promise<void>;
 };
 
 export function clearShippingRateCache(): void {
   globalCache.__cardanoShippingCache = undefined;
   globalCache.__cardanoShippingInflight = undefined;
+  globalCache.__cardanoLastAutoSyncAttemptMs = undefined;
+  globalCache.__cardanoAutoSyncInflight = undefined;
 }
 
 async function getDbSafely() {
@@ -60,6 +65,103 @@ async function getDbSafely() {
     console.warn("[ShippingRateStore] Database unavailable, using fallback:", err instanceof Error ? err.message : String(err));
     return null;
   }
+}
+
+async function ensureShippingTablesExist(db: NonNullable<Awaited<ReturnType<typeof getDbSafely>>>): Promise<void> {
+  await db.execute(sql`
+    DO $$ BEGIN
+      CREATE TYPE shipping_method AS ENUM ('standard', 'express');
+    EXCEPTION WHEN duplicate_object THEN NULL;
+    END $$;
+  `);
+  await db.execute(sql`
+    DO $$ BEGIN
+      CREATE TYPE shipping_sync_status AS ENUM ('IDLE', 'SYNCING', 'HEALTHY', 'DEGRADED', 'FAILED');
+    EXCEPTION WHEN duplicate_object THEN NULL;
+    END $$;
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS shipping_rates (
+      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+      country_code text NOT NULL,
+      region_code text NOT NULL DEFAULT '',
+      product_code text NOT NULL DEFAULT 'DEFAULT',
+      zone_name text NOT NULL,
+      manufacturer text NOT NULL DEFAULT 'pop',
+      shipping_method shipping_method NOT NULL,
+      available boolean NOT NULL DEFAULT true,
+      base_rate_cents integer NOT NULL,
+      per_item_rate_cents integer NOT NULL DEFAULT 0,
+      free_shipping_enabled boolean NOT NULL DEFAULT false,
+      free_shipping_threshold_cents integer,
+      currency text NOT NULL DEFAULT 'USD',
+      estimated_days_min integer NOT NULL,
+      estimated_days_max integer NOT NULL,
+      content_hash text NOT NULL,
+      source_updated_at timestamptz,
+      last_synced_at timestamptz NOT NULL DEFAULT now()
+    );
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS shipping_rates_unique_key_idx
+    ON shipping_rates (country_code, region_code, product_code, shipping_method);
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS shipping_rates_country_idx ON shipping_rates (country_code);
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS shipping_rates_product_idx ON shipping_rates (product_code);
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS shipping_rates_last_synced_idx ON shipping_rates (last_synced_at);
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS shipping_sync_state (
+      id text PRIMARY KEY,
+      rate_version text NOT NULL,
+      status shipping_sync_status NOT NULL DEFAULT 'IDLE',
+      source text NOT NULL,
+      total_rules integer NOT NULL DEFAULT 0,
+      remote_updated_at text,
+      last_synced_at timestamptz,
+      last_error text,
+      updated_at timestamptz NOT NULL DEFAULT now()
+    );
+  `);
+}
+
+function triggerBackgroundSyncIfNeeded(snapshot: ShippingRateSnapshot, dbWasEmpty: boolean): void {
+  // Keep unit tests deterministic unless explicitly testing sync
+  if (process.env.JEST_WORKER_ID) return;
+
+  const hasLiveConfig =
+    Boolean((process.env.POPCUSTOMS_SHIPPING_API_URL || "").trim()) ||
+    (Boolean((process.env.POPCUSTOMS_ACCOUNT || "").trim()) &&
+      Boolean((process.env.POPCUSTOMS_PASSWORD || "").trim()));
+  if (!hasLiveConfig) return;
+
+  const needsSync = dbWasEmpty || isTimestampStale(snapshot.lastSyncedAt);
+  if (!needsSync) return;
+
+  const now = Date.now();
+  const lastAttempt = globalCache.__cardanoLastAutoSyncAttemptMs ?? 0;
+  if (now - lastAttempt < BACKGROUND_SYNC_COOLDOWN_MS || globalCache.__cardanoAutoSyncInflight) {
+    return;
+  }
+
+  globalCache.__cardanoLastAutoSyncAttemptMs = now;
+  globalCache.__cardanoAutoSyncInflight = import("./popcustoms-sync")
+    .then(({ syncShippingRates }) => syncShippingRates({ source: "auto" }))
+    .then(() => undefined)
+    .catch((err) => {
+      console.warn(
+        "[ShippingRateStore] Background auto-sync failed (retaining fallback/cached rates):",
+        err instanceof Error ? err.message : String(err)
+      );
+    })
+    .finally(() => {
+      globalCache.__cardanoAutoSyncInflight = undefined;
+    });
 }
 
 export function loadStaticFallbackSnapshot(): ShippingRateSnapshot {
@@ -82,14 +184,25 @@ async function loadSnapshotFromDatabase(): Promise<ShippingRateSnapshot | null> 
   if (!db) return null;
 
   try {
-    const [stateRows, rateRows] = await Promise.all([
-      db
-        .select()
-        .from(shippingSyncState)
-        .where(eq(shippingSyncState.id, GLOBAL_SYNC_STATE_ID))
-        .limit(1),
-      db.select().from(shippingRates),
-    ]);
+    let stateRows;
+    let rateRows;
+    try {
+      [stateRows, rateRows] = await Promise.all([
+        db
+          .select()
+          .from(shippingSyncState)
+          .where(eq(shippingSyncState.id, GLOBAL_SYNC_STATE_ID))
+          .limit(1),
+        db.select().from(shippingRates),
+      ]);
+    } catch (queryErr) {
+      const msg = queryErr instanceof Error ? queryErr.message : String(queryErr);
+      if (msg.includes("does not exist") || msg.includes("42P01")) {
+        await ensureShippingTablesExist(db);
+        return null;
+      }
+      throw queryErr;
+    }
 
     if (!rateRows || rateRows.length === 0) {
       return null;
@@ -152,6 +265,7 @@ async function refreshCache(): Promise<ShippingRateSnapshot> {
       snapshot,
       fetchedAtMs: Date.now(),
     };
+    triggerBackgroundSyncIfNeeded(snapshot, dbSnapshot === null);
     return snapshot;
   })().finally(() => {
     globalCache.__cardanoShippingInflight = undefined;
@@ -213,11 +327,22 @@ export async function persistRateSnapshot(
     };
   }
 
-  const existingStates = await db
-    .select()
-    .from(shippingSyncState)
-    .where(eq(shippingSyncState.id, GLOBAL_SYNC_STATE_ID))
-    .limit(1);
+  let existingStates: Array<{ rateVersion: string; remoteUpdatedAt: string | null }> = [];
+  try {
+    existingStates = await db
+      .select()
+      .from(shippingSyncState)
+      .where(eq(shippingSyncState.id, GLOBAL_SYNC_STATE_ID))
+      .limit(1);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (msg.includes("does not exist") || msg.includes("42P01")) {
+      await ensureShippingTablesExist(db);
+      existingStates = [];
+    } else {
+      throw err;
+    }
+  }
 
   const existingVersion = existingStates[0]?.rateVersion;
   const changed = Boolean(options.force) || existingVersion !== validSnapshot.rateVersion;
