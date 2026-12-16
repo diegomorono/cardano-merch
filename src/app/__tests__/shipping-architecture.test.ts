@@ -58,6 +58,22 @@ describe("Shipping Architecture: Resolver, Sync, Fallback & Server Integrity", (
     process.env = originalEnv;
   });
 
+  test("countries-data.json contains only valid unique ISO 3166-1 alpha-2 codes and all are mapped in fallback rates", async () => {
+    const countries = (await import("@/lib/countries-data.json")).default;
+    const snapshot = loadStaticFallbackSnapshot();
+    const mappedSet = new Set(snapshot.rates.map((r) => r.countryCode));
+    const seen = new Set<string>();
+
+    expect(countries.length).toBe(192);
+    for (const c of countries) {
+      expect(c.code).toMatch(/^[A-Z]{2}$/);
+      expect(c.name.trim().length).toBeGreaterThan(0);
+      expect(seen.has(c.code)).toBe(false);
+      seen.add(c.code);
+      expect(mappedSet.has(c.code)).toBe(true);
+    }
+  });
+
   test("resolves free standard shipping for US, EU, and JP, paid standard for MX/AU, and Express-only for Rest Of World", () => {
     const snapshot = loadStaticFallbackSnapshot();
     const mugSku = findSkuByCodePrefix("1013998"); // GC1211
