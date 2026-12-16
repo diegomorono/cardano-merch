@@ -130,6 +130,20 @@ function InspectionDialogContent({
 
   const currentIdx = siblingProducts.findIndex((p) => p.id === product.id);
 
+  // Preload adjacent sibling studio images for instant < / > stepping
+  useEffect(() => {
+    if (typeof window === "undefined" || siblingProducts.length <= 1 || currentIdx === -1) return;
+    const prevProduct = siblingProducts[(currentIdx - 1 + siblingProducts.length) % siblingProducts.length];
+    const nextProduct = siblingProducts[(currentIdx + 1) % siblingProducts.length];
+    [prevProduct, nextProduct].forEach((sib) => {
+      const src = sib?.images?.[0];
+      if (src) {
+        const img = new window.Image();
+        img.src = src;
+      }
+    });
+  }, [siblingProducts, currentIdx]);
+
   const stepSibling = (delta: number) => {
     if (siblingProducts.length <= 1 || currentIdx === -1) return;
     const nextIdx =
@@ -225,14 +239,14 @@ function InspectionDialogContent({
         )}
 
         {/* Zoomed Product Visual */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="popLayout">
           <motion.div
             key={`${product.id}-${selectedFit ?? "default"}-${selectedColor}-${safeImageIdx}`}
             ref={stageImageRef}
-            initial={{ opacity: 0, scale: 0.92, x: -10 }}
+            initial={{ opacity: 0, scale: 0.96, x: 16 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
-            exit={{ opacity: 0, scale: 0.94, x: 10 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, scale: 0.96, x: -16 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={`relative z-10 flex items-center justify-center ${
               isModelView
                 ? "h-[82%] max-h-[250px] sm:max-h-[340px] md:max-h-[460px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-white/95 p-1.5 sm:p-2 shadow-[0_28px_70px_rgba(0,0,0,0.75)] ring-1 ring-white/20"

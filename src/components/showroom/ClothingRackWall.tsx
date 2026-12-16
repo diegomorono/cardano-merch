@@ -33,6 +33,8 @@ export function ClothingRackWall({
   isActiveWall,
 }: ClothingRackWallProps) {
   const [viewportWidth, setViewportWidth] = useState<number>(1280);
+  const [dragOffsetPx, setDragOffsetPx] = useState<number>(0);
+  const wheelAccumRef = useRef<number>(0);
   const wheelLockRef = useRef<number>(0);
 
   useEffect(() => {
@@ -59,20 +61,34 @@ export function ClothingRackWall({
     if (!isActiveWall || isInspecting) return;
     const dominantDelta =
       Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    if (Math.abs(dominantDelta) < 18) return;
+    if (Math.abs(dominantDelta) < 4) return;
 
     const now = Date.now();
-    if (now - wheelLockRef.current < 220) return;
+    if (now - wheelLockRef.current < 140) return;
+
+    wheelAccumRef.current += dominantDelta;
+    if (Math.abs(wheelAccumRef.current) < 36) return;
+
+    const dir = wheelAccumRef.current > 0 ? 1 : -1;
+    wheelAccumRef.current = 0;
     wheelLockRef.current = now;
 
-    stepIndex(dominantDelta > 0 ? 1 : -1);
+    stepIndex(dir);
   };
 
-  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+  const handlePan = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
     if (isInspecting) return;
-    if (info.offset.x < -42 || info.velocity.x < -300) {
+    // Clamp live drag feedback so garments follow the pointer smoothly along the rail
+    const clamped = Math.max(-180, Math.min(180, info.offset.x * 0.65));
+    setDragOffsetPx(clamped);
+  };
+
+  const handlePanEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    setDragOffsetPx(0);
+    if (isInspecting) return;
+    if (info.offset.x < -38 || info.velocity.x < -260) {
       stepIndex(1);
-    } else if (info.offset.x > 42 || info.velocity.x > 300) {
+    } else if (info.offset.x > 38 || info.velocity.x > 260) {
       stepIndex(-1);
     }
   };
@@ -192,11 +208,9 @@ export function ClothingRackWall({
 
       {/* 3D INTERACTIVE GARMENT RACK STAGE */}
       <motion.div
-        drag={isInspecting ? false : "x"}
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.14}
-        onDragEnd={handleDragEnd}
-        className="relative w-full h-full rack-perspective-stage z-30 cursor-grab active:cursor-grabbing"
+        onPan={handlePan}
+        onPanEnd={handlePanEnd}
+        className="relative w-full h-full rack-perspective-stage z-30 cursor-grab active:cursor-grabbing touch-pan-y"
       >
         <div className="relative w-full h-full rack-preserve-3d">
           {items.map((item, idx) => {
@@ -211,18 +225,24 @@ export function ClothingRackWall({
 
             const x = isInspecting
               ? isCenter
-                ? 0
-                : sign * (Math.abs(baseX) + viewportWidth * 0.58)
-              : baseX;
+                ? isMobile
+                  ? 0
+                  : -viewportWidth * 0.14
+                : sign * (Math.abs(baseX) + viewportWidth * 0.52)
+              : baseX + dragOffsetPx;
 
-            const rotateY = isCenter ? 0 : -sign * (isMobile ? 36 : 42);
-            const scale = isCenter
-              ? 1
-              : Math.max(0.74, (isMobile ? 0.84 : 0.88) - (absOffset - 1) * 0.035);
+            const rotateY = isCenter
+              ? Math.max(-14, Math.min(14, -dragOffsetPx * 0.08))
+              : -sign * (isMobile ? 34 : 40);
+            const scale = isInspecting && isCenter
+              ? 1.04
+              : isCenter
+                ? 1
+                : Math.max(0.74, (isMobile ? 0.84 : 0.88) - (absOffset - 1) * 0.035);
             const zIndex = isCenter ? 35 : Math.max(1, 25 - absOffset);
             const opacity = isInspecting
               ? 0
-              : absOffset > (isMobile ? 2 : 4)
+              : absOffset >= (isMobile ? 3 : 5)
                 ? 0
                 : Math.max(0.54, 1 - absOffset * 0.11);
 
@@ -241,26 +261,30 @@ export function ClothingRackWall({
                 }
                 aria-pressed={isCenter}
                 onClick={() => {
-                  if (isInspecting) return;
+                  if (isInspecting || Math.abs(dragOffsetPx) > 8) return;
                   if (isCenter) {
                     onInspectProduct(item);
                   } else {
                     onChangeIndex(idx);
                   }
                 }}
-                initial={false}
+                initial={{ opacity: 0, scale: 0.72 }}
                 animate={{
                   x,
                   rotateY,
                   scale,
                   opacity,
                 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 230,
-                  damping: 27,
-                  mass: 0.9,
-                }}
+                transition={
+                  dragOffsetPx !== 0
+                    ? { type: "spring", stiffness: 450, damping: 38, mass: 0.6 }
+                    : {
+                        type: "spring",
+                        stiffness: 165,
+                        damping: 25,
+                        mass: 1.05,
+                      }
+                }
                 style={{
                   zIndex,
                   transformOrigin: "50% 5%",
@@ -274,10 +298,10 @@ export function ClothingRackWall({
                   src={item.images[0]}
                   alt={item.title}
                   draggable={false}
-                  className={`w-full h-full object-contain transition-[filter] duration-300 ${
+                  className={`w-full h-full object-contain transition-[filter] duration-500 ${
                     isCenter
                       ? "garment-active-shadow group-hover:brightness-110"
-                      : "garment-contact-shadow brightness-90 group-hover:brightness-105"
+                      : "garment-flank-shadow brightness-90 group-hover:brightness-105"
                   }`}
                 />
               </motion.button>
@@ -312,7 +336,7 @@ export function ClothingRackWall({
 
       {/* MINIMALIST CENTERED METADATA UNDERNEATH ACTIVE GARMENT — Strictly aligned above dock */}
       <div className="pointer-events-none absolute bottom-[78px] sm:bottom-[94px] left-1/2 -translate-x-1/2 z-40 text-center w-full max-w-lg px-6">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="popLayout">
           {activeItem && !isInspecting && (
             <motion.button
               key={activeItem.id}
@@ -321,11 +345,11 @@ export function ClothingRackWall({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="pointer-events-auto inline-flex flex-col items-center gap-1 bg-transparent border-none cursor-pointer group max-w-full"
             >
               <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6CA0FF]">
-                {activeItem.eyebrow}
+                {activeItem.eyebrow} · {activeItem.era}
               </span>
               <span className="text-sm sm:text-base font-semibold text-white tracking-tight group-hover:text-[#8BB4FF] transition-colors truncate max-w-[84vw] sm:max-w-md">
                 {activeItem.title}

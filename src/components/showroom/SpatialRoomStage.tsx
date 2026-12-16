@@ -303,8 +303,10 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
       <motion.div
         animate={{ x: `-${wallIndex * 100}vw` }}
         transition={{
-          duration: 0.72,
-          ease: [0.22, 1, 0.36, 1],
+          type: "spring",
+          stiffness: 135,
+          damping: 25,
+          mass: 0.95,
         }}
         style={{ willChange: "transform" }}
         className="relative flex h-full w-[400vw]"
