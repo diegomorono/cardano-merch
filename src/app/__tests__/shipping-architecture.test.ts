@@ -64,7 +64,7 @@ describe("Shipping Architecture: Resolver, Sync, Fallback & Server Integrity", (
     const mappedSet = new Set(snapshot.rates.map((r) => r.countryCode));
     const seen = new Set<string>();
 
-    expect(countries.length).toBe(192);
+    expect(countries.length).toBe(188);
     for (const c of countries) {
       expect(c.code).toMatch(/^[A-Z]{2}$/);
       expect(c.name.trim().length).toBeGreaterThan(0);

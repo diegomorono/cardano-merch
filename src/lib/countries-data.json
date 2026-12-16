@@ -1,343 +1,315 @@
 [
   {
     "code": "AX",
-    "name": "ÅLAND ISLANDS"
+    "name": "Åland Islands"
   },
   {
     "code": "AL",
-    "name": "ALBANIA"
+    "name": "Albania"
   },
   {
     "code": "DZ",
-    "name": "ALGERIA"
-  },
-  {
-    "code": "AS",
-    "name": "AMERICAN SAMOA"
+    "name": "Algeria"
   },
   {
     "code": "AO",
-    "name": "ANGOLA"
+    "name": "Angola"
   },
   {
     "code": "AI",
-    "name": "ANGUILLA"
+    "name": "Anguilla"
   },
   {
     "code": "AQ",
-    "name": "ANTARCTICA"
+    "name": "Antarctica"
   },
   {
     "code": "AG",
-    "name": "ANTIGUA & BARBUDA"
+    "name": "ANTIGUA AND BARBUDA"
   },
   {
     "code": "AR",
-    "name": "ARGENTINA"
+    "name": "Argentina"
   },
   {
     "code": "AM",
-    "name": "ARMENIA"
+    "name": "Armenia"
   },
   {
     "code": "AW",
-    "name": "ARUBA"
+    "name": "Aruba"
   },
   {
     "code": "AU",
-    "name": "AUSTRALIA"
+    "name": "Australia"
   },
   {
     "code": "AT",
-    "name": "AUSTRIA"
+    "name": "Austria"
   },
   {
     "code": "AZ",
-    "name": "AZERBAIJAN"
+    "name": "Azerbaijan"
   },
   {
     "code": "BS",
-    "name": "BAHAMAS"
+    "name": "Bahamas"
   },
   {
     "code": "BH",
-    "name": "BAHRAIN"
+    "name": "Bahrain"
   },
   {
     "code": "BD",
-    "name": "BANGLADESH"
+    "name": "Bangladesh"
   },
   {
     "code": "BB",
-    "name": "BARBADOS"
+    "name": "Barbados"
   },
   {
     "code": "BE",
-    "name": "BELGIUM"
+    "name": "Belgium"
   },
   {
     "code": "BZ",
-    "name": "BELIZE"
+    "name": "Belize"
   },
   {
     "code": "BJ",
-    "name": "BENIN"
+    "name": "Benin"
   },
   {
     "code": "BM",
-    "name": "BERMUDA"
+    "name": "Bermuda"
   },
   {
     "code": "BT",
-    "name": "BHUTAN"
+    "name": "Bhutan"
   },
   {
     "code": "BA",
-    "name": "BOSNIA & HERZEGOVINA"
+    "name": "Bosnia Hercegovina"
   },
   {
     "code": "BW",
-    "name": "BOTSWANA"
+    "name": "Botswana"
   },
   {
     "code": "BR",
-    "name": "BRAZIL"
-  },
-  {
-    "code": "VG",
-    "name": "BRITISH VIRGIN ISLANDS"
-  },
-  {
-    "code": "BN",
-    "name": "BRUNEI"
+    "name": "Brazil"
   },
   {
     "code": "BG",
-    "name": "BULGARIA"
+    "name": "Bulgaria"
   },
   {
     "code": "BF",
-    "name": "BURKINA FASO"
+    "name": "Burkina Faso"
+  },
+  {
+    "code": "MM",
+    "name": "Burma"
   },
   {
     "code": "BI",
-    "name": "BURUNDI"
+    "name": "Burundi"
   },
   {
     "code": "KH",
-    "name": "CAMBODIA"
+    "name": "Cambodia"
   },
   {
     "code": "CM",
-    "name": "CAMEROON"
+    "name": "Cameroon"
   },
   {
     "code": "CA",
-    "name": "CANADA"
+    "name": "Canada"
   },
   {
     "code": "CV",
-    "name": "CAPE VERDE"
+    "name": "Cape Verde"
   },
   {
     "code": "KY",
-    "name": "CAYMAN ISLANDS"
+    "name": "Cayman Islands"
   },
   {
     "code": "TD",
-    "name": "CHAD"
+    "name": "Chad"
   },
   {
     "code": "CL",
-    "name": "CHILE"
+    "name": "Chile"
   },
   {
     "code": "CX",
-    "name": "CHRISTMAS ISLAND"
+    "name": "Christmas Island"
   },
   {
     "code": "CO",
-    "name": "COLOMBIA"
+    "name": "Colombia"
   },
   {
     "code": "CK",
-    "name": "COOK ISLANDS"
-  },
-  {
-    "code": "CI",
-    "name": "CÔTE D’IVOIRE"
+    "name": "Cook Island"
   },
   {
     "code": "HR",
-    "name": "CROATIA"
+    "name": "Croatia"
   },
   {
     "code": "CY",
-    "name": "CYPRUS"
+    "name": "Cyprus"
   },
   {
     "code": "CZ",
-    "name": "CZECHIA"
+    "name": "Czech Republic"
   },
   {
     "code": "DK",
-    "name": "DENMARK"
+    "name": "Denmark"
   },
   {
     "code": "DJ",
-    "name": "DJIBOUTI"
+    "name": "Djibouti"
   },
   {
     "code": "DO",
-    "name": "DOMINICAN REPUBLIC"
+    "name": "Dominica"
   },
   {
     "code": "EG",
-    "name": "EGYPT"
+    "name": "Egypt"
   },
   {
     "code": "EE",
-    "name": "ESTONIA"
-  },
-  {
-    "code": "SZ",
-    "name": "ESWATINI"
+    "name": "Estonia"
   },
   {
     "code": "FK",
-    "name": "FALKLAND ISLANDS"
-  },
-  {
-    "code": "FO",
-    "name": "FAROE ISLANDS"
+    "name": "Falkland Islands (Islas Malvinas)"
   },
   {
     "code": "FJ",
-    "name": "FIJI"
+    "name": "Fiji"
   },
   {
     "code": "FI",
-    "name": "FINLAND"
+    "name": "Finland"
   },
   {
     "code": "FR",
-    "name": "FRANCE"
+    "name": "France"
   },
   {
     "code": "GF",
-    "name": "FRENCH GUIANA"
-  },
-  {
-    "code": "PF",
-    "name": "FRENCH POLYNESIA"
-  },
-  {
-    "code": "TF",
-    "name": "FRENCH SOUTHERN TERRITORIES"
+    "name": "French Guiana"
   },
   {
     "code": "GA",
-    "name": "GABON"
+    "name": "Gabon"
   },
   {
     "code": "GM",
-    "name": "GAMBIA"
+    "name": "Gambia"
   },
   {
     "code": "DE",
-    "name": "GERMANY"
+    "name": "Germany"
   },
   {
     "code": "GH",
-    "name": "GHANA"
+    "name": "Ghana"
   },
   {
     "code": "GI",
-    "name": "GIBRALTAR"
+    "name": "Gibraltar"
   },
   {
     "code": "GR",
-    "name": "GREECE"
+    "name": "Greece"
   },
   {
     "code": "GL",
-    "name": "GREENLAND"
+    "name": "Greenland"
   },
   {
     "code": "GD",
-    "name": "GRENADA"
+    "name": "Grenada"
   },
   {
     "code": "GP",
-    "name": "GUADELOUPE"
+    "name": "Guadeloupe"
   },
   {
     "code": "GG",
-    "name": "GUERNSEY"
+    "name": "Guernsey"
   },
   {
     "code": "GN",
-    "name": "GUINEA"
+    "name": "Guinea"
   },
   {
     "code": "GY",
-    "name": "GUYANA"
+    "name": "Guyana"
   },
   {
     "code": "HT",
-    "name": "HAITI"
+    "name": "Haiti"
   },
   {
     "code": "HN",
-    "name": "HONDURAS"
+    "name": "Honduras"
   },
   {
     "code": "HK",
-    "name": "HONG KONG SAR CHINA"
+    "name": "Hong Kong, China"
   },
   {
     "code": "HU",
-    "name": "HUNGARY"
+    "name": "Hungary"
   },
   {
     "code": "IS",
-    "name": "ICELAND"
+    "name": "Iceland"
   },
   {
     "code": "IN",
-    "name": "INDIA"
+    "name": "India"
   },
   {
     "code": "ID",
-    "name": "INDONESIA"
+    "name": "Indonesia"
   },
   {
     "code": "IE",
-    "name": "IRELAND"
+    "name": "Ireland"
   },
   {
     "code": "IM",
-    "name": "ISLE OF MAN"
+    "name": "Isle Of Man"
   },
   {
     "code": "IL",
-    "name": "ISRAEL"
+    "name": "Israel"
   },
   {
     "code": "IT",
-    "name": "ITALY"
+    "name": "Italy"
   },
   {
     "code": "JM",
-    "name": "JAMAICA"
+    "name": "Jamaica"
   },
   {
     "code": "JP",
-    "name": "JAPAN"
+    "name": "Japan"
   },
   {
     "code": "JE",
-    "name": "JERSEY"
+    "name": "Jersey"
   },
   {
     "code": "JO",
@@ -345,11 +317,11 @@
   },
   {
     "code": "KZ",
-    "name": "KAZAKHSTAN"
+    "name": "Kazakhstan"
   },
   {
     "code": "KE",
-    "name": "KENYA"
+    "name": "Kenya"
   },
   {
     "code": "KW",
@@ -357,43 +329,51 @@
   },
   {
     "code": "KG",
-    "name": "KYRGYZSTAN"
+    "name": "Kyrgyzstan"
   },
   {
     "code": "LA",
-    "name": "LAOS"
+    "name": "Laos"
   },
   {
     "code": "LV",
-    "name": "LATVIA"
+    "name": "Latvia"
   },
   {
     "code": "LB",
-    "name": "LEBANON"
+    "name": "Lebanon"
   },
   {
     "code": "LS",
-    "name": "LESOTHO"
+    "name": "Lesotho"
   },
   {
     "code": "LR",
-    "name": "LIBERIA"
+    "name": "Liberia"
   },
   {
     "code": "LI",
-    "name": "LIECHTENSTEIN"
+    "name": "Liechtenstein"
   },
   {
     "code": "LT",
-    "name": "LITHUANIA"
+    "name": "Lithuania"
   },
   {
     "code": "LU",
-    "name": "LUXEMBOURG"
+    "name": "Luxembourg"
+  },
+  {
+    "code": "CI",
+    "name": "Lvory Coast"
   },
   {
     "code": "MO",
-    "name": "MACAO SAR CHINA"
+    "name": "Macau, China"
+  },
+  {
+    "code": "MK",
+    "name": "Macedonia"
   },
   {
     "code": "MG",
@@ -401,55 +381,51 @@
   },
   {
     "code": "MW",
-    "name": "MALAWI"
+    "name": "Malawi"
   },
   {
     "code": "MY",
-    "name": "MALAYSIA"
+    "name": "Malaysia"
   },
   {
     "code": "MV",
-    "name": "MALDIVES"
+    "name": "Maldives"
   },
   {
     "code": "ML",
-    "name": "MALI"
+    "name": "Mali"
   },
   {
     "code": "MT",
-    "name": "MALTA"
+    "name": "Malta"
   },
   {
     "code": "MH",
-    "name": "MARSHALL ISLANDS"
+    "name": "Marshall Islands"
   },
   {
     "code": "MR",
-    "name": "MAURITANIA"
+    "name": "Mauritania"
   },
   {
     "code": "MU",
-    "name": "MAURITIUS"
+    "name": "Mauritius"
   },
   {
     "code": "MX",
-    "name": "MEXICO"
+    "name": "Mexico"
   },
   {
     "code": "FM",
-    "name": "MICRONESIA"
-  },
-  {
-    "code": "MD",
-    "name": "MOLDOVA"
+    "name": "Micronesia"
   },
   {
     "code": "MC",
-    "name": "MONACO"
+    "name": "Monaco"
   },
   {
     "code": "MN",
-    "name": "MONGOLIA"
+    "name": "Mongolia"
   },
   {
     "code": "MA",
@@ -457,303 +433,311 @@
   },
   {
     "code": "MZ",
-    "name": "MOZAMBIQUE"
-  },
-  {
-    "code": "MM",
-    "name": "MYANMAR (BURMA)"
+    "name": "Mozambique"
   },
   {
     "code": "NA",
-    "name": "NAMIBIA"
+    "name": "Namibia"
+  },
+  {
+    "code": "BN",
+    "name": "Negara Brunei Darussalam"
   },
   {
     "code": "NP",
-    "name": "NEPAL"
+    "name": "Nepal"
   },
   {
     "code": "NL",
-    "name": "NETHERLANDS"
+    "name": "Netherlands"
   },
   {
     "code": "NC",
-    "name": "NEW CALEDONIA"
+    "name": "New Caledonia"
   },
   {
     "code": "NZ",
-    "name": "NEW ZEALAND"
+    "name": "New Zealand"
   },
   {
     "code": "NI",
-    "name": "NICARAGUA"
+    "name": "Nicaragua"
   },
   {
     "code": "NE",
-    "name": "NIGER"
+    "name": "Niger"
   },
   {
     "code": "NG",
-    "name": "NIGERIA"
+    "name": "Nigeria"
   },
   {
     "code": "NU",
-    "name": "NIUE"
+    "name": "Niue"
   },
   {
     "code": "NF",
-    "name": "NORFOLK ISLAND"
-  },
-  {
-    "code": "MK",
-    "name": "NORTH MACEDONIA"
+    "name": "Norfolk Island"
   },
   {
     "code": "MP",
-    "name": "NORTHERN MARIANA ISLANDS"
+    "name": "Northern Mariana Islands"
   },
   {
     "code": "NO",
-    "name": "NORWAY"
+    "name": "Norway"
   },
   {
     "code": "OM",
-    "name": "OMAN"
+    "name": "Oman"
   },
   {
     "code": "PK",
-    "name": "PAKISTAN"
+    "name": "Pakistan"
   },
   {
     "code": "PW",
-    "name": "PALAU"
+    "name": "Palau"
   },
   {
     "code": "PA",
-    "name": "PANAMA"
+    "name": "Panama"
   },
   {
     "code": "PG",
-    "name": "PAPUA NEW GUINEA"
+    "name": "Papua,Territory of"
   },
   {
     "code": "PY",
-    "name": "PARAGUAY"
+    "name": "Paraguay"
   },
   {
     "code": "PH",
-    "name": "PHILIPPINES"
+    "name": "Philippines"
   },
   {
     "code": "PN",
-    "name": "PITCAIRN ISLANDS"
+    "name": "Pitcairn Islands"
   },
   {
     "code": "PL",
-    "name": "POLAND"
+    "name": "Poland"
+  },
+  {
+    "code": "PF",
+    "name": "Polynésie Française"
   },
   {
     "code": "PT",
-    "name": "PORTUGAL"
+    "name": "Portugal"
   },
   {
     "code": "QA",
-    "name": "QATAR"
+    "name": "Qatar"
+  },
+  {
+    "code": "MD",
+    "name": "Republic Of Moldova"
   },
   {
     "code": "RE",
-    "name": "RÉUNION"
+    "name": "Réunion Island"
   },
   {
     "code": "RO",
-    "name": "ROMANIA"
+    "name": "Romania"
   },
   {
     "code": "RW",
-    "name": "RWANDA"
-  },
-  {
-    "code": "WS",
-    "name": "SAMOA"
-  },
-  {
-    "code": "SM",
-    "name": "SAN MARINO"
-  },
-  {
-    "code": "SA",
-    "name": "SAUDI ARABIA"
-  },
-  {
-    "code": "SN",
-    "name": "SENEGAL"
-  },
-  {
-    "code": "RS",
-    "name": "SERBIA"
-  },
-  {
-    "code": "SC",
-    "name": "SEYCHELLES"
-  },
-  {
-    "code": "SG",
-    "name": "SINGAPORE"
-  },
-  {
-    "code": "SX",
-    "name": "SINT MAARTEN"
-  },
-  {
-    "code": "SK",
-    "name": "SLOVAKIA"
-  },
-  {
-    "code": "SI",
-    "name": "SLOVENIA"
-  },
-  {
-    "code": "ZA",
-    "name": "SOUTH AFRICA"
-  },
-  {
-    "code": "GS",
-    "name": "SOUTH GEORGIA & SOUTH SANDWICH ISLANDS"
-  },
-  {
-    "code": "KR",
-    "name": "SOUTH KOREA"
-  },
-  {
-    "code": "ES",
-    "name": "SPAIN"
-  },
-  {
-    "code": "LK",
-    "name": "SRI LANKA"
+    "name": "Rwanda"
   },
   {
     "code": "SH",
-    "name": "ST. HELENA"
+    "name": "Saint Helena"
   },
   {
     "code": "KN",
-    "name": "ST. KITTS & NEVIS"
-  },
-  {
-    "code": "LC",
-    "name": "ST. LUCIA"
-  },
-  {
-    "code": "MF",
-    "name": "ST. MARTIN"
+    "name": "Saint Kitts And Nevis"
   },
   {
     "code": "PM",
-    "name": "ST. PIERRE & MIQUELON"
+    "name": "Saint Pierre And Miquelon"
+  },
+  {
+    "code": "MF",
+    "name": "Saint-Martin"
+  },
+  {
+    "code": "AS",
+    "name": "Samoan Islands"
+  },
+  {
+    "code": "SM",
+    "name": "San Marino"
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia"
+  },
+  {
+    "code": "SN",
+    "name": "Senegal"
+  },
+  {
+    "code": "RS",
+    "name": "Serbia"
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles"
+  },
+  {
+    "code": "SG",
+    "name": "Singapore"
+  },
+  {
+    "code": "SX",
+    "name": "Sint Maarte"
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia"
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia"
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa"
+  },
+  {
+    "code": "GS",
+    "name": "South Georgia And The South Sandwich Islands"
+  },
+  {
+    "code": "KR",
+    "name": "South Korea"
+  },
+  {
+    "code": "ES",
+    "name": "Spain"
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka"
+  },
+  {
+    "code": "LC",
+    "name": "St. Lucia"
   },
   {
     "code": "SR",
-    "name": "SURINAME"
+    "name": "Surinam"
   },
   {
     "code": "SJ",
-    "name": "SVALBARD & JAN MAYEN"
+    "name": "Svalbard Og Jan Mayen"
+  },
+  {
+    "code": "SZ",
+    "name": "Swaziland"
   },
   {
     "code": "SE",
-    "name": "SWEDEN"
+    "name": "Sweden"
   },
   {
     "code": "CH",
-    "name": "SWITZERLAND"
+    "name": "Switzerland"
   },
   {
     "code": "TW",
-    "name": "TAIWAN"
+    "name": "Taiwan, China"
   },
   {
     "code": "TZ",
-    "name": "TANZANIA"
+    "name": "Tanzania"
   },
   {
     "code": "TH",
-    "name": "THAILAND"
+    "name": "Thailand"
   },
   {
-    "code": "TP",
-    "name": "TIMOR-LESTE"
+    "code": "FO",
+    "name": "The Faroe Islands"
   },
   {
     "code": "TG",
-    "name": "TOGO"
+    "name": "Togo"
   },
   {
     "code": "TK",
-    "name": "TOKELAU"
+    "name": "Tokelau"
   },
   {
     "code": "TO",
-    "name": "TONGA"
+    "name": "Tonga"
   },
   {
     "code": "TT",
-    "name": "TRINIDAD & TOBAGO"
+    "name": "Trinidad And Tobago"
   },
   {
     "code": "TN",
-    "name": "TUNISIA"
+    "name": "Tunisia"
   },
   {
     "code": "TR",
-    "name": "TÜRKIYE"
-  },
-  {
-    "code": "UM",
-    "name": "U.S. OUTLYING ISLANDS"
+    "name": "Turkey"
   },
   {
     "code": "UG",
-    "name": "UGANDA"
+    "name": "Uganda"
   },
   {
     "code": "UA",
-    "name": "UKRAINE"
+    "name": "Ukraine"
   },
   {
     "code": "AE",
-    "name": "UNITED ARAB EMIRATES"
+    "name": "United Arab Emirates"
   },
   {
     "code": "GB",
-    "name": "UNITED KINGDOM"
+    "name": "United Kingdom"
   },
   {
     "code": "US",
-    "name": "UNITED STATES"
+    "name": "United States"
   },
   {
     "code": "UY",
-    "name": "URUGUAY"
+    "name": "Uruguay"
   },
   {
     "code": "UZ",
-    "name": "UZBEKISTAN"
+    "name": "Uzbekistan"
   },
   {
     "code": "VU",
-    "name": "VANUATU"
+    "name": "Vanuatu"
   },
   {
     "code": "VA",
-    "name": "VATICAN CITY"
+    "name": "Vatican"
   },
   {
     "code": "VN",
-    "name": "VIETNAM"
+    "name": "Vietnam"
   },
   {
-    "code": "EH",
-    "name": "WESTERN SAHARA"
+    "code": "VG",
+    "name": "Virgin Islands(British)"
+  },
+  {
+    "code": "WS",
+    "name": "Western Samoa"
   },
   {
     "code": "YE",
@@ -761,10 +745,10 @@
   },
   {
     "code": "ZM",
-    "name": "ZAMBIA"
+    "name": "Zambia"
   },
   {
     "code": "ZW",
-    "name": "ZIMBABWE"
+    "name": "Zimbabwe"
   }
 ]
