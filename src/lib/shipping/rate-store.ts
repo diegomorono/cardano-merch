@@ -133,12 +133,7 @@ async function ensureShippingTablesExist(db: NonNullable<Awaited<ReturnType<type
 function triggerBackgroundSyncIfNeeded(snapshot: ShippingRateSnapshot, dbWasEmpty: boolean): void {
   // Keep unit tests deterministic unless explicitly testing sync
   if (process.env.JEST_WORKER_ID) return;
-
-  const hasLiveConfig =
-    Boolean((process.env.POPCUSTOMS_SHIPPING_API_URL || "").trim()) ||
-    (Boolean((process.env.POPCUSTOMS_ACCOUNT || "").trim()) &&
-      Boolean((process.env.POPCUSTOMS_PASSWORD || "").trim()));
-  if (!hasLiveConfig) return;
+  if (!process.env.DATABASE_URL) return;
 
   const needsSync = dbWasEmpty || isTimestampStale(snapshot.lastSyncedAt);
   if (!needsSync) return;

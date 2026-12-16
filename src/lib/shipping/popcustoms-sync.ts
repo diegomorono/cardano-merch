@@ -18,6 +18,7 @@ import { computeRatesContentHash, usdToCents, validateNormalizedRate, validatePo
 import { buildSnapshotFromDeliveryData, CATALOG_PRODUCT_CODES, resolveZoneForCountry } from "./seed-normalizer";
 import { getShippingSyncHealth, persistRateSnapshot, recordSyncFailure } from "./rate-store";
 import { CanonicalShippingMethod, NormalizedShippingRate, ShippingRateSnapshot } from "./types";
+import { parsePopCustomsQuotesXlsx } from "./xlsx-parser";
 
 const DEFAULT_TIMEOUT_MS = 8000;
 const MAX_RETRIES = 3;
@@ -530,6 +531,49 @@ async function fetchRatesViaPopCustomsBatchApi(
   return normalized;
 }
 
+async function fetchRatesViaPublicAbroadQuotesXlsx(
+  fetchImpl: typeof fetch,
+  remoteUpdatedAt: string | null
+): Promise<NormalizedShippingRate[]> {
+  const res = await fetchWithRetryAndTimeout(
+    `${POPCUSTOMS_BASE_URL}/shipping_fee/basic_categories/0/abroad_quotes/v2`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "*/*",
+      },
+      body: JSON.stringify({
+        manufacturer_ids: [1],
+        zones: [
+          "United States",
+          "Canada",
+          "Mexico",
+          "Europe",
+          "Rest of Europe",
+          "Oceania",
+          "Middle East",
+          "JP",
+          "Asia",
+          "Rest Of World",
+          "CN",
+        ],
+        category_name: "All",
+      }),
+    },
+    fetchImpl,
+    15000
+  );
+
+  if (!res.ok) {
+    throw new Error(`POPCustoms abroad_quotes/v2 endpoint returned HTTP ${res.status}`);
+  }
+
+  const arrayBuffer = await res.arrayBuffer();
+  const buffer = Buffer.from(arrayBuffer);
+  return parsePopCustomsQuotesXlsx(buffer, remoteUpdatedAt);
+}
+
 async function fetchRatesFromPopCustomsApi(
   fetchImpl: typeof fetch,
   remoteUpdatedAt: string | null
@@ -580,11 +624,12 @@ async function fetchRatesFromPopCustomsApi(
     return validated.data;
   }
 
-  if (!hasCredentials) {
-    throw new Error("POPCustoms shipping API credentials or POPCUSTOMS_SHIPPING_API_URL not configured.");
+  if (hasCredentials) {
+    return fetchRatesViaPopCustomsBatchApi(fetchImpl, remoteUpdatedAt);
   }
 
-  return fetchRatesViaPopCustomsBatchApi(fetchImpl, remoteUpdatedAt);
+  // Credential-free self-evolving sync via POPCustoms public abroad_quotes/v2 spreadsheet endpoint
+  return fetchRatesViaPublicAbroadQuotesXlsx(fetchImpl, remoteUpdatedAt);
 }
 
 export async function syncShippingRates(
@@ -594,13 +639,7 @@ export async function syncShippingRates(
   const fetchImpl = options.fetchImpl ?? fetch;
   const requestedSource = options.source ?? "auto";
 
-  const hasLiveConfig =
-    Boolean((process.env.POPCUSTOMS_SHIPPING_API_URL || "").trim()) ||
-    (Boolean((process.env.POPCUSTOMS_ACCOUNT || "").trim()) &&
-      Boolean((process.env.POPCUSTOMS_PASSWORD || "").trim()));
-
-  const useLivePopCustoms =
-    requestedSource === "popcustoms" || (requestedSource === "auto" && hasLiveConfig);
+  const useLivePopCustoms = requestedSource !== "seed";
 
   try {
     let remoteUpdatedAt: string | null = null;

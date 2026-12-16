@@ -325,6 +325,87 @@ describe("Shipping Architecture: Resolver, Sync, Fallback & Server Integrity", (
     expect(callsAfterSecond - callsBeforeSecond).toBe(1); // Only abroad_quotes_update_time checked
   });
 
+  test("supports credential-free self-evolving sync via POPCustoms abroad_quotes/v2 XLSX", async () => {
+    delete process.env.POPCUSTOMS_SHIPPING_API_URL;
+    delete process.env.POPCUSTOMS_ACCOUNT;
+    delete process.env.POPCUSTOMS_PASSWORD;
+
+    const fs = await import("fs");
+    const path = await import("path");
+    const { deflateRawSync } = await import("zlib");
+
+    // Build a minimal valid ZIP containing xl/worksheets/sheet1.xml with real POPCustoms rows
+    const sheetXml = `<?xml version="1.0" encoding="UTF-8"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>
+<row><c t="inlineStr"><is><t>manufacturer: pop</t></is></c></row>
+<row><c t="inlineStr"><is><t>shipping zone: United States</t></is></c><c t="inlineStr"><is><t>countries: US</t></is></c></row>
+<row><c t="inlineStr"><is><t>shipping zone: Europe</t></is></c><c t="inlineStr"><is><t>countries: GB,ES,DE,FR,IT</t></is></c></row>
+<row><c t="inlineStr"><is><t>shipping zone: Rest Of World</t></is></c><c t="inlineStr"><is><t>countries: BR</t></is></c></row>
+<row><c t="inlineStr"><is><t>product code</t></is></c></row>
+<row><c t="inlineStr"><is><t>GLD_C5-W</t></is></c><c t="inlineStr"><is><t>Women Tee</t></is></c><c t="inlineStr"><is><t>pop</t></is></c><c t="inlineStr"><is><t>United States</t></is></c><c t="inlineStr"><is><t>standard</t></is></c><c><v>0.00</v></c><c><v>0.00</v></c><c t="inlineStr"><is><t>express</t></is></c><c><v>20.70</v></c><c><v>0.00</v></c></row>
+<row><c t="inlineStr"><is><t>Europe</t></is></c><c t="inlineStr"><is><t>standard</t></is></c><c><v>0.00</v></c><c><v>0.00</v></c><c t="inlineStr"><is><t>express</t></is></c><c><v>30.20</v></c><c><v>0.00</v></c></row>
+<row><c t="inlineStr"><is><t>Rest Of World</t></is></c><c t="inlineStr"><is><t>standard</t></is></c><c><v>0.00</v></c><c><v>0.00</v></c><c t="inlineStr"><is><t>express</t></is></c><c><v>86.70</v></c><c><v>0.00</v></c></row>
+</sheetData></worksheet>`;
+
+    const nameBuf = Buffer.from("xl/worksheets/sheet1.xml", "utf8");
+    const xmlBuf = Buffer.from(sheetXml, "utf8");
+    const compBuf = deflateRawSync(xmlBuf);
+
+    const localHeader = Buffer.alloc(30 + nameBuf.length);
+    localHeader.writeUInt32LE(0x04034b50, 0);
+    localHeader.writeUInt16LE(20, 4);
+    localHeader.writeUInt16LE(8, 8);
+    localHeader.writeUInt32LE(compBuf.length, 18);
+    localHeader.writeUInt32LE(xmlBuf.length, 22);
+    localHeader.writeUInt16LE(nameBuf.length, 26);
+    nameBuf.copy(localHeader, 30);
+
+    const centralOffset = localHeader.length + compBuf.length;
+    const centralHeader = Buffer.alloc(46 + nameBuf.length);
+    centralHeader.writeUInt32LE(0x02014b50, 0);
+    centralHeader.writeUInt16LE(20, 4);
+    centralHeader.writeUInt16LE(20, 6);
+    centralHeader.writeUInt16LE(8, 10);
+    centralHeader.writeUInt32LE(compBuf.length, 20);
+    centralHeader.writeUInt32LE(xmlBuf.length, 24);
+    centralHeader.writeUInt16LE(nameBuf.length, 28);
+    centralHeader.writeUInt32LE(0, 42);
+    nameBuf.copy(centralHeader, 46);
+
+    const eocd = Buffer.alloc(22);
+    eocd.writeUInt32LE(0x06054b50, 0);
+    eocd.writeUInt16LE(1, 8);
+    eocd.writeUInt16LE(1, 10);
+    eocd.writeUInt32LE(centralHeader.length, 12);
+    eocd.writeUInt32LE(centralOffset, 16);
+
+    const zipBuffer = Buffer.concat([localHeader, compBuf, centralHeader, eocd]);
+    expect(fs.existsSync(path.join(process.cwd(), "src/lib/shipping/xlsx-parser.ts"))).toBe(true);
+
+    const mockFetch = jest.fn(async (url: string | URL | Request) => {
+      const u = String(url);
+      if (u.endsWith("/abroad_quotes_update_time")) {
+        return new Response(JSON.stringify({ data: { update_time: "2026-12-16 21:00:00" } }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      if (u.endsWith("/abroad_quotes/v2")) {
+        return new Response(zipBuffer, {
+          status: 200,
+          headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" },
+        });
+      }
+      return new Response("Not Found", { status: 404 });
+    }) as unknown as typeof fetch;
+
+    const result = await syncShippingRates({ source: "auto", fetchImpl: mockFetch });
+    expect(result.ok).toBe(true);
+    expect(result.source).toBe("popcustoms_api");
+    expect(result.remoteUpdatedAt).toBe("2026-12-16 21:00:00");
+    expect(result.totalRules).toBeGreaterThan(100);
+  });
+
   test("enforces auth on /api/shipping/sync and exposes health & summary endpoints", async () => {
     // Fail closed when secrets are missing
     delete process.env.CRON_SECRET;

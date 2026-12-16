@@ -355,7 +355,7 @@ function InspectionDialogContent({
           </p>
 
           <p className="text-[10px] text-emerald-300/85 font-medium tracking-wide">
-            Free Standard Shipping (US · EU · CA · JP · CN) · Global Express Available
+            Free Standard Shipping (US &amp; Europe, 8-15d) &middot; Global Express (3-7d)
           </p>
 
           {/* Configuration Controls: Fit (Men / Women) -> Colour -> Size */}
