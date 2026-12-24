@@ -184,13 +184,20 @@ function InspectionDialogContent({
   };
 
   const isApparel = product.category === "clothing";
-  const isHoodie = product.garmentType === "hoodie";
   const colorOptions = product.availableColors ?? [];
   const fitOptions = product.fits ?? [];
 
-  const viewLabels = isHoodie
-    ? ["Studio", "Men Model", "Women Model"]
-    : ["Studio", selectedFit === "Women" ? "Women Model" : "Men Model", "Detail"];
+  const getViewLabel = (idx: number): string => {
+    if (idx === 0) return "Studio";
+    if (isApparel) {
+      if (idx === 1) return selectedFit === "Women" ? "Women Model" : "Men Model";
+      if (idx === 2) return "Angle 2";
+      if (idx === 3) return "Angle 3";
+      if (idx === activeGallery.length - 1 && activeGallery.length >= 5) return "Size & Specs";
+      return `View ${idx + 1}`;
+    }
+    return idx === 1 ? "Model" : `View ${idx + 1}`;
+  };
 
   const safeImageIdx = Math.min(activeImageIdx, Math.max(0, activeGallery.length - 1));
   const desiredSrc = activeGallery[safeImageIdx] || product.images[0];
@@ -218,12 +225,12 @@ function InspectionDialogContent({
         className="pointer-events-auto fixed inset-0 bg-[#07090F]/52 backdrop-blur-[3px] -z-10"
       />
 
-      {/* LEFT-CENTER STAGE: Zoomed Garment/Artifact + Flanking Circular < > Steppers */}
-      <div className="pointer-events-auto relative flex-1 min-h-0 w-full md:w-auto h-[33dvh] sm:h-[38dvh] md:h-[72dvh] flex flex-col items-center justify-center">
+      {/* LEFT-CENTER STAGE: Hero Garment/Artifact + Flanking Circular < > Steppers */}
+      <div className="pointer-events-auto relative flex-1 min-h-0 w-full md:w-auto h-[43dvh] sm:h-[46dvh] md:h-[78dvh] flex flex-col items-center justify-center">
         {/* Subtle Spotlight Halo */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute w-[220px] sm:w-[380px] h-[220px] sm:h-[380px] rounded-full bg-[radial-gradient(circle,rgba(0,85,255,0.22)_0%,rgba(255,255,255,0.06)_45%,transparent_72%)] blur-2xl"
+          className="pointer-events-none absolute w-[260px] sm:w-[420px] md:w-[480px] h-[260px] sm:h-[420px] md:h-[480px] rounded-full bg-[radial-gradient(circle,rgba(0,85,255,0.28)_0%,rgba(255,255,255,0.08)_45%,transparent_72%)] blur-2xl"
         />
 
         {/* Previous Piece Arrow (<) */}
@@ -249,10 +256,10 @@ function InspectionDialogContent({
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={`relative z-10 flex items-center justify-center ${
               isModelView
-                ? "h-[82%] max-h-[250px] sm:max-h-[340px] md:max-h-[460px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-white/95 p-1.5 sm:p-2 shadow-[0_28px_70px_rgba(0,0,0,0.75)] ring-1 ring-white/20"
+                ? "h-[86%] max-h-[300px] sm:max-h-[380px] md:max-h-[520px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-white/95 p-1.5 sm:p-2 shadow-[0_28px_70px_rgba(0,0,0,0.75)] ring-1 ring-white/20"
                 : isApparel
-                  ? "h-[86%] max-h-[260px] sm:max-h-[340px] md:max-h-[520px] aspect-[3/4]"
-                  : "h-[84%] max-h-[220px] sm:max-h-[300px] md:max-h-[420px] aspect-square"
+                  ? "h-[90%] max-h-[320px] sm:max-h-[400px] md:max-h-[580px] aspect-[3/4]"
+                  : "h-[88%] max-h-[260px] sm:max-h-[340px] md:max-h-[460px] aspect-square"
             }`}
           >
             {isRemoteLoading && (
@@ -298,24 +305,25 @@ function InspectionDialogContent({
           </button>
         )}
 
-        {/* Studio / On Model View Switcher Pill */}
+        {/* Studio / Full POPCustoms Gallery Switcher Pill */}
         {activeGallery.length > 1 && (
-          <div className="mt-1.5 sm:mt-3 z-20 inline-flex items-center gap-1 p-1 rounded-full bg-[#0E111A]/85 border border-white/14 backdrop-blur-xl shrink-0">
+          <div className="mt-1.5 sm:mt-3 z-20 max-w-full overflow-x-auto no-scrollbar inline-flex items-center gap-1 p-1 rounded-full bg-[#0E111A]/85 border border-white/14 backdrop-blur-xl shrink-0">
             {activeGallery.map((_, i) => {
               const active = safeImageIdx === i;
+              const label = getViewLabel(i);
               return (
                 <button
                   key={i}
                   type="button"
                   onClick={() => setActiveImageIdx(i)}
-                  aria-label={`View ${viewLabels[i] ?? `Angle ${i + 1}`}`}
-                  className={`px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.15em] transition-colors cursor-pointer border-none whitespace-nowrap ${
+                  aria-label={`View ${label}`}
+                  className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer border-none whitespace-nowrap shrink-0 ${
                     active
-                      ? "bg-white text-[#050505]"
+                      ? "bg-[#0055FF] text-white shadow-[0_2px_10px_rgba(0,85,255,0.45)]"
                       : "bg-transparent text-white/60 hover:text-white"
                   }`}
                 >
-                  {viewLabels[i] ?? `View ${i + 1}`}
+                  {label}
                 </button>
               );
             })}
@@ -323,13 +331,13 @@ function InspectionDialogContent({
         )}
       </div>
 
-      {/* RIGHT FLOATING PURCHASE CARD — Sticky-Footer Sheet so ADD TO BAG is ALWAYS visible without scrolling */}
+      {/* RIGHT FLOATING PURCHASE CARD — Sidelined & compact so garment stays hero */}
       <motion.div
         initial={{ opacity: 0, x: 32, scale: 0.97 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         exit={{ opacity: 0, x: 24, scale: 0.97 }}
         transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto relative w-full max-w-md md:w-[415px] lg:w-[440px] max-h-[47dvh] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0"
+        className="pointer-events-auto relative w-full max-w-md md:w-[360px] lg:w-[385px] max-h-[37dvh] sm:max-h-[39dvh] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0"
       >
         {/* Close Button (×) */}
         <button
@@ -521,19 +529,27 @@ function InspectionDialogContent({
             </div>
           </div>
 
-          {/* Full-Width Rounded-Full Primary CTA */}
+          {/* Full-Width Rounded-Full Primary CTA in Cardano Blue */}
           <motion.button
             type="button"
-            whileHover={{ scale: 1.01 }}
+            whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={handleConfirmAdd}
             data-testid="add-to-bag-cta"
             style={
               justAdded
-                ? { backgroundColor: "#10B981", color: "#052E16" }
-                : { backgroundColor: "#FFFFFF", color: "#050505" }
+                ? {
+                    backgroundColor: "#10B981",
+                    color: "#052E16",
+                    boxShadow: "0 12px 34px rgba(16, 185, 129, 0.4)",
+                  }
+                : {
+                    background: "linear-gradient(135deg, #0055FF 0%, #0033AD 100%)",
+                    color: "#FFFFFF",
+                    boxShadow: "0 14px 38px rgba(0, 85, 255, 0.48)",
+                  }
             }
-            className="flex-1 md:flex-none md:w-full py-3 sm:py-3.5 px-5 rounded-full font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2 transition-colors duration-300 shadow-[0_12px_36px_rgba(0,0,0,0.45)] cursor-pointer border-none"
+            className="flex-1 md:flex-none md:w-full py-3 sm:py-3.5 px-5 rounded-full font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer border-none"
           >
             {justAdded ? (
               <>

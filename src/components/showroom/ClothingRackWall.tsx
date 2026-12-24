@@ -36,6 +36,8 @@ export function ClothingRackWall({
   const [shouldReduceMotion, setShouldReduceMotion] = useState<boolean>(false);
   const railContainerRef = useRef<HTMLDivElement | null>(null);
   const isDraggingRef = useRef<boolean>(false);
+  const isTouchActiveRef = useRef<boolean>(false);
+  const touchStartRef = useRef<{ x: number; y: number; t: number } | null>(null);
   const wheelAccumRef = useRef<number>(0);
   const wheelLockRef = useRef<number>(0);
 
@@ -97,31 +99,86 @@ export function ClothingRackWall({
     stepIndex(dir);
   };
 
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (isInspecting || event.touches.length !== 1) return;
+    isTouchActiveRef.current = true;
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY, t: Date.now() };
+  };
+
+  const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (isInspecting || !touchStartRef.current || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const dx = touch.clientX - touchStartRef.current.x;
+    const dy = touch.clientY - touchStartRef.current.y;
+
+    if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy) * 0.8) {
+      isDraggingRef.current = true;
+      const clamped = Math.max(-180, Math.min(180, dx * 0.72));
+      const tilt = clamped * 0.025;
+      if (railContainerRef.current) {
+        railContainerRef.current.style.transition = "none";
+        railContainerRef.current.style.transform = `translate3d(${clamped}px, 0, 0) rotate(${tilt}deg)`;
+      }
+    }
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (railContainerRef.current) {
+      railContainerRef.current.style.transition = "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)";
+      railContainerRef.current.style.transform = "translate3d(0px, 0, 0) rotate(0deg)";
+    }
+
+    setTimeout(() => {
+      isDraggingRef.current = false;
+      isTouchActiveRef.current = false;
+    }, 60);
+
+    if (isInspecting || !start || event.changedTouches.length === 0) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    const dt = Math.max(1, Date.now() - start.t);
+    const velocity = dx / dt;
+
+    if (Math.abs(dx) >= Math.abs(dy) * 0.75) {
+      if (dx < -24 || velocity < -0.22) {
+        stepIndex(1);
+      } else if (dx > 24 || velocity > 0.22) {
+        stepIndex(-1);
+      }
+    }
+  };
+
   const handlePan = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (isInspecting) return;
+    if (isInspecting || isTouchActiveRef.current) return;
     if (Math.abs(info.offset.x) > 6) {
       isDraggingRef.current = true;
     }
-    const clamped = Math.max(-160, Math.min(160, info.offset.x * 0.55));
+    const clamped = Math.max(-160, Math.min(160, info.offset.x * 0.6));
+    const tilt = clamped * 0.02;
     if (railContainerRef.current) {
       railContainerRef.current.style.transition = "none";
-      railContainerRef.current.style.transform = `translate3d(${clamped}px, 0, 0)`;
+      railContainerRef.current.style.transform = `translate3d(${clamped}px, 0, 0) rotate(${tilt}deg)`;
     }
   };
 
   const handlePanEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (isTouchActiveRef.current) return;
     if (railContainerRef.current) {
-      railContainerRef.current.style.transition = "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)";
-      railContainerRef.current.style.transform = "translate3d(0px, 0, 0)";
+      railContainerRef.current.style.transition = "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)";
+      railContainerRef.current.style.transform = "translate3d(0px, 0, 0) rotate(0deg)";
     }
     setTimeout(() => {
       isDraggingRef.current = false;
     }, 60);
 
     if (isInspecting) return;
-    if (info.offset.x < -36 || info.velocity.x < -250) {
+    if (info.offset.x < -30 || info.velocity.x < -220) {
       stepIndex(1);
-    } else if (info.offset.x > 36 || info.velocity.x > 250) {
+    } else if (info.offset.x > 30 || info.velocity.x > 220) {
       stepIndex(-1);
     }
   };
@@ -236,9 +293,12 @@ export function ClothingRackWall({
         <div className="absolute right-[9%] -top-1.5 w-3 h-5 rounded-sm bg-[#272D3B] border border-white/15 shadow-lg" />
       </div>
 
-      {/* 3D INTERACTIVE GARMENT RACK STAGE (No preserve-3d z-fighting; GPU-composited drag) */}
+      {/* 3D INTERACTIVE GARMENT RACK STAGE (Tinder-like 1:1 touch swipe + desktop pan) */}
       <motion.div
         ref={railContainerRef}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
         onPan={handlePan}
         onPanEnd={handlePanEnd}
         className="relative w-full h-full rack-perspective-stage z-30 cursor-grab active:cursor-grabbing touch-pan-y"
@@ -375,45 +435,42 @@ export function ClothingRackWall({
         </>
       )}
 
-      {/* MINIMALIST CENTERED METADATA UNDERNEATH ACTIVE GARMENT */}
+      {/* MINIMALIST CENTERED METADATA UNDERNEATH ACTIVE GARMENT — Smooth in-place opacity crossfade */}
       <div className="pointer-events-none absolute bottom-[78px] sm:bottom-[94px] left-1/2 -translate-x-1/2 z-40 text-center w-full max-w-lg px-6">
-        <AnimatePresence mode="popLayout">
-          {activeItem && !isInspecting && (
-            <motion.button
-              key={activeItem.id}
-              type="button"
-              onClick={() => onInspectProduct(activeItem)}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-auto inline-flex flex-col items-center gap-1 bg-transparent border-none cursor-pointer group max-w-full"
-            >
-              <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6CA0FF]">
-                {activeItem.eyebrow} · {activeItem.era}
+        {activeItem && !isInspecting && (
+          <motion.button
+            key={activeItem.id}
+            type="button"
+            onClick={() => onInspectProduct(activeItem)}
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="pointer-events-auto inline-flex flex-col items-center gap-1 bg-transparent border-none cursor-pointer group max-w-full"
+          >
+            <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6CA0FF]">
+              {activeItem.eyebrow} · {activeItem.era}
+            </span>
+            <span className="text-sm sm:text-base font-semibold text-white tracking-tight group-hover:text-[#8BB4FF] transition-colors truncate max-w-[84vw] sm:max-w-md">
+              {activeItem.title}
+            </span>
+            <div className="flex items-center justify-center gap-3 mt-0.5">
+              <span className="text-xs font-medium text-white/65 tracking-wider">
+                ${activePrice.toFixed(2)} USD
               </span>
-              <span className="text-sm sm:text-base font-semibold text-white tracking-tight group-hover:text-[#8BB4FF] transition-colors truncate max-w-[84vw] sm:max-w-md">
-                {activeItem.title}
-              </span>
-              <div className="flex items-center justify-center gap-3 mt-0.5">
-                <span className="text-xs font-medium text-white/65 tracking-wider">
-                  ${activePrice.toFixed(2)} USD
-                </span>
-                <span className="w-1 h-1 rounded-full bg-white/25" aria-hidden="true" />
-                <div className="inline-flex items-center gap-1.5" aria-label="Available colorways">
-                  {activeColors.map((col) => (
-                    <span
-                      key={col}
-                      title={col}
-                      className="w-2.5 h-2.5 rounded-full border border-white/35 shadow-sm"
-                      style={{ backgroundColor: COLOR_SWATCH_MAP[col] ?? activeItem.colorHex }}
-                    />
-                  ))}
-                </div>
+              <span className="w-1 h-1 rounded-full bg-white/25" aria-hidden="true" />
+              <div className="inline-flex items-center gap-1.5" aria-label="Available colorways">
+                {activeColors.map((col) => (
+                  <span
+                    key={col}
+                    title={col}
+                    className="w-2.5 h-2.5 rounded-full border border-white/35 shadow-sm"
+                    style={{ backgroundColor: COLOR_SWATCH_MAP[col] ?? activeItem.colorHex }}
+                  />
+                ))}
               </div>
-            </motion.button>
-          )}
-        </AnimatePresence>
+            </div>
+          </motion.button>
+        )}
       </div>
     </section>
   );

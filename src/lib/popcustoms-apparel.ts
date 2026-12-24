@@ -19,22 +19,42 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/964325-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-11-RY3zPt7d1g.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-19-RY3zPt7d1g.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-19-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-3-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-7-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-15-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-23-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-27-RY3zPt7d1g.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/964325-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-9-RY3zPt7d1g.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-17-RY3zPt7d1g.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-17-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-1-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-5-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-13-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-21-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-25-RY3zPt7d1g.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/964325-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-12-RY3zPt7d1g.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-20-RY3zPt7d1g.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-20-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-4-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-8-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-16-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-24-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-28-RY3zPt7d1g.jpeg"
       ],
       "White": [
         "/showroom/apparel/964325-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-10-RY3zPt7d1g.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-18-RY3zPt7d1g.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-18-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-2-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-6-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-14-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-22-RY3zPt7d1g.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-26-RY3zPt7d1g.jpeg"
       ]
     },
     "fitColorImages": {
@@ -42,22 +62,42 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/964325-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-11-RY3zPt7d1g.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-19-RY3zPt7d1g.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-19-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-3-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-7-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-15-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-23-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-27-RY3zPt7d1g.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/964325-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-9-RY3zPt7d1g.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-17-RY3zPt7d1g.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-17-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-1-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-5-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-13-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-21-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-25-RY3zPt7d1g.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/964325-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-12-RY3zPt7d1g.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-20-RY3zPt7d1g.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-20-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-4-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-8-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-16-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-24-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-28-RY3zPt7d1g.jpeg"
         ],
         "White": [
           "/showroom/apparel/964325-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-10-RY3zPt7d1g.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-18-RY3zPt7d1g.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-18-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-2-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-6-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-14-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-22-RY3zPt7d1g.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260703/1783046391-26-RY3zPt7d1g.jpeg"
         ]
       }
     },
@@ -349,32 +389,66 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Gray": [
         "/showroom/apparel/964332-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-2-Dl3trkJBeX.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-2-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-4-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-6-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-8-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-10-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-1-Tht46HxM4W.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-3-Tht46HxM4W.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-5-Tht46HxM4W.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-7-Tht46HxM4W.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-9-Tht46HxM4W.jpeg"
       ],
       "White": [
         "/showroom/apparel/964332-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-1-Dl3trkJBeX.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-1-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-3-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-5-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-7-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-9-Dl3trkJBeX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-2-Tht46HxM4W.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-4-Tht46HxM4W.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-6-Tht46HxM4W.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-8-Tht46HxM4W.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-10-Tht46HxM4W.jpeg"
       ]
     },
     "fitColorImages": {
       "Women": {
         "Gray": [
           "/showroom/apparel/964331-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-1-Tht46HxM4W.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-1-Tht46HxM4W.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-3-Tht46HxM4W.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-5-Tht46HxM4W.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-7-Tht46HxM4W.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-9-Tht46HxM4W.jpeg"
         ],
         "White": [
           "/showroom/apparel/964331-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-2-Tht46HxM4W.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-2-Tht46HxM4W.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-4-Tht46HxM4W.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-6-Tht46HxM4W.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-8-Tht46HxM4W.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783047693-10-Tht46HxM4W.jpeg"
         ]
       },
       "Men": {
         "Gray": [
           "/showroom/apparel/964332-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-2-Dl3trkJBeX.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-2-Dl3trkJBeX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-4-Dl3trkJBeX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-6-Dl3trkJBeX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-8-Dl3trkJBeX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-10-Dl3trkJBeX.jpeg"
         ],
         "White": [
           "/showroom/apparel/964332-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-1-Dl3trkJBeX.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-1-Dl3trkJBeX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-3-Dl3trkJBeX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-5-Dl3trkJBeX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-7-Dl3trkJBeX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783047735-9-Dl3trkJBeX.jpeg"
         ]
       }
     },
@@ -702,32 +776,66 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Gray": [
         "/showroom/apparel/964356-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-2-KIdh0i1cn1.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-2-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-4-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-6-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-8-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-10-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-2-t3MS8zdWgp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-4-t3MS8zdWgp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-6-t3MS8zdWgp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-8-t3MS8zdWgp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-10-t3MS8zdWgp.jpeg"
       ],
       "White": [
         "/showroom/apparel/964356-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-1-KIdh0i1cn1.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-1-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-3-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-5-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-7-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-9-KIdh0i1cn1.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-1-t3MS8zdWgp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-3-t3MS8zdWgp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-5-t3MS8zdWgp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-7-t3MS8zdWgp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-9-t3MS8zdWgp.jpeg"
       ]
     },
     "fitColorImages": {
       "Women": {
         "Gray": [
           "/showroom/apparel/964355-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-2-t3MS8zdWgp.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-2-t3MS8zdWgp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-4-t3MS8zdWgp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-6-t3MS8zdWgp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-8-t3MS8zdWgp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-10-t3MS8zdWgp.jpeg"
         ],
         "White": [
           "/showroom/apparel/964355-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-1-t3MS8zdWgp.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-1-t3MS8zdWgp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-3-t3MS8zdWgp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-5-t3MS8zdWgp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-7-t3MS8zdWgp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260703/1783051500-9-t3MS8zdWgp.jpeg"
         ]
       },
       "Men": {
         "Gray": [
           "/showroom/apparel/964356-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-2-KIdh0i1cn1.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-2-KIdh0i1cn1.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-4-KIdh0i1cn1.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-6-KIdh0i1cn1.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-8-KIdh0i1cn1.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-10-KIdh0i1cn1.jpeg"
         ],
         "White": [
           "/showroom/apparel/964356-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-1-KIdh0i1cn1.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-1-KIdh0i1cn1.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-3-KIdh0i1cn1.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-5-KIdh0i1cn1.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-7-KIdh0i1cn1.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260703/1783051549-9-KIdh0i1cn1.jpeg"
         ]
       }
     },
@@ -1058,22 +1166,42 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967265-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-10-rN1owtwkcl.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-18-rN1owtwkcl.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-18-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-2-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-6-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-14-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-22-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-26-rN1owtwkcl.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967265-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-11-rN1owtwkcl.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-19-rN1owtwkcl.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-19-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-3-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-7-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-15-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-23-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-27-rN1owtwkcl.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967265-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-12-rN1owtwkcl.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-20-rN1owtwkcl.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-20-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-4-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-8-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-16-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-24-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-28-rN1owtwkcl.jpeg"
       ],
       "White": [
         "/showroom/apparel/967265-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-9-rN1owtwkcl.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-17-rN1owtwkcl.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-17-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-1-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-5-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-13-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-21-rN1owtwkcl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-25-rN1owtwkcl.jpeg"
       ]
     },
     "fitColorImages": {
@@ -1081,22 +1209,42 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967265-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-10-rN1owtwkcl.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-18-rN1owtwkcl.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-18-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-2-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-6-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-14-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-22-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-26-rN1owtwkcl.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967265-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-11-rN1owtwkcl.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-19-rN1owtwkcl.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-19-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-3-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-7-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-15-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-23-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-27-rN1owtwkcl.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967265-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-12-rN1owtwkcl.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-20-rN1owtwkcl.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-20-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-4-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-8-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-16-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-24-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-28-rN1owtwkcl.jpeg"
         ],
         "White": [
           "/showroom/apparel/967265-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-9-rN1owtwkcl.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-17-rN1owtwkcl.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-17-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-1-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-5-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-13-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-21-rN1owtwkcl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784050988-25-rN1owtwkcl.jpeg"
         ]
       }
     },
@@ -1390,56 +1538,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/966148-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-2-0lfiHun8Mi.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-2-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-6-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-10-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-14-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-18-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-3-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-7-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-11-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-15-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-19-kRotu2G9ra.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/966148-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-4-0lfiHun8Mi.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-4-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-8-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-12-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-16-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-20-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-4-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-8-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-12-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-16-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-20-kRotu2G9ra.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/966148-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-3-0lfiHun8Mi.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-3-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-7-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-11-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-15-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-19-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-1-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-5-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-9-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-13-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-17-kRotu2G9ra.jpeg"
       ],
       "White": [
         "/showroom/apparel/966148-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-1-0lfiHun8Mi.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-1-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-5-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-9-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-13-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-17-0lfiHun8Mi.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-2-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-6-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-10-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-14-kRotu2G9ra.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-18-kRotu2G9ra.jpeg"
       ]
     },
     "fitColorImages": {
       "Men": {
         "Black": [
           "/showroom/apparel/966148-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-2-0lfiHun8Mi.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-2-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-6-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-10-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-14-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-18-0lfiHun8Mi.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/966148-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-4-0lfiHun8Mi.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-4-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-8-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-12-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-16-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-20-0lfiHun8Mi.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/966148-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-3-0lfiHun8Mi.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-3-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-7-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-11-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-15-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-19-0lfiHun8Mi.jpeg"
         ],
         "White": [
           "/showroom/apparel/966148-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-1-0lfiHun8Mi.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-1-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-5-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-9-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-13-0lfiHun8Mi.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260710/1783619215-17-0lfiHun8Mi.jpeg"
         ]
       },
       "Women": {
         "Black": [
           "/showroom/apparel/966152-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-3-kRotu2G9ra.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-3-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-7-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-11-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-15-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-19-kRotu2G9ra.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/966152-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-4-kRotu2G9ra.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-4-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-8-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-12-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-16-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-20-kRotu2G9ra.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/966152-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-1-kRotu2G9ra.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-1-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-5-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-9-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-13-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-17-kRotu2G9ra.jpeg"
         ],
         "White": [
           "/showroom/apparel/966152-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-2-kRotu2G9ra.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-2-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-6-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-10-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-14-kRotu2G9ra.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260710/1783619319-18-kRotu2G9ra.jpeg"
         ]
       }
     },
@@ -2057,56 +2273,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967261-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-2-LXUMDd2OHy.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-2-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-6-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-10-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-14-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-18-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-1-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-5-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-9-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-13-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-17-qt62rcKYfA.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967261-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-4-LXUMDd2OHy.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-4-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-8-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-12-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-16-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-20-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-4-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-8-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-12-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-16-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-20-qt62rcKYfA.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967261-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-3-LXUMDd2OHy.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-3-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-7-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-11-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-15-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-19-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-3-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-7-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-11-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-15-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-19-qt62rcKYfA.jpeg"
       ],
       "White": [
         "/showroom/apparel/967261-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-1-LXUMDd2OHy.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-1-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-5-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-9-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-13-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-17-LXUMDd2OHy.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-2-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-6-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-10-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-14-qt62rcKYfA.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-18-qt62rcKYfA.jpeg"
       ]
     },
     "fitColorImages": {
       "Women": {
         "Black": [
           "/showroom/apparel/967253-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-1-qt62rcKYfA.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-1-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-5-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-9-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-13-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-17-qt62rcKYfA.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967253-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-4-qt62rcKYfA.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-4-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-8-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-12-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-16-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-20-qt62rcKYfA.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967253-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-3-qt62rcKYfA.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-3-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-7-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-11-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-15-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-19-qt62rcKYfA.jpeg"
         ],
         "White": [
           "/showroom/apparel/967253-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-2-qt62rcKYfA.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-2-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-6-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-10-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-14-qt62rcKYfA.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050185-18-qt62rcKYfA.jpeg"
         ]
       },
       "Men": {
         "Black": [
           "/showroom/apparel/967261-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-2-LXUMDd2OHy.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-2-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-6-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-10-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-14-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-18-LXUMDd2OHy.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967261-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-4-LXUMDd2OHy.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-4-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-8-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-12-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-16-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-20-LXUMDd2OHy.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967261-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-3-LXUMDd2OHy.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-3-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-7-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-11-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-15-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-19-LXUMDd2OHy.jpeg"
         ],
         "White": [
           "/showroom/apparel/967261-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-1-LXUMDd2OHy.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-1-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-5-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-9-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-13-LXUMDd2OHy.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784049918-17-LXUMDd2OHy.jpeg"
         ]
       }
     },
@@ -2722,7 +3006,12 @@ export const popcustomsApparelCatalog: Product[] = [
       "White": [
         "/showroom/apparel/967323-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-3-xxWOR5b4ze.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-5-xxWOR5b4ze.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-5-xxWOR5b4ze.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-1-xxWOR5b4ze.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-2-xxWOR5b4ze.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-4-xxWOR5b4ze.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-6-xxWOR5b4ze.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-7-xxWOR5b4ze.jpeg"
       ]
     },
     "fitColorImages": {
@@ -2730,7 +3019,12 @@ export const popcustomsApparelCatalog: Product[] = [
         "White": [
           "/showroom/apparel/967323-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-3-xxWOR5b4ze.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-5-xxWOR5b4ze.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-5-xxWOR5b4ze.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-1-xxWOR5b4ze.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-2-xxWOR5b4ze.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-4-xxWOR5b4ze.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-6-xxWOR5b4ze.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066646-7-xxWOR5b4ze.jpeg"
         ]
       }
     },
@@ -2835,56 +3129,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967262-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-1-wcBzIhkIKd.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-1-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-5-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-9-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-13-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-17-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-2-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-6-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-10-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-14-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-18-eBF9wGw2BX.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967262-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-4-wcBzIhkIKd.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-4-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-8-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-12-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-16-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-20-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-4-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-8-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-12-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-16-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-20-eBF9wGw2BX.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967262-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-3-wcBzIhkIKd.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-3-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-7-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-11-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-15-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-19-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-3-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-7-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-11-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-15-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-19-eBF9wGw2BX.jpeg"
       ],
       "White": [
         "/showroom/apparel/967262-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-2-wcBzIhkIKd.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-2-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-6-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-10-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-14-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-18-wcBzIhkIKd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-1-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-5-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-9-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-13-eBF9wGw2BX.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-17-eBF9wGw2BX.jpeg"
       ]
     },
     "fitColorImages": {
       "Men": {
         "Black": [
           "/showroom/apparel/967262-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-1-wcBzIhkIKd.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-1-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-5-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-9-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-13-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-17-wcBzIhkIKd.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967262-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-4-wcBzIhkIKd.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-4-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-8-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-12-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-16-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-20-wcBzIhkIKd.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967262-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-3-wcBzIhkIKd.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-3-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-7-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-11-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-15-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-19-wcBzIhkIKd.jpeg"
         ],
         "White": [
           "/showroom/apparel/967262-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-2-wcBzIhkIKd.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-2-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-6-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-10-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-14-wcBzIhkIKd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784050482-18-wcBzIhkIKd.jpeg"
         ]
       },
       "Women": {
         "Black": [
           "/showroom/apparel/967263-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-2-eBF9wGw2BX.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-2-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-6-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-10-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-14-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-18-eBF9wGw2BX.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967263-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-4-eBF9wGw2BX.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-4-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-8-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-12-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-16-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-20-eBF9wGw2BX.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967263-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-3-eBF9wGw2BX.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-3-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-7-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-11-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-15-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-19-eBF9wGw2BX.jpeg"
         ],
         "White": [
           "/showroom/apparel/967263-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-1-eBF9wGw2BX.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-1-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-5-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-9-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-13-eBF9wGw2BX.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784050658-17-eBF9wGw2BX.jpeg"
         ]
       }
     },
@@ -3500,22 +3862,38 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Gray": [
         "/showroom/apparel/967312-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-2-0m63RkuAMv.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-2-0m63RkuAMv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-4-0m63RkuAMv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-6-0m63RkuAMv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-8-0m63RkuAMv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-10-0m63RkuAMv.jpeg"
       ],
       "White": [
         "/showroom/apparel/967312-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-1-0m63RkuAMv.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-1-0m63RkuAMv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-3-0m63RkuAMv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-5-0m63RkuAMv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-7-0m63RkuAMv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-9-0m63RkuAMv.jpeg"
       ]
     },
     "fitColorImages": {
       "Women": {
         "Gray": [
           "/showroom/apparel/967312-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-2-0m63RkuAMv.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-2-0m63RkuAMv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-4-0m63RkuAMv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-6-0m63RkuAMv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-8-0m63RkuAMv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-10-0m63RkuAMv.jpeg"
         ],
         "White": [
           "/showroom/apparel/967312-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-1-0m63RkuAMv.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-1-0m63RkuAMv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-3-0m63RkuAMv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-5-0m63RkuAMv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-7-0m63RkuAMv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784065449-9-0m63RkuAMv.jpeg"
         ]
       }
     },
@@ -3700,17 +4078,32 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967332-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-8-oZkNEk85Tl.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-14-oZkNEk85Tl.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-14-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-2-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-5-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-11-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-17-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-20-oZkNEk85Tl.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967332-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-9-oZkNEk85Tl.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-15-oZkNEk85Tl.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-15-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-3-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-6-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-12-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-18-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-21-oZkNEk85Tl.jpeg"
       ],
       "White": [
         "/showroom/apparel/967332-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-7-oZkNEk85Tl.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-13-oZkNEk85Tl.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-13-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-1-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-4-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-10-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-16-oZkNEk85Tl.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-19-oZkNEk85Tl.jpeg"
       ]
     },
     "fitColorImages": {
@@ -3718,17 +4111,32 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967332-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-8-oZkNEk85Tl.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-14-oZkNEk85Tl.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-14-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-2-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-5-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-11-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-17-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-20-oZkNEk85Tl.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967332-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-9-oZkNEk85Tl.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-15-oZkNEk85Tl.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-15-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-3-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-6-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-12-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-18-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-21-oZkNEk85Tl.jpeg"
         ],
         "White": [
           "/showroom/apparel/967332-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-7-oZkNEk85Tl.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-13-oZkNEk85Tl.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-13-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-1-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-4-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-10-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-16-oZkNEk85Tl.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784066989-19-oZkNEk85Tl.jpeg"
         ]
       }
     },
@@ -3958,30 +4366,54 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967319-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-2-Qa7UBDkQ67.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-2-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-5-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-8-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-11-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-14-Qa7UBDkQ67.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967319-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-3-Qa7UBDkQ67.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-3-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-6-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-9-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-12-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-15-Qa7UBDkQ67.jpeg"
       ],
       "White": [
         "/showroom/apparel/967319-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-1-Qa7UBDkQ67.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-1-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-4-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-7-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-10-Qa7UBDkQ67.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-13-Qa7UBDkQ67.jpeg"
       ]
     },
     "fitColorImages": {
       "Women": {
         "Black": [
           "/showroom/apparel/967319-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-2-Qa7UBDkQ67.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-2-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-5-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-8-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-11-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-14-Qa7UBDkQ67.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967319-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-3-Qa7UBDkQ67.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-3-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-6-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-9-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-12-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-15-Qa7UBDkQ67.jpeg"
         ],
         "White": [
           "/showroom/apparel/967319-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-1-Qa7UBDkQ67.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-1-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-4-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-7-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-10-Qa7UBDkQ67.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784066004-13-Qa7UBDkQ67.jpeg"
         ]
       }
     },
@@ -4238,56 +4670,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967341-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-2-bzds421RRk.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-2-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-6-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-10-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-14-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-18-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-2-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-6-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-10-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-14-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-18-rWxLL14GaO.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967341-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-4-bzds421RRk.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-4-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-8-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-12-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-16-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-20-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-4-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-8-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-12-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-16-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-20-rWxLL14GaO.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967341-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-3-bzds421RRk.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-3-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-7-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-11-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-15-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-19-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-3-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-7-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-11-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-15-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-19-rWxLL14GaO.jpeg"
       ],
       "White": [
         "/showroom/apparel/967341-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-1-bzds421RRk.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-1-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-5-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-9-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-13-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-17-bzds421RRk.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-1-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-5-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-9-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-13-rWxLL14GaO.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-17-rWxLL14GaO.jpeg"
       ]
     },
     "fitColorImages": {
       "Men": {
         "Black": [
           "/showroom/apparel/967341-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-2-bzds421RRk.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-2-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-6-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-10-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-14-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-18-bzds421RRk.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967341-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-4-bzds421RRk.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-4-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-8-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-12-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-16-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-20-bzds421RRk.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967341-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-3-bzds421RRk.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-3-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-7-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-11-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-15-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-19-bzds421RRk.jpeg"
         ],
         "White": [
           "/showroom/apparel/967341-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-1-bzds421RRk.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-1-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-5-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-9-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-13-bzds421RRk.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784067615-17-bzds421RRk.jpeg"
         ]
       },
       "Women": {
         "Black": [
           "/showroom/apparel/967343-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-2-rWxLL14GaO.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-2-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-6-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-10-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-14-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-18-rWxLL14GaO.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967343-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-4-rWxLL14GaO.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-4-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-8-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-12-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-16-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-20-rWxLL14GaO.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967343-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-3-rWxLL14GaO.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-3-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-7-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-11-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-15-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-19-rWxLL14GaO.jpeg"
         ],
         "White": [
           "/showroom/apparel/967343-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-1-rWxLL14GaO.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-1-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-5-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-9-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-13-rWxLL14GaO.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784067844-17-rWxLL14GaO.jpeg"
         ]
       }
     },
@@ -4906,22 +5406,42 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967345-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-11-4iSCmTnIu7.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-19-4iSCmTnIu7.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-19-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-3-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-7-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-15-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-23-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-27-4iSCmTnIu7.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967345-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-12-4iSCmTnIu7.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-20-4iSCmTnIu7.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-20-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-4-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-8-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-16-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-24-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-28-4iSCmTnIu7.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967345-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-9-4iSCmTnIu7.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-17-4iSCmTnIu7.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-17-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-1-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-5-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-13-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-21-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-25-4iSCmTnIu7.jpeg"
       ],
       "White": [
         "/showroom/apparel/967345-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-10-4iSCmTnIu7.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-18-4iSCmTnIu7.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-18-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-2-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-6-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-14-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-22-4iSCmTnIu7.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-26-4iSCmTnIu7.jpeg"
       ]
     },
     "fitColorImages": {
@@ -4929,22 +5449,42 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967345-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-11-4iSCmTnIu7.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-19-4iSCmTnIu7.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-19-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-3-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-7-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-15-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-23-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-27-4iSCmTnIu7.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967345-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-12-4iSCmTnIu7.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-20-4iSCmTnIu7.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-20-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-4-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-8-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-16-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-24-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-28-4iSCmTnIu7.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967345-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-9-4iSCmTnIu7.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-17-4iSCmTnIu7.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-17-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-1-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-5-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-13-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-21-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-25-4iSCmTnIu7.jpeg"
         ],
         "White": [
           "/showroom/apparel/967345-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-10-4iSCmTnIu7.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-18-4iSCmTnIu7.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-18-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-2-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-6-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-14-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-22-4iSCmTnIu7.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784068112-26-4iSCmTnIu7.jpeg"
         ]
       }
     },
@@ -5238,56 +5778,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967361-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-2-dP7Mvz0l1p.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-2-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-6-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-10-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-14-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-18-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-2-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-6-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-10-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-14-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-18-mE4RL8ZDYY.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967361-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-4-dP7Mvz0l1p.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-4-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-8-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-12-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-16-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-20-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-4-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-8-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-12-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-16-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-20-mE4RL8ZDYY.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967361-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-3-dP7Mvz0l1p.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-3-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-7-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-11-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-15-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-19-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-3-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-7-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-11-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-15-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-19-mE4RL8ZDYY.jpeg"
       ],
       "White": [
         "/showroom/apparel/967361-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-1-dP7Mvz0l1p.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-1-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-5-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-9-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-13-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-17-dP7Mvz0l1p.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-1-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-5-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-9-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-13-mE4RL8ZDYY.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-17-mE4RL8ZDYY.jpeg"
       ]
     },
     "fitColorImages": {
       "Women": {
         "Black": [
           "/showroom/apparel/967360-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-2-mE4RL8ZDYY.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-2-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-6-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-10-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-14-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-18-mE4RL8ZDYY.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967360-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-4-mE4RL8ZDYY.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-4-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-8-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-12-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-16-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-20-mE4RL8ZDYY.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967360-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-3-mE4RL8ZDYY.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-3-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-7-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-11-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-15-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-19-mE4RL8ZDYY.jpeg"
         ],
         "White": [
           "/showroom/apparel/967360-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-1-mE4RL8ZDYY.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-1-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-5-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-9-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-13-mE4RL8ZDYY.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784075225-17-mE4RL8ZDYY.jpeg"
         ]
       },
       "Men": {
         "Black": [
           "/showroom/apparel/967361-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-2-dP7Mvz0l1p.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-2-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-6-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-10-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-14-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-18-dP7Mvz0l1p.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967361-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-4-dP7Mvz0l1p.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-4-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-8-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-12-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-16-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-20-dP7Mvz0l1p.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967361-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-3-dP7Mvz0l1p.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-3-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-7-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-11-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-15-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-19-dP7Mvz0l1p.jpeg"
         ],
         "White": [
           "/showroom/apparel/967361-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-1-dP7Mvz0l1p.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-1-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-5-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-9-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-13-dP7Mvz0l1p.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075269-17-dP7Mvz0l1p.jpeg"
         ]
       }
     },
@@ -5903,32 +6511,66 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Gray": [
         "/showroom/apparel/967364-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-2-CBAAh9i32x.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-2-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-4-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-6-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-8-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-10-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-2-7qLyOLEZnw.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-4-7qLyOLEZnw.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-6-7qLyOLEZnw.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-8-7qLyOLEZnw.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-10-7qLyOLEZnw.jpeg"
       ],
       "White": [
         "/showroom/apparel/967364-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-1-CBAAh9i32x.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-1-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-3-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-5-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-7-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-9-CBAAh9i32x.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-1-7qLyOLEZnw.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-3-7qLyOLEZnw.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-5-7qLyOLEZnw.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-7-7qLyOLEZnw.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-9-7qLyOLEZnw.jpeg"
       ]
     },
     "fitColorImages": {
       "Men": {
         "Gray": [
           "/showroom/apparel/967364-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-2-CBAAh9i32x.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-2-CBAAh9i32x.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-4-CBAAh9i32x.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-6-CBAAh9i32x.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-8-CBAAh9i32x.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-10-CBAAh9i32x.jpeg"
         ],
         "White": [
           "/showroom/apparel/967364-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-1-CBAAh9i32x.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-1-CBAAh9i32x.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-3-CBAAh9i32x.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-5-CBAAh9i32x.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-7-CBAAh9i32x.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784075991-9-CBAAh9i32x.jpeg"
         ]
       },
       "Women": {
         "Gray": [
           "/showroom/apparel/967366-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-2-7qLyOLEZnw.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-2-7qLyOLEZnw.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-4-7qLyOLEZnw.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-6-7qLyOLEZnw.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-8-7qLyOLEZnw.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-10-7qLyOLEZnw.jpeg"
         ],
         "White": [
           "/showroom/apparel/967366-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-1-7qLyOLEZnw.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-1-7qLyOLEZnw.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-3-7qLyOLEZnw.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-5-7qLyOLEZnw.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-7-7qLyOLEZnw.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076060-9-7qLyOLEZnw.jpeg"
         ]
       }
     },
@@ -6259,22 +6901,42 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967362-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-9-zbuXzPdr11.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-17-zbuXzPdr11.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-17-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-1-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-5-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-13-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-21-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-25-zbuXzPdr11.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967362-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-11-zbuXzPdr11.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-19-zbuXzPdr11.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-19-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-3-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-7-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-15-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-23-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-27-zbuXzPdr11.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967362-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-12-zbuXzPdr11.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-20-zbuXzPdr11.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-20-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-4-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-8-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-16-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-24-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-28-zbuXzPdr11.jpeg"
       ],
       "White": [
         "/showroom/apparel/967362-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-10-zbuXzPdr11.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-18-zbuXzPdr11.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-18-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-2-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-6-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-14-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-22-zbuXzPdr11.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-26-zbuXzPdr11.jpeg"
       ]
     },
     "fitColorImages": {
@@ -6282,22 +6944,42 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967362-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-9-zbuXzPdr11.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-17-zbuXzPdr11.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-17-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-1-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-5-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-13-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-21-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-25-zbuXzPdr11.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967362-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-11-zbuXzPdr11.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-19-zbuXzPdr11.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-19-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-3-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-7-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-15-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-23-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-27-zbuXzPdr11.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967362-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-12-zbuXzPdr11.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-20-zbuXzPdr11.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-20-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-4-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-8-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-16-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-24-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-28-zbuXzPdr11.jpeg"
         ],
         "White": [
           "/showroom/apparel/967362-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-10-zbuXzPdr11.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-18-zbuXzPdr11.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-18-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-2-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-6-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-14-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-22-zbuXzPdr11.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784075568-26-zbuXzPdr11.jpeg"
         ]
       }
     },
@@ -6589,32 +7271,66 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Gray": [
         "/showroom/apparel/967369-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-2-aX9OAtZOA4.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-2-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-4-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-6-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-8-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-10-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-2-mCGeDxLWDp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-4-mCGeDxLWDp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-6-mCGeDxLWDp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-8-mCGeDxLWDp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-10-mCGeDxLWDp.jpeg"
       ],
       "White": [
         "/showroom/apparel/967369-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-1-aX9OAtZOA4.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-1-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-3-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-5-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-7-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-9-aX9OAtZOA4.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-1-mCGeDxLWDp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-3-mCGeDxLWDp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-5-mCGeDxLWDp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-7-mCGeDxLWDp.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-9-mCGeDxLWDp.jpeg"
       ]
     },
     "fitColorImages": {
       "Men": {
         "Gray": [
           "/showroom/apparel/967369-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-2-aX9OAtZOA4.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-2-aX9OAtZOA4.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-4-aX9OAtZOA4.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-6-aX9OAtZOA4.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-8-aX9OAtZOA4.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-10-aX9OAtZOA4.jpeg"
         ],
         "White": [
           "/showroom/apparel/967369-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-1-aX9OAtZOA4.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-1-aX9OAtZOA4.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-3-aX9OAtZOA4.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-5-aX9OAtZOA4.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-7-aX9OAtZOA4.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784076463-9-aX9OAtZOA4.jpeg"
         ]
       },
       "Women": {
         "Gray": [
           "/showroom/apparel/967370-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-2-mCGeDxLWDp.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-2-mCGeDxLWDp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-4-mCGeDxLWDp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-6-mCGeDxLWDp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-8-mCGeDxLWDp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-10-mCGeDxLWDp.jpeg"
         ],
         "White": [
           "/showroom/apparel/967370-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-1-mCGeDxLWDp.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-1-mCGeDxLWDp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-3-mCGeDxLWDp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-5-mCGeDxLWDp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-7-mCGeDxLWDp.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784076518-9-mCGeDxLWDp.jpeg"
         ]
       }
     },
@@ -6944,56 +7660,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967375-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-2-ZqwoUMHAmI.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-2-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-6-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-10-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-14-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-18-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-2-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-6-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-10-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-14-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-18-DVkFM6yVRP.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967375-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-4-ZqwoUMHAmI.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-4-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-8-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-12-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-16-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-20-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-4-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-8-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-12-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-16-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-20-DVkFM6yVRP.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967375-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-3-ZqwoUMHAmI.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-3-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-7-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-11-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-15-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-19-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-3-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-7-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-11-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-15-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-19-DVkFM6yVRP.jpeg"
       ],
       "White": [
         "/showroom/apparel/967375-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-1-ZqwoUMHAmI.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-1-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-5-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-9-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-13-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-17-ZqwoUMHAmI.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-1-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-5-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-9-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-13-DVkFM6yVRP.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-17-DVkFM6yVRP.jpeg"
       ]
     },
     "fitColorImages": {
       "Men": {
         "Black": [
           "/showroom/apparel/967375-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-2-ZqwoUMHAmI.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-2-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-6-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-10-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-14-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-18-ZqwoUMHAmI.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967375-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-4-ZqwoUMHAmI.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-4-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-8-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-12-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-16-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-20-ZqwoUMHAmI.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967375-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-3-ZqwoUMHAmI.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-3-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-7-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-11-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-15-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-19-ZqwoUMHAmI.jpeg"
         ],
         "White": [
           "/showroom/apparel/967375-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-1-ZqwoUMHAmI.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-1-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-5-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-9-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-13-ZqwoUMHAmI.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784077354-17-ZqwoUMHAmI.jpeg"
         ]
       },
       "Women": {
         "Black": [
           "/showroom/apparel/967376-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-2-DVkFM6yVRP.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-2-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-6-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-10-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-14-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-18-DVkFM6yVRP.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967376-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-4-DVkFM6yVRP.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-4-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-8-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-12-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-16-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-20-DVkFM6yVRP.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967376-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-3-DVkFM6yVRP.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-3-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-7-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-11-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-15-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-19-DVkFM6yVRP.jpeg"
         ],
         "White": [
           "/showroom/apparel/967376-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-1-DVkFM6yVRP.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-1-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-5-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-9-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-13-DVkFM6yVRP.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784077401-17-DVkFM6yVRP.jpeg"
         ]
       }
     },
@@ -7612,22 +8396,42 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967373-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-10-oxbjZInq12.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-18-oxbjZInq12.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-18-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-2-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-6-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-14-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-22-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-26-oxbjZInq12.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967373-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-11-oxbjZInq12.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-19-oxbjZInq12.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-19-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-3-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-7-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-15-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-23-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-27-oxbjZInq12.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967373-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-12-oxbjZInq12.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-20-oxbjZInq12.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-20-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-4-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-8-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-16-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-24-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-28-oxbjZInq12.jpeg"
       ],
       "White": [
         "/showroom/apparel/967373-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-9-oxbjZInq12.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-17-oxbjZInq12.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-17-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-1-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-5-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-13-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-21-oxbjZInq12.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-25-oxbjZInq12.jpeg"
       ]
     },
     "fitColorImages": {
@@ -7635,22 +8439,42 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967373-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-10-oxbjZInq12.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-18-oxbjZInq12.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-18-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-2-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-6-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-14-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-22-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-26-oxbjZInq12.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967373-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-11-oxbjZInq12.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-19-oxbjZInq12.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-19-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-3-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-7-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-15-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-23-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-27-oxbjZInq12.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967373-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-12-oxbjZInq12.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-20-oxbjZInq12.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-20-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-4-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-8-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-16-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-24-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-28-oxbjZInq12.jpeg"
         ],
         "White": [
           "/showroom/apparel/967373-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-9-oxbjZInq12.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-17-oxbjZInq12.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-17-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-1-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-5-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-13-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-21-oxbjZInq12.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260715/1784076992-25-oxbjZInq12.jpeg"
         ]
       }
     },
@@ -7944,56 +8768,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967401-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-2-iOoXra39pu.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-2-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-6-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-10-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-14-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-18-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-2-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-6-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-10-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-14-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-18-Ero73kfxII.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967401-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-4-iOoXra39pu.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-4-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-8-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-12-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-16-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-20-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-4-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-8-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-12-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-16-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-20-Ero73kfxII.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967401-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-3-iOoXra39pu.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-3-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-7-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-11-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-15-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-19-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-3-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-7-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-11-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-15-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-19-Ero73kfxII.jpeg"
       ],
       "White": [
         "/showroom/apparel/967401-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-1-iOoXra39pu.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-1-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-5-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-9-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-13-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-17-iOoXra39pu.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-1-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-5-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-9-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-13-Ero73kfxII.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-17-Ero73kfxII.jpeg"
       ]
     },
     "fitColorImages": {
       "Men": {
         "Black": [
           "/showroom/apparel/967401-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-2-iOoXra39pu.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-2-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-6-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-10-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-14-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-18-iOoXra39pu.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967401-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-4-iOoXra39pu.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-4-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-8-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-12-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-16-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-20-iOoXra39pu.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967401-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-3-iOoXra39pu.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-3-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-7-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-11-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-15-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-19-iOoXra39pu.jpeg"
         ],
         "White": [
           "/showroom/apparel/967401-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-1-iOoXra39pu.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-1-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-5-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-9-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-13-iOoXra39pu.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260715/1784089232-17-iOoXra39pu.jpeg"
         ]
       },
       "Women": {
         "Black": [
           "/showroom/apparel/967402-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-2-Ero73kfxII.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-2-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-6-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-10-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-14-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-18-Ero73kfxII.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967402-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-4-Ero73kfxII.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-4-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-8-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-12-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-16-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-20-Ero73kfxII.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967402-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-3-Ero73kfxII.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-3-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-7-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-11-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-15-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-19-Ero73kfxII.jpeg"
         ],
         "White": [
           "/showroom/apparel/967402-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-1-Ero73kfxII.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-1-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-5-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-9-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-13-Ero73kfxII.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260715/1784089285-17-Ero73kfxII.jpeg"
         ]
       }
     },
@@ -8611,56 +9503,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967729-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-2-MBcwmFD04C.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-2-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-6-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-10-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-14-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-18-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-2-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-6-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-10-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-14-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-18-dNwh7A541X.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967729-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-4-MBcwmFD04C.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-4-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-8-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-12-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-16-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-20-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-4-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-8-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-12-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-16-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-20-dNwh7A541X.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967729-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-3-MBcwmFD04C.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-3-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-7-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-11-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-15-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-19-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-3-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-7-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-11-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-15-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-19-dNwh7A541X.jpeg"
       ],
       "White": [
         "/showroom/apparel/967729-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-1-MBcwmFD04C.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-1-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-5-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-9-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-13-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-17-MBcwmFD04C.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-1-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-5-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-9-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-13-dNwh7A541X.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-17-dNwh7A541X.jpeg"
       ]
     },
     "fitColorImages": {
       "Men": {
         "Black": [
           "/showroom/apparel/967729-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-2-MBcwmFD04C.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-2-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-6-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-10-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-14-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-18-MBcwmFD04C.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967729-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-4-MBcwmFD04C.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-4-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-8-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-12-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-16-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-20-MBcwmFD04C.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967729-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-3-MBcwmFD04C.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-3-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-7-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-11-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-15-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-19-MBcwmFD04C.jpeg"
         ],
         "White": [
           "/showroom/apparel/967729-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-1-MBcwmFD04C.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-1-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-5-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-9-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-13-MBcwmFD04C.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784223146-17-MBcwmFD04C.jpeg"
         ]
       },
       "Women": {
         "Black": [
           "/showroom/apparel/967730-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-2-dNwh7A541X.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-2-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-6-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-10-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-14-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-18-dNwh7A541X.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967730-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-4-dNwh7A541X.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-4-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-8-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-12-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-16-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-20-dNwh7A541X.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967730-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-3-dNwh7A541X.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-3-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-7-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-11-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-15-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-19-dNwh7A541X.jpeg"
         ],
         "White": [
           "/showroom/apparel/967730-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-1-dNwh7A541X.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-1-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-5-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-9-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-13-dNwh7A541X.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784223214-17-dNwh7A541X.jpeg"
         ]
       }
     },
@@ -9279,22 +10239,42 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967734-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-7-OyIXGlTUzL.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-15-OyIXGlTUzL.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-15-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-3-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-11-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-19-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-23-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-27-OyIXGlTUzL.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967734-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-5-OyIXGlTUzL.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-13-OyIXGlTUzL.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-13-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-1-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-9-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-17-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-21-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-25-OyIXGlTUzL.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967734-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-8-OyIXGlTUzL.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-16-OyIXGlTUzL.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-16-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-4-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-12-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-20-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-24-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-28-OyIXGlTUzL.jpeg"
       ],
       "White": [
         "/showroom/apparel/967734-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-6-OyIXGlTUzL.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-14-OyIXGlTUzL.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-14-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-2-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-10-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-18-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-22-OyIXGlTUzL.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-26-OyIXGlTUzL.jpeg"
       ]
     },
     "fitColorImages": {
@@ -9302,22 +10282,42 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967734-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-7-OyIXGlTUzL.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-15-OyIXGlTUzL.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-15-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-3-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-11-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-19-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-23-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-27-OyIXGlTUzL.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967734-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-5-OyIXGlTUzL.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-13-OyIXGlTUzL.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-13-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-1-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-9-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-17-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-21-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-25-OyIXGlTUzL.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967734-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-8-OyIXGlTUzL.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-16-OyIXGlTUzL.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-16-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-4-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-12-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-20-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-24-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-28-OyIXGlTUzL.jpeg"
         ],
         "White": [
           "/showroom/apparel/967734-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-6-OyIXGlTUzL.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-14-OyIXGlTUzL.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-14-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-2-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-10-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-18-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-22-OyIXGlTUzL.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225247-26-OyIXGlTUzL.jpeg"
         ]
       }
     },
@@ -9611,56 +10611,124 @@ export const popcustomsApparelCatalog: Product[] = [
     "colorImages": {
       "Black": [
         "/showroom/apparel/967733-black.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-2-lsl61iu2rd.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-2-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-6-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-10-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-14-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-18-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-3-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-7-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-11-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-15-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-19-0IKMPYfpMS.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967733-navy.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-4-lsl61iu2rd.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-4-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-8-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-12-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-16-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-20-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-4-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-8-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-12-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-16-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-20-0IKMPYfpMS.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967733-gray.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-3-lsl61iu2rd.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-3-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-7-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-11-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-15-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-19-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-1-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-5-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-9-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-13-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-17-0IKMPYfpMS.jpeg"
       ],
       "White": [
         "/showroom/apparel/967733-white.webp",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-1-lsl61iu2rd.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-1-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-5-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-9-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-13-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-17-lsl61iu2rd.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-2-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-6-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-10-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-14-0IKMPYfpMS.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-18-0IKMPYfpMS.jpeg"
       ]
     },
     "fitColorImages": {
       "Women": {
         "Black": [
           "/showroom/apparel/967732-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-3-0IKMPYfpMS.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-3-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-7-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-11-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-15-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-19-0IKMPYfpMS.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967732-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-4-0IKMPYfpMS.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-4-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-8-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-12-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-16-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-20-0IKMPYfpMS.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967732-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-1-0IKMPYfpMS.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-1-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-5-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-9-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-13-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-17-0IKMPYfpMS.jpeg"
         ],
         "White": [
           "/showroom/apparel/967732-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-2-0IKMPYfpMS.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-2-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-6-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-10-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-14-0IKMPYfpMS.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-W/20260717/1784224341-18-0IKMPYfpMS.jpeg"
         ]
       },
       "Men": {
         "Black": [
           "/showroom/apparel/967733-black.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-2-lsl61iu2rd.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-2-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-6-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-10-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-14-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-18-lsl61iu2rd.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967733-navy.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-4-lsl61iu2rd.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-4-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-8-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-12-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-16-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-20-lsl61iu2rd.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967733-gray.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-3-lsl61iu2rd.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-3-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-7-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-11-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-15-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-19-lsl61iu2rd.jpeg"
         ],
         "White": [
           "/showroom/apparel/967733-white.webp",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-1-lsl61iu2rd.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-1-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-5-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-9-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-13-lsl61iu2rd.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C5-M/20260717/1784224532-17-lsl61iu2rd.jpeg"
         ]
       }
     },
@@ -10279,22 +11347,42 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967735-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-7-H4htVN0BUv.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-15-H4htVN0BUv.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-15-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-3-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-11-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-19-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-23-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-27-H4htVN0BUv.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967735-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-5-H4htVN0BUv.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-13-H4htVN0BUv.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-13-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-1-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-9-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-17-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-21-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-25-H4htVN0BUv.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967735-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-8-H4htVN0BUv.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-16-H4htVN0BUv.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-16-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-4-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-12-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-20-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-24-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-28-H4htVN0BUv.jpeg"
       ],
       "White": [
         "/showroom/apparel/967735-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-6-H4htVN0BUv.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-14-H4htVN0BUv.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-14-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-2-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-10-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-18-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-22-H4htVN0BUv.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-26-H4htVN0BUv.jpeg"
       ]
     },
     "fitColorImages": {
@@ -10302,22 +11390,42 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967735-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-7-H4htVN0BUv.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-15-H4htVN0BUv.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-15-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-3-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-11-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-19-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-23-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-27-H4htVN0BUv.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967735-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-5-H4htVN0BUv.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-13-H4htVN0BUv.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-13-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-1-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-9-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-17-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-21-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-25-H4htVN0BUv.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967735-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-8-H4htVN0BUv.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-16-H4htVN0BUv.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-16-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-4-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-12-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-20-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-24-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-28-H4htVN0BUv.jpeg"
         ],
         "White": [
           "/showroom/apparel/967735-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-6-H4htVN0BUv.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-14-H4htVN0BUv.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-14-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-2-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-10-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-18-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-22-H4htVN0BUv.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784225566-26-H4htVN0BUv.jpeg"
         ]
       }
     },
@@ -10612,22 +11720,42 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967737-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-11-hTdbZfOz2d.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-19-hTdbZfOz2d.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-19-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-3-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-7-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-15-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-23-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-27-hTdbZfOz2d.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967737-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-12-hTdbZfOz2d.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-20-hTdbZfOz2d.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-20-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-4-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-8-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-16-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-24-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-28-hTdbZfOz2d.jpeg"
       ],
       "Gray": [
         "/showroom/apparel/967737-gray.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-9-hTdbZfOz2d.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-17-hTdbZfOz2d.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-17-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-1-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-5-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-13-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-21-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-25-hTdbZfOz2d.jpeg"
       ],
       "White": [
         "/showroom/apparel/967737-white.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-10-hTdbZfOz2d.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-18-hTdbZfOz2d.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-18-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-2-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-6-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-14-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-22-hTdbZfOz2d.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-26-hTdbZfOz2d.jpeg"
       ]
     },
     "fitColorImages": {
@@ -10635,22 +11763,42 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967737-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-11-hTdbZfOz2d.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-19-hTdbZfOz2d.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-19-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-3-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-7-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-15-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-23-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-27-hTdbZfOz2d.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967737-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-12-hTdbZfOz2d.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-20-hTdbZfOz2d.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-20-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-4-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-8-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-16-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-24-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-28-hTdbZfOz2d.jpeg"
         ],
         "Gray": [
           "/showroom/apparel/967737-gray.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-9-hTdbZfOz2d.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-17-hTdbZfOz2d.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-17-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-1-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-5-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-13-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-21-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-25-hTdbZfOz2d.jpeg"
         ],
         "White": [
           "/showroom/apparel/967737-white.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-10-hTdbZfOz2d.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-18-hTdbZfOz2d.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-18-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-2-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-6-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-14-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-22-hTdbZfOz2d.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226008-26-hTdbZfOz2d.jpeg"
         ]
       }
     },
@@ -10943,12 +12091,22 @@ export const popcustomsApparelCatalog: Product[] = [
       "Black": [
         "/showroom/apparel/967738-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-5-CSXHFi99GH.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-9-CSXHFi99GH.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-9-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-1-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-3-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-7-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-11-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-13-CSXHFi99GH.jpeg"
       ],
       "Navy": [
         "/showroom/apparel/967738-navy.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-6-CSXHFi99GH.jpeg",
-        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-10-CSXHFi99GH.jpeg"
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-10-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-2-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-4-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-8-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-12-CSXHFi99GH.jpeg",
+        "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-14-CSXHFi99GH.jpeg"
       ]
     },
     "fitColorImages": {
@@ -10956,12 +12114,22 @@ export const popcustomsApparelCatalog: Product[] = [
         "Black": [
           "/showroom/apparel/967738-black.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-5-CSXHFi99GH.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-9-CSXHFi99GH.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-9-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-1-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-3-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-7-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-11-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-13-CSXHFi99GH.jpeg"
         ],
         "Navy": [
           "/showroom/apparel/967738-navy.webp",
           "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-6-CSXHFi99GH.jpeg",
-          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-10-CSXHFi99GH.jpeg"
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-10-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-2-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-4-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-8-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-12-CSXHFi99GH.jpeg",
+          "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GLD_C7/20260717/1784226379-14-CSXHFi99GH.jpeg"
         ]
       }
     },
