@@ -97,18 +97,13 @@ export function ShowroomHUD({
                 type="button"
                 onClick={() => onSelectWall(wall.id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-medium tracking-wide transition-colors cursor-pointer border-none bg-transparent whitespace-nowrap ${
-                  isActive ? "text-[#050505]" : "text-white/65 hover:text-white"
+                className={`relative px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-semibold tracking-wide transition-all duration-200 ease-out cursor-pointer border-none whitespace-nowrap ${
+                  isActive
+                    ? "bg-white text-[#050505] shadow-[0_4px_18px_rgba(255,255,255,0.28)]"
+                    : "bg-transparent text-white/65 hover:text-white hover:bg-white/[0.06]"
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="showroom-active-dock-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-white shadow-[0_4px_18px_rgba(255,255,255,0.28)]"
-                  />
-                )}
-                <span className="relative z-10 font-semibold">{wall.label}</span>
+                {wall.label}
               </button>
             );
           })}

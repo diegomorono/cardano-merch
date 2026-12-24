@@ -301,12 +301,13 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
     >
       {/* ARCHITECTURAL ROOM SHELL: Continuous 4-Wall Horizontal Panning Track */}
       <motion.div
+        initial={false}
         animate={{ x: `-${wallIndex * 100}vw` }}
         transition={{
           type: "spring",
-          stiffness: 135,
-          damping: 25,
-          mass: 0.95,
+          stiffness: 150,
+          damping: 26,
+          mass: 0.9,
         }}
         style={{ willChange: "transform" }}
         className="relative flex h-full w-[400vw]"
