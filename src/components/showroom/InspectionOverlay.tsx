@@ -2,7 +2,16 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ChevronLeft, ChevronRight, Minus, Plus, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Images,
+  Minus,
+  Plus,
+  X,
+} from "lucide-react";
 import { COLOR_SWATCH_MAP, GarmentFit, Product, ProductVariant } from "./types";
 
 interface InspectionOverlayProps {
@@ -69,11 +78,15 @@ function InspectionDialogContent({
   );
   const [quantity, setQuantity] = useState<number>(1);
   const [justAdded, setJustAdded] = useState<boolean>(false);
-  const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
-  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
-  const [loadedSrcs, setLoadedSrcs] = useState<Record<string, boolean>>({});
+
+  // In-place photo gallery modal state
+  const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(false);
+  const [galleryIdx, setGalleryIdx] = useState<number>(0);
 
   const stageImageRef = useRef<HTMLDivElement | null>(null);
+  const galleryTrackRef = useRef<HTMLDivElement | null>(null);
+  const stageTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean } | null>(null);
+  const galleryTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean } | null>(null);
   const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -82,7 +95,6 @@ function InspectionDialogContent({
     };
   }, []);
 
-  // Filter variants cleanly by selected Fit (Men / Women / Unisex) & Color
   const filteredVariants = useMemo(() => {
     const byFit = selectedFit
       ? product.variants.filter((v) => !v.fit || v.fit === selectedFit)
@@ -103,7 +115,6 @@ function InspectionDialogContent({
     );
   }, [filteredVariants, selectedSize]);
 
-  // Resolve gallery images for the currently selected Fit (Men/Women) + Colorway
   const activeGallery = useMemo(() => {
     if (selectedFit && product.fitColorImages?.[selectedFit]?.[selectedColor]?.length) {
       return product.fitColorImages[selectedFit][selectedColor];
@@ -113,24 +124,18 @@ function InspectionDialogContent({
     return product.images;
   }, [product.fitColorImages, product.colorImages, product.images, selectedFit, selectedColor]);
 
-  // Eagerly warm browser image cache for all angles of the active Fit + Colorway
+  // Preload gallery images for the active fit/colorway
   useEffect(() => {
     if (typeof window === "undefined") return;
     activeGallery.forEach((src) => {
       const preload = new window.Image();
-      preload.onload = () => {
-        setLoadedSrcs((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
-      };
-      preload.onerror = () => {
-        setFailedSrcs((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
-      };
       preload.src = src;
     });
   }, [activeGallery]);
 
   const currentIdx = siblingProducts.findIndex((p) => p.id === product.id);
 
-  // Preload adjacent sibling studio images for instant < / > stepping
+  // Preload adjacent sibling studio images for instant Tinder-swipe product switching
   useEffect(() => {
     if (typeof window === "undefined" || siblingProducts.length <= 1 || currentIdx === -1) return;
     const prevProduct = siblingProducts[(currentIdx - 1 + siblingProducts.length) % siblingProducts.length];
@@ -144,6 +149,25 @@ function InspectionDialogContent({
     });
   }, [siblingProducts, currentIdx]);
 
+  // Keyboard support inside gallery modal
+  useEffect(() => {
+    if (!isGalleryOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setIsGalleryOpen(false);
+      } else if (e.key === "ArrowRight") {
+        e.stopPropagation();
+        setGalleryIdx((prev) => (prev + 1) % activeGallery.length);
+      } else if (e.key === "ArrowLeft") {
+        e.stopPropagation();
+        setGalleryIdx((prev) => (prev - 1 + activeGallery.length) % activeGallery.length);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [isGalleryOpen, activeGallery.length]);
+
   const stepSibling = (delta: number) => {
     if (siblingProducts.length <= 1 || currentIdx === -1) return;
     const nextIdx =
@@ -153,12 +177,102 @@ function InspectionDialogContent({
 
   if (!activeVariant) return null;
 
-  const handleSelectColor = (color: string) => {
-    setSelectedColor(color);
+  const studioSrc = activeGallery[0] || product.images[0];
+  const safeGalleryIdx = Math.min(galleryIdx, Math.max(0, activeGallery.length - 1));
+
+  // Tinder-like horizontal swipe on the product stage -> switches between products
+  const handleStageTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (isGalleryOpen || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    stageTouchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), swiped: false };
   };
 
-  const handleSelectFit = (fit: GarmentFit) => {
-    setSelectedFit(fit);
+  const handleStageTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (isGalleryOpen || !stageTouchRef.current || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - stageTouchRef.current.x;
+    const dy = t.clientY - stageTouchRef.current.y;
+
+    if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy) * 0.8) {
+      stageTouchRef.current.swiped = true;
+      const clamped = Math.max(-160, Math.min(160, dx * 0.72));
+      const tilt = clamped * 0.04;
+      if (stageImageRef.current) {
+        stageImageRef.current.style.transition = "none";
+        stageImageRef.current.style.transform = `translate3d(${clamped}px, 0, 0) rotate(${tilt}deg)`;
+      }
+    }
+  };
+
+  const handleStageTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = stageTouchRef.current;
+    stageTouchRef.current = null;
+    if (stageImageRef.current) {
+      stageImageRef.current.style.transition = "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)";
+      stageImageRef.current.style.transform = "translate3d(0px, 0, 0) rotate(0deg)";
+    }
+    if (isGalleryOpen || !start || e.changedTouches.length === 0) return;
+
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    const dt = Math.max(1, Date.now() - start.t);
+    const velocity = dx / dt;
+
+    if (start.swiped && Math.abs(dx) >= Math.abs(dy) * 0.75) {
+      if (dx < -26 || velocity < -0.22) {
+        stepSibling(1);
+      } else if (dx > 26 || velocity > 0.22) {
+        stepSibling(-1);
+      }
+    }
+  };
+
+  // Swipe inside the in-place photo gallery modal -> flips between all product photos
+  const handleGalleryTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    galleryTouchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), swiped: false };
+  };
+
+  const handleGalleryTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!galleryTouchRef.current || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - galleryTouchRef.current.x;
+    const dy = t.clientY - galleryTouchRef.current.y;
+    if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy) * 0.8) {
+      galleryTouchRef.current.swiped = true;
+      const clamped = Math.max(-140, Math.min(140, dx * 0.65));
+      if (galleryTrackRef.current) {
+        galleryTrackRef.current.style.transition = "none";
+        galleryTrackRef.current.style.transform = `translate3d(${clamped}px, 0, 0)`;
+      }
+    }
+  };
+
+  const handleGalleryTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = galleryTouchRef.current;
+    galleryTouchRef.current = null;
+    if (galleryTrackRef.current) {
+      galleryTrackRef.current.style.transition = "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)";
+      galleryTrackRef.current.style.transform = "translate3d(0px, 0, 0)";
+    }
+    if (!start || e.changedTouches.length === 0) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dt = Math.max(1, Date.now() - start.t);
+    const velocity = dx / dt;
+    if (dx < -24 || velocity < -0.22) {
+      setGalleryIdx((prev) => (prev + 1) % activeGallery.length);
+    } else if (dx > 24 || velocity > 0.22) {
+      setGalleryIdx((prev) => (prev - 1 + activeGallery.length) % activeGallery.length);
+    }
+  };
+
+  const handleOpenGallery = () => {
+    if (stageTouchRef.current?.swiped) return;
+    setGalleryIdx(0);
+    setIsGalleryOpen(true);
   };
 
   const handleConfirmAdd = () => {
@@ -187,25 +301,6 @@ function InspectionDialogContent({
   const colorOptions = product.availableColors ?? [];
   const fitOptions = product.fits ?? [];
 
-  const getViewLabel = (idx: number): string => {
-    if (idx === 0) return "Studio";
-    if (isApparel) {
-      if (idx === 1) return selectedFit === "Women" ? "Women Model" : "Men Model";
-      if (idx === 2) return "Angle 2";
-      if (idx === 3) return "Angle 3";
-      if (idx === activeGallery.length - 1 && activeGallery.length >= 5) return "Size & Specs";
-      return `View ${idx + 1}`;
-    }
-    return idx === 1 ? "Model" : `View ${idx + 1}`;
-  };
-
-  const safeImageIdx = Math.min(activeImageIdx, Math.max(0, activeGallery.length - 1));
-  const desiredSrc = activeGallery[safeImageIdx] || product.images[0];
-  const fallbackStudioSrc = activeGallery[0] || product.images[0];
-  const resolvedSrc = failedSrcs[desiredSrc] ? fallbackStudioSrc : desiredSrc;
-  const isModelView = safeImageIdx > 0 && !failedSrcs[desiredSrc];
-  const isRemoteLoading = isModelView && !loadedSrcs[resolvedSrc];
-
   return (
     <motion.div
       key="inspection-overlay"
@@ -215,188 +310,150 @@ function InspectionDialogContent({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-40 pointer-events-none flex flex-col md:flex-row items-center justify-between md:justify-between px-3.5 sm:px-8 lg:px-14 pt-[76px] sm:pt-[88px] pb-[76px] sm:pb-[92px] gap-2.5 sm:gap-4 md:gap-10"
+      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-0 z-40 pointer-events-none flex flex-col md:flex-row items-center justify-between px-3.5 sm:px-8 lg:px-14 pt-[68px] sm:pt-[84px] pb-[70px] sm:pb-[88px] gap-2 md:gap-10"
     >
       {/* Backdrop Click-Out Layer */}
       <div
         onClick={onClose}
         aria-hidden="true"
-        className="pointer-events-auto fixed inset-0 bg-[#07090F]/52 backdrop-blur-[3px] -z-10"
+        className="pointer-events-auto fixed inset-0 bg-[#07090F]/56 backdrop-blur-[4px] -z-10"
       />
 
-      {/* LEFT-CENTER STAGE: Hero Garment/Artifact + Flanking Circular < > Steppers */}
-      <div className="pointer-events-auto relative flex-1 min-h-0 w-full md:w-auto h-[43dvh] sm:h-[46dvh] md:h-[78dvh] flex flex-col items-center justify-center">
+      {/* TOP-LEFT BACK ARROW BUTTON (Standard mobile & desktop back navigation) */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Back to showroom"
+        data-testid="inspection-back-button"
+        className="pointer-events-auto fixed top-4 left-4 sm:top-6 sm:left-8 z-[55] w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#10131C]/85 hover:bg-white text-white hover:text-[#050505] border border-white/16 backdrop-blur-xl flex items-center justify-center shadow-[0_12px_32px_rgba(0,0,0,0.55)] transition-colors cursor-pointer"
+      >
+        <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+      </button>
+
+      {/* LEFT-CENTER STAGE: 3D Studio Hero + Tinder Swipe Between Products + Tap-to-Open Gallery */}
+      <div
+        onTouchStart={handleStageTouchStart}
+        onTouchMove={handleStageTouchMove}
+        onTouchEnd={handleStageTouchEnd}
+        className="pointer-events-auto relative flex-1 min-h-0 w-full md:w-auto h-[45dvh] sm:h-[48dvh] md:h-[78dvh] flex flex-col items-center justify-center touch-pan-y"
+      >
         {/* Subtle Spotlight Halo */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute w-[260px] sm:w-[420px] md:w-[480px] h-[260px] sm:h-[420px] md:h-[480px] rounded-full bg-[radial-gradient(circle,rgba(0,85,255,0.28)_0%,rgba(255,255,255,0.08)_45%,transparent_72%)] blur-2xl"
         />
 
-        {/* Previous Piece Arrow (<) */}
+        {/* Desktop Previous / Next Steppers */}
         {siblingProducts.length > 1 && (
           <button
             type="button"
             onClick={() => stepSibling(-1)}
             aria-label="Inspect previous piece"
-            className="absolute left-0.5 sm:left-3 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#111520]/85 hover:bg-white text-white hover:text-[#050505] border border-white/16 backdrop-blur-xl flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.55)] transition-all cursor-pointer"
+            className="hidden md:flex absolute left-3 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#111520]/85 hover:bg-white text-white hover:text-[#050505] border border-white/16 backdrop-blur-xl items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.55)] transition-all cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
         )}
 
-        {/* Zoomed Product Visual */}
+        {/* Clickable 3D Studio Garment Visual -> Opens In-Place Photo Gallery */}
         <AnimatePresence mode="popLayout">
           <motion.div
-            key={`${product.id}-${selectedFit ?? "default"}-${selectedColor}-${safeImageIdx}`}
+            key={`${product.id}-${selectedFit ?? "default"}-${selectedColor}`}
             ref={stageImageRef}
+            onClick={handleOpenGallery}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleOpenGallery();
+              }
+            }}
+            aria-label={`Open full photo gallery for ${product.title} (${activeGallery.length} photos)`}
             initial={{ opacity: 0, scale: 0.96, x: 16 }}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             exit={{ opacity: 0, scale: 0.96, x: -16 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative z-10 flex items-center justify-center ${
-              isModelView
-                ? "h-[86%] max-h-[300px] sm:max-h-[380px] md:max-h-[520px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-white/95 p-1.5 sm:p-2 shadow-[0_28px_70px_rgba(0,0,0,0.75)] ring-1 ring-white/20"
-                : isApparel
-                  ? "h-[90%] max-h-[320px] sm:max-h-[400px] md:max-h-[580px] aspect-[3/4]"
-                  : "h-[88%] max-h-[260px] sm:max-h-[340px] md:max-h-[460px] aspect-square"
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className={`relative z-10 flex items-center justify-center cursor-zoom-in group ${
+              isApparel
+                ? "h-[92%] max-h-[340px] sm:max-h-[420px] md:max-h-[580px] aspect-[3/4]"
+                : "h-[88%] max-h-[270px] sm:max-h-[350px] md:max-h-[460px] aspect-square"
             }`}
           >
-            {isRemoteLoading && (
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[#141824] animate-pulse flex items-center justify-center"
-              >
-                <span className="text-[10px] font-mono uppercase tracking-[0.24em] text-white/45">
-                  Loading Preview…
-                </span>
-              </div>
-            )}
             <img
-              src={resolvedSrc}
+              src={studioSrc}
               alt={`${product.title} — ${selectedFit ? `${selectedFit} · ` : ""}${selectedColor}`}
               draggable={false}
-              onLoad={() =>
-                setLoadedSrcs((prev) =>
-                  prev[resolvedSrc] ? prev : { ...prev, [resolvedSrc]: true }
-                )
-              }
-              onError={() =>
-                setFailedSrcs((prev) =>
-                  prev[desiredSrc] ? prev : { ...prev, [desiredSrc]: true }
-                )
-              }
-              className={`w-full h-full object-contain transition-opacity duration-300 ${
-                isRemoteLoading ? "opacity-0" : "opacity-100"
-              } ${isModelView ? "rounded-xl sm:rounded-2xl" : "garment-active-shadow"}`}
+              className="w-full h-full object-contain garment-active-shadow group-hover:scale-[1.02] transition-transform duration-300"
             />
+            {activeGallery.length > 1 && (
+              <span className="absolute bottom-1 right-1 sm:bottom-3 sm:right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0E111A]/85 border border-white/15 backdrop-blur-md text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 shadow-lg">
+                <Images className="w-3 h-3 text-[#6CA0FF]" />
+                <span>{activeGallery.length} Photos</span>
+              </span>
+            )}
           </motion.div>
         </AnimatePresence>
 
-        {/* Next Piece Arrow (>) */}
         {siblingProducts.length > 1 && (
           <button
             type="button"
             onClick={() => stepSibling(1)}
             aria-label="Inspect next piece"
-            className="absolute right-0.5 sm:right-3 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#111520]/85 hover:bg-white text-white hover:text-[#050505] border border-white/16 backdrop-blur-xl flex items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.55)] transition-all cursor-pointer"
+            className="hidden md:flex absolute right-3 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-[#111520]/85 hover:bg-white text-white hover:text-[#050505] border border-white/16 backdrop-blur-xl items-center justify-center shadow-[0_10px_28px_rgba(0,0,0,0.55)] transition-all cursor-pointer"
           >
-            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            <ChevronRight className="w-5 h-5" />
           </button>
-        )}
-
-        {/* Studio / Full POPCustoms Gallery Switcher Pill */}
-        {activeGallery.length > 1 && (
-          <div className="mt-1.5 sm:mt-3 z-20 max-w-full overflow-x-auto no-scrollbar inline-flex items-center gap-1 p-1 rounded-full bg-[#0E111A]/85 border border-white/14 backdrop-blur-xl shrink-0">
-            {activeGallery.map((_, i) => {
-              const active = safeImageIdx === i;
-              const label = getViewLabel(i);
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setActiveImageIdx(i)}
-                  aria-label={`View ${label}`}
-                  className={`px-2.5 sm:px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer border-none whitespace-nowrap shrink-0 ${
-                    active
-                      ? "bg-[#0055FF] text-white shadow-[0_2px_10px_rgba(0,85,255,0.45)]"
-                      : "bg-transparent text-white/60 hover:text-white"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
         )}
       </div>
 
-      {/* RIGHT FLOATING PURCHASE CARD — Sidelined & compact so garment stays hero */}
+      {/* RIGHT FLOATING PURCHASE CARD — Zero-scroll on mobile; complete details on desktop */}
       <motion.div
-        initial={{ opacity: 0, x: 32, scale: 0.97 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
-        exit={{ opacity: 0, x: 24, scale: 0.97 }}
-        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto relative w-full max-w-md md:w-[360px] lg:w-[385px] max-h-[37dvh] sm:max-h-[39dvh] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0"
+        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 12, scale: 0.98 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-auto relative w-full max-w-md md:w-[365px] lg:w-[390px] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0"
       >
-        {/* Close Button (×) */}
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close product inspection"
-          className="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-20 w-8 h-8 rounded-full bg-white/[0.07] hover:bg-white/16 border border-white/12 flex items-center justify-center text-white/70 hover:text-white transition-colors cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
-
-        {/* Scrollable Upper Product Details & Variant Selectors */}
-        <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 sm:px-6 pt-4 sm:pt-5 pb-3 space-y-3">
+        <div className="md:flex-1 md:min-h-0 md:overflow-y-auto no-scrollbar px-4 sm:px-6 pt-3.5 sm:pt-5 pb-2.5 sm:pb-3 space-y-2 sm:space-y-3">
           {/* Header Block */}
-          <div className="pr-9 space-y-1">
-            <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.24em] text-[#6CA0FF]">
+          <div className="space-y-0.5">
+            <p className="hidden md:block text-[10px] font-bold uppercase tracking-[0.24em] text-[#6CA0FF]">
               {product.eyebrow} · {product.era}
             </p>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-              <h2 className="font-heading text-lg sm:text-[22px] font-black tracking-tight uppercase leading-[1.12] text-white">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="font-heading text-base sm:text-lg md:text-[21px] font-black tracking-tight uppercase leading-tight text-white truncate">
                 {product.title}
               </h2>
-              <div className="flex items-baseline gap-1.5 shrink-0">
-                <span className="font-heading text-xl sm:text-[22px] font-black text-white">
+              <div className="flex items-baseline gap-1 shrink-0">
+                <span className="font-heading text-lg sm:text-xl md:text-[22px] font-black text-white">
                   ${activeVariant.recommendPrice.toFixed(2)}
                 </span>
-                <span className="text-[10px] uppercase tracking-widest text-white/40">
+                <span className="text-[9px] uppercase tracking-widest text-white/40">
                   USD
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Concise 2-line description so all 8 sizes stay visible without scroll even on 720p laptops */}
-          <p className="text-[11px] sm:text-xs text-white/55 leading-relaxed line-clamp-2">
+          {/* Desktop-only description & shipping line so mobile stays 100% scroll-free */}
+          <p className="hidden md:line-clamp-2 text-xs text-white/55 leading-relaxed">
             {product.description}
           </p>
-
-          <p className="text-[10px] text-emerald-300/85 font-medium tracking-wide">
-            Free Standard Shipping (US &amp; Europe, 8-15d) &middot; Global Express (3-7d)
+          <p className="hidden md:block text-[10px] text-emerald-300/85 font-medium tracking-wide">
+            Free Standard Shipping (US &amp; Europe, 8-15d) · Global Express (3-7d)
           </p>
 
-          {/* Configuration Controls: Fit (Men / Women) -> Colour -> Size */}
-          <div className="pt-2.5 border-t border-white/10 space-y-2.5 sm:space-y-3">
-            {/* Prominent Men / Women Cut Selector */}
-            {fitOptions.length > 1 && (
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
-                    Select Fit
-                  </span>
-                  <span className="text-[11px] font-semibold text-white">
-                    {selectedFit === "Women" ? "Women's Fit" : "Men's Fit"}
-                  </span>
-                </div>
+          {/* Compact Configuration Controls: Fit + Colour + Size */}
+          <div className="pt-2 border-t border-white/10 space-y-2 sm:space-y-2.5">
+            {/* Fit + Colour row on mobile for maximum vertical efficiency */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              {fitOptions.length > 1 && (
                 <div
                   role="radiogroup"
                   aria-label="Select Men or Women fit"
-                  className="grid grid-cols-2 gap-2"
+                  className="inline-grid grid-cols-2 gap-1 p-0.5 rounded-full bg-white/[0.04] border border-white/12"
                 >
                   {fitOptions.map((fit) => {
                     const active = selectedFit === fit;
@@ -407,11 +464,11 @@ function InspectionDialogContent({
                         role="radio"
                         aria-checked={active}
                         data-testid={`fit-option-${fit.toLowerCase()}`}
-                        onClick={() => handleSelectFit(fit)}
-                        className={`py-1.5 sm:py-2 px-4 rounded-full text-xs font-bold uppercase tracking-[0.16em] transition-all duration-200 cursor-pointer border ${
+                        onClick={() => setSelectedFit(fit)}
+                        className={`py-1 px-3 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200 cursor-pointer border-none ${
                           active
-                            ? "bg-white text-[#050505] border-white shadow-[0_6px_18px_rgba(255,255,255,0.22)]"
-                            : "bg-white/[0.04] text-white/70 border-white/14 hover:border-white/35 hover:text-white"
+                            ? "bg-white text-[#050505] shadow-sm"
+                            : "bg-transparent text-white/65 hover:text-white"
                         }`}
                       >
                         {fit}
@@ -419,16 +476,10 @@ function InspectionDialogContent({
                     );
                   })}
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Colour Selector */}
-            {colorOptions.length > 1 ? (
-              <div className="flex items-center justify-between gap-4">
-                <div className="text-xs text-white/60">
-                  Colour: <span className="font-semibold text-white">{selectedColor}</span>
-                </div>
-                <div className="flex items-center gap-2" role="radiogroup" aria-label="Select colorway">
+              {colorOptions.length > 1 ? (
+                <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Select colorway">
                   {colorOptions.map((col) => {
                     const isSelected = col === selectedColor;
                     return (
@@ -438,8 +489,8 @@ function InspectionDialogContent({
                         role="radio"
                         aria-checked={isSelected}
                         aria-label={`Select color ${col}`}
-                        onClick={() => handleSelectColor(col)}
-                        className={`w-6 h-6 rounded-full cursor-pointer transition-all border ${
+                        onClick={() => setSelectedColor(col)}
+                        className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full cursor-pointer transition-all border ${
                           isSelected
                             ? "ring-2 ring-white ring-offset-2 ring-offset-[#10131C] border-white/80 scale-110"
                             : "border-white/30 hover:scale-105 opacity-80 hover:opacity-100"
@@ -449,58 +500,44 @@ function InspectionDialogContent({
                     );
                   })}
                 </div>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 text-xs text-white/60">
-                <span
-                  aria-hidden="true"
-                  className="w-2.5 h-2.5 rounded-full border border-white/35 shrink-0"
-                  style={{ backgroundColor: COLOR_SWATCH_MAP[selectedColor] ?? product.colorHex }}
-                />
-                <span>
-                  Colour: <span className="font-semibold text-white">{selectedColor}</span>
-                </span>
-              </div>
-            )}
+              ) : (
+                <div className="flex items-center gap-1.5 text-[11px] text-white/60">
+                  <span
+                    aria-hidden="true"
+                    className="w-2.5 h-2.5 rounded-full border border-white/35 shrink-0"
+                    style={{ backgroundColor: COLOR_SWATCH_MAP[selectedColor] ?? product.colorHex }}
+                  />
+                  <span className="font-semibold text-white">{selectedColor}</span>
+                </div>
+              )}
+            </div>
 
             {/* Pill-Style Size / Specification Selector */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-white/55">
-                  Select {isApparel ? "size" : "specification"}
-                </span>
-                <span className="text-[10px] font-mono text-white/40 truncate">
-                  {product.fabricSpec}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap gap-1.5">
-                {filteredVariants.map((variant) => {
-                  const isSelected = variant.sku === activeVariant.sku;
-                  return (
-                    <button
-                      key={variant.sku}
-                      type="button"
-                      onClick={() => setSelectedSize(variant.size)}
-                      aria-pressed={isSelected}
-                      className={`min-w-[42px] px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-all duration-200 cursor-pointer border ${
-                        isSelected
-                          ? "bg-white text-[#050505] border-white shadow-[0_6px_18px_rgba(255,255,255,0.22)]"
-                          : "bg-white/[0.04] text-white/75 border-white/14 hover:border-white/35 hover:text-white"
-                      }`}
-                    >
-                      {variant.size}
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="flex flex-wrap gap-1.5">
+              {filteredVariants.map((variant) => {
+                const isSelected = variant.sku === activeVariant.sku;
+                return (
+                  <button
+                    key={variant.sku}
+                    type="button"
+                    onClick={() => setSelectedSize(variant.size)}
+                    aria-pressed={isSelected}
+                    className={`min-w-[38px] sm:min-w-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-all duration-200 cursor-pointer border ${
+                      isSelected
+                        ? "bg-white text-[#050505] border-white shadow-[0_6px_18px_rgba(255,255,255,0.22)]"
+                        : "bg-white/[0.04] text-white/75 border-white/14 hover:border-white/35 hover:text-white"
+                    }`}
+                  >
+                    {variant.size}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        {/* PINNED STICKY ACTION FOOTER: Quantity + Add to Bag ALWAYS visible on Mobile & Laptop */}
-        <div className="shrink-0 border-t border-white/10 bg-[#0C0F18]/98 px-4 sm:px-7 py-3 sm:py-4 flex items-center gap-2.5 md:flex-col md:items-stretch md:gap-3">
-          {/* Quantity Stepper */}
+        {/* PINNED ACTION FOOTER: Quantity + Cardano Blue Add to Bag */}
+        <div className="shrink-0 border-t border-white/10 bg-[#0C0F18]/98 px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center gap-2.5 md:flex-col md:items-stretch md:gap-2.5">
           <div className="flex items-center justify-between md:w-full">
             <span className="hidden md:inline text-xs font-medium text-white/65">Quantity</span>
             <div className="inline-flex items-center rounded-full bg-white/[0.06] border border-white/14 p-0.5 shrink-0">
@@ -508,13 +545,13 @@ function InspectionDialogContent({
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Decrease quantity"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors cursor-pointer bg-transparent border-none"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors cursor-pointer bg-transparent border-none"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
               <span
                 data-testid="inspection-quantity"
-                className="w-7 text-center text-xs font-bold text-white"
+                className="w-6 sm:w-7 text-center text-xs font-bold text-white"
               >
                 {quantity}
               </span>
@@ -522,14 +559,13 @@ function InspectionDialogContent({
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
                 aria-label="Increase quantity"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors cursor-pointer bg-transparent border-none"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors cursor-pointer bg-transparent border-none"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
 
-          {/* Full-Width Rounded-Full Primary CTA in Cardano Blue */}
           <motion.button
             type="button"
             whileHover={{ scale: 1.02 }}
@@ -549,7 +585,7 @@ function InspectionDialogContent({
                     boxShadow: "0 14px 38px rgba(0, 85, 255, 0.48)",
                   }
             }
-            className="flex-1 md:flex-none md:w-full py-3 sm:py-3.5 px-5 rounded-full font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer border-none"
+            className="flex-1 md:flex-none md:w-full py-2.5 sm:py-3.5 px-5 rounded-full font-heading text-xs sm:text-sm font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer border-none"
           >
             {justAdded ? (
               <>
@@ -562,6 +598,108 @@ function InspectionDialogContent({
           </motion.button>
         </div>
       </motion.div>
+
+      {/* IN-PLACE FULL POPCUSTOMS PHOTO GALLERY LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {isGalleryOpen && (
+          <motion.div
+            key="product-gallery-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${product.title} photo gallery`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="pointer-events-auto fixed inset-0 z-[80] bg-black/88 backdrop-blur-xl flex flex-col items-center justify-between p-4 sm:p-8"
+          >
+            {/* Top Bar: Counter + Close */}
+            <div className="w-full max-w-4xl flex items-center justify-between">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/70">
+                {safeGalleryIdx + 1} / {activeGallery.length} · {selectedColor}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsGalleryOpen(false)}
+                aria-label="Close photo gallery"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#050505] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Center Swipeable Photo Stage */}
+            <div
+              onTouchStart={handleGalleryTouchStart}
+              onTouchMove={handleGalleryTouchMove}
+              onTouchEnd={handleGalleryTouchEnd}
+              className="relative flex-1 w-full max-w-3xl flex items-center justify-center my-4 overflow-hidden touch-pan-y"
+            >
+              {activeGallery.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setGalleryIdx((prev) => (prev - 1 + activeGallery.length) % activeGallery.length)
+                  }
+                  aria-label="Previous photo"
+                  className="hidden sm:flex absolute left-2 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#050505] border border-white/15 items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+              )}
+
+              <div
+                ref={galleryTrackRef}
+                className="w-full h-full max-h-[65dvh] flex items-center justify-center"
+              >
+                <img
+                  src={activeGallery[safeGalleryIdx]}
+                  alt={`${product.title} — Photo ${safeGalleryIdx + 1}`}
+                  draggable={false}
+                  className={`max-h-full max-w-full object-contain rounded-2xl ${
+                    safeGalleryIdx > 0 ? "bg-white/95 p-2 shadow-2xl" : "garment-active-shadow"
+                  }`}
+                />
+              </div>
+
+              {activeGallery.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => setGalleryIdx((prev) => (prev + 1) % activeGallery.length)}
+                  aria-label="Next photo"
+                  className="hidden sm:flex absolute right-2 z-20 w-10 h-10 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#050505] border border-white/15 items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              )}
+            </div>
+
+            {/* Bottom Thumbnail Strip */}
+            {activeGallery.length > 1 && (
+              <div className="w-full max-w-3xl overflow-x-auto no-scrollbar flex items-center justify-start sm:justify-center gap-2 pb-1">
+                {activeGallery.map((src, idx) => {
+                  const isCurrent = idx === safeGalleryIdx;
+                  return (
+                    <button
+                      key={`${src}-${idx}`}
+                      type="button"
+                      onClick={() => setGalleryIdx(idx)}
+                      aria-label={`View photo ${idx + 1}`}
+                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer p-0.5 ${
+                        isCurrent
+                          ? "border-[#0055FF] scale-105 bg-white"
+                          : "border-white/15 opacity-55 hover:opacity-90 bg-white/90"
+                      }`}
+                    >
+                      <img src={src} alt="" className="w-full h-full object-contain" />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
