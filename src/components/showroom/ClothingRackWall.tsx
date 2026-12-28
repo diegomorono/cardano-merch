@@ -33,10 +33,12 @@ export function ClothingRackWall({
   isActiveWall,
 }: ClothingRackWallProps) {
   const [viewportWidth, setViewportWidth] = useState<number>(1280);
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const isDraggingRef = useRef<boolean>(false);
-  const dragDeltaRef = useRef<number>(0);
-  const pointerStartRef = useRef<{ x: number; y: number; t: number; active: boolean } | null>(null);
+  const swipeGestureRef = useRef<{
+    startX: number;
+    startY: number;
+    triggered: boolean;
+  } | null>(null);
+  const justSwipedRef = useRef<boolean>(false);
   const wheelAccumRef = useRef<number>(0);
   const wheelLockRef = useRef<number>(0);
 
@@ -52,13 +54,6 @@ export function ClothingRackWall({
   const safeIndex = Math.min(activeIndex, Math.max(0, items.length - 1));
   const slotSpacing = isMobile ? 168 : isCompact ? 228 : 268;
   const baseTrackX = -safeIndex * slotSpacing;
-
-  // Keep unified GPU track synchronized whenever activeIndex or viewport changes
-  useEffect(() => {
-    if (!trackRef.current) return;
-    trackRef.current.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
-    trackRef.current.style.transform = `translate3d(${baseTrackX}px, 0, 0)`;
-  }, [baseTrackX, filter]);
 
   // Preload adjacent garment images along the rail
   useEffect(() => {
@@ -79,10 +74,6 @@ export function ClothingRackWall({
     const next = Math.max(0, Math.min(items.length - 1, safeIndex + delta));
     if (next !== safeIndex) {
       onChangeIndex(next);
-    } else if (trackRef.current) {
-      // Rubber-band settle back to boundary
-      trackRef.current.style.transition = "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)";
-      trackRef.current.style.transform = `translate3d(${baseTrackX}px, 0, 0)`;
     }
   };
 
@@ -93,7 +84,7 @@ export function ClothingRackWall({
     if (Math.abs(dominantDelta) < 4) return;
 
     const now = Date.now();
-    if (now - wheelLockRef.current < 130) return;
+    if (now - wheelLockRef.current < 160) return;
 
     wheelAccumRef.current += dominantDelta;
     if (Math.abs(wheelAccumRef.current) < 34) return;
@@ -105,68 +96,36 @@ export function ClothingRackWall({
     stepIndex(dir);
   };
 
-  // Unified touch & mouse-drag handlers: 1:1 finger tracking with zero opposing transforms
-  const startDrag = (clientX: number, clientY: number) => {
+  // Single-intention 1-by-1 swipe: triggers immediately at 26px horizontal travel (zero sticky drag, zero opposing transforms)
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (isInspecting) return;
-    pointerStartRef.current = { x: clientX, y: clientY, t: Date.now(), active: true };
-    dragDeltaRef.current = 0;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    swipeGestureRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      triggered: false,
+    };
   };
 
-  const moveDrag = (clientX: number, clientY: number) => {
-    const start = pointerStartRef.current;
-    if (isInspecting || !start || !start.active) return;
-    const dx = clientX - start.x;
-    const dy = clientY - start.y;
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const gesture = swipeGestureRef.current;
+    if (isInspecting || !gesture || gesture.triggered) return;
 
-    if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy) * 0.65) {
-      isDraggingRef.current = true;
-      // Rubber-band resistance at rail ends
-      const atStart = safeIndex === 0 && dx > 0;
-      const atEnd = safeIndex === items.length - 1 && dx < 0;
-      const dampedDx = atStart || atEnd ? dx * 0.28 : dx * 0.92;
-      dragDeltaRef.current = dampedDx;
+    const dx = e.clientX - gesture.startX;
+    const dy = e.clientY - gesture.startY;
 
-      if (trackRef.current) {
-        trackRef.current.style.transition = "none";
-        trackRef.current.style.transform = `translate3d(${baseTrackX + dampedDx}px, 0, 0)`;
-      }
+    if (Math.abs(dx) >= 26 && Math.abs(dx) >= Math.abs(dy) * 0.75) {
+      gesture.triggered = true;
+      justSwipedRef.current = true;
+      stepIndex(dx < 0 ? 1 : -1);
+      setTimeout(() => {
+        justSwipedRef.current = false;
+      }, 120);
     }
   };
 
-  const endDrag = (clientX: number, clientY: number) => {
-    const start = pointerStartRef.current;
-    pointerStartRef.current = null;
-
-    setTimeout(() => {
-      isDraggingRef.current = false;
-    }, 60);
-
-    if (isInspecting || !start) return;
-    const dx = clientX - start.x;
-    const dy = clientY - start.y;
-    const dt = Math.max(1, Date.now() - start.t);
-    const velocity = dx / dt;
-
-    if (Math.abs(dx) >= Math.abs(dy) * 0.65) {
-      // Allow multi-step momentum swipe on fast flicks, or single step on gentle swipe
-      const threshold = 28;
-      if (dx < -threshold || velocity < -0.22) {
-        const steps = Math.abs(dx) > slotSpacing * 1.15 ? 2 : 1;
-        stepIndex(steps);
-        return;
-      }
-      if (dx > threshold || velocity > 0.22) {
-        const steps = Math.abs(dx) > slotSpacing * 1.15 ? -2 : -1;
-        stepIndex(steps);
-        return;
-      }
-    }
-
-    // Settle smoothly back to current index if swipe didn't cross threshold
-    if (trackRef.current) {
-      trackRef.current.style.transition = "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)";
-      trackRef.current.style.transform = `translate3d(${baseTrackX}px, 0, 0)`;
-    }
+  const handlePointerEnd = () => {
+    swipeGestureRef.current = null;
   };
 
   const activeItem = items[safeIndex];
@@ -260,9 +219,9 @@ export function ClothingRackWall({
       <motion.div
         aria-hidden="true"
         initial={false}
-        animate={{ opacity: isInspecting ? 0.2 : 0.78 }}
+        animate={{ opacity: isInspecting ? 0.2 : 0.85 }}
         transition={{ duration: 0.4 }}
-        className="pointer-events-none absolute top-[24%] left-1/2 -translate-x-1/2 w-[340px] sm:w-[480px] h-[380px] sm:h-[480px] rounded-full bg-[radial-gradient(circle,rgba(56,105,235,0.22)_0%,rgba(255,255,255,0.06)_38%,transparent_72%)] blur-2xl z-10"
+        className="pointer-events-none absolute top-[24%] left-1/2 -translate-x-1/2 w-[340px] sm:w-[480px] h-[380px] sm:h-[480px] rounded-full bg-[radial-gradient(circle,rgba(56,105,235,0.24)_0%,rgba(255,255,255,0.06)_38%,transparent_72%)] blur-2xl z-10"
       />
 
       {/* FULL-WIDTH HORIZONTAL BRUSHED-TITANIUM METAL RAIL */}
@@ -276,41 +235,18 @@ export function ClothingRackWall({
         <div className="absolute right-[9%] -top-1.5 w-3 h-5 rounded-sm bg-[#272D3B] border border-white/15 shadow-lg" />
       </div>
 
-      {/* UNIFIED SINGLE-TRACK GPU GARMENT RAIL (Zero opposing transforms, 120fps Apple-style glide) */}
+      {/* UNIFIED SINGLE-INTENTION APPLE-STYLE GARMENT RAIL */}
       <div
-        onTouchStart={(e) => {
-          if (e.touches.length === 1) {
-            startDrag(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        }}
-        onTouchMove={(e) => {
-          if (e.touches.length === 1) {
-            moveDrag(e.touches[0].clientX, e.touches[0].clientY);
-          }
-        }}
-        onTouchEnd={(e) => {
-          if (e.changedTouches.length > 0) {
-            endDrag(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
-          }
-        }}
-        onMouseDown={(e) => {
-          if (e.button === 0) startDrag(e.clientX, e.clientY);
-        }}
-        onMouseMove={(e) => {
-          if (pointerStartRef.current?.active) moveDrag(e.clientX, e.clientY);
-        }}
-        onMouseUp={(e) => {
-          if (pointerStartRef.current?.active) endDrag(e.clientX, e.clientY);
-        }}
-        onMouseLeave={(e) => {
-          if (pointerStartRef.current?.active) endDrag(e.clientX, e.clientY);
-        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
         className="relative w-full h-full rack-perspective-stage z-30 cursor-grab active:cursor-grabbing touch-pan-y"
       >
         <div
-          ref={trackRef}
           style={{
             transform: `translate3d(${baseTrackX}px, 0, 0)`,
+            transition: "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)",
             willChange: "transform",
           }}
           className="relative w-full h-full"
@@ -326,7 +262,7 @@ export function ClothingRackWall({
             const scale = isCenter
               ? 1
               : Math.max(0.74, (isMobile ? 0.84 : 0.88) - (absOffset - 1) * 0.035);
-            const rotateY = isCenter ? 0 : -sign * (isMobile ? 28 : 34);
+            const rotateY = isCenter ? 0 : -sign * (isMobile ? 26 : 32);
             const zIndex = isCenter ? 35 : Math.max(1, 25 - absOffset);
             const isEdgeFadeSlot = absOffset >= maxRenderedOffset;
             const opacity = isInspecting
@@ -347,7 +283,7 @@ export function ClothingRackWall({
                 }
                 aria-pressed={isCenter}
                 onClick={() => {
-                  if (isInspecting || isDraggingRef.current) return;
+                  if (isInspecting || justSwipedRef.current) return;
                   if (isCenter) {
                     onInspectProduct(item);
                   } else {
@@ -361,7 +297,7 @@ export function ClothingRackWall({
                   transformOrigin: "50% 5%",
                   transform: `translate3d(-50%, 0, 0) scale(${scale}) rotateY(${rotateY}deg)`,
                   transition:
-                    "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out",
+                    "transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease-out",
                   backfaceVisibility: "hidden",
                   willChange: "transform, opacity",
                 }}
@@ -373,11 +309,9 @@ export function ClothingRackWall({
                   src={item.images[0]}
                   alt={item.title}
                   draggable={false}
-                  className={`w-full h-full object-contain transition-[filter] duration-300 ${
-                    isCenter
-                      ? "garment-active-shadow group-hover:brightness-110"
-                      : "brightness-90 group-hover:brightness-105"
-                  }`}
+                  decoding="async"
+                  loading="eager"
+                  className="w-full h-full object-contain transition-opacity duration-200"
                 />
               </button>
             );
@@ -409,7 +343,7 @@ export function ClothingRackWall({
         </>
       )}
 
-      {/* MINIMALIST CENTERED METADATA UNDERNEATH ACTIVE GARMENT */}
+      {/* EDITORIAL METADATA UNDERNEATH ACTIVE GARMENT — Hero Title Focus, Subtle Specs */}
       <div className="pointer-events-none absolute bottom-[78px] sm:bottom-[94px] left-1/2 -translate-x-1/2 z-40 text-center w-full max-w-lg px-6">
         {activeItem && !isInspecting && (
           <motion.button
@@ -418,17 +352,17 @@ export function ClothingRackWall({
             onClick={() => onInspectProduct(activeItem)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="pointer-events-auto inline-flex flex-col items-center gap-1 bg-transparent border-none cursor-pointer group max-w-full"
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="pointer-events-auto inline-flex flex-col items-center gap-0.5 bg-transparent border-none cursor-pointer group max-w-full"
           >
-            <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6CA0FF]">
+            <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-white/40 truncate max-w-[82vw]">
               {activeItem.eyebrow} · {activeItem.era}
             </span>
-            <span className="text-sm sm:text-base font-semibold text-white tracking-tight group-hover:text-[#8BB4FF] transition-colors truncate max-w-[84vw] sm:max-w-md">
+            <span className="font-heading text-lg sm:text-xl font-black uppercase tracking-tight text-white group-hover:text-[#8BB4FF] transition-colors truncate max-w-[86vw] sm:max-w-md mt-0.5">
               {activeItem.title}
             </span>
-            <div className="flex items-center justify-center gap-3 mt-0.5">
-              <span className="text-xs font-medium text-white/65 tracking-wider">
+            <div className="flex items-center justify-center gap-3 mt-1">
+              <span className="text-xs font-semibold text-white/75 tracking-wider">
                 ${activePrice.toFixed(2)} USD
               </span>
               <span className="w-1 h-1 rounded-full bg-white/25" aria-hidden="true" />
