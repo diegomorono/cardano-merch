@@ -86,6 +86,7 @@ function InspectionDialogContent({
   const [galleryIdx, setGalleryIdx] = useState<number>(0);
 
   const stageImageRef = useRef<HTMLDivElement | null>(null);
+  const cardSwipeRef = useRef<HTMLDivElement | null>(null);
   const galleryTrackRef = useRef<HTMLDivElement | null>(null);
   const stageTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean } | null>(null);
   const galleryTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean } | null>(null);
@@ -203,6 +204,10 @@ function InspectionDialogContent({
         stageImageRef.current.style.transition = "none";
         stageImageRef.current.style.transform = `translate3d(${clamped}px, 0, 0) rotate(${tilt}deg)`;
       }
+      if (cardSwipeRef.current) {
+        cardSwipeRef.current.style.transition = "none";
+        cardSwipeRef.current.style.transform = `translate3d(${clamped * 0.28}px, 0, 0)`;
+      }
     }
   };
 
@@ -212,6 +217,10 @@ function InspectionDialogContent({
     if (stageImageRef.current) {
       stageImageRef.current.style.transition = "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)";
       stageImageRef.current.style.transform = "translate3d(0px, 0, 0) rotate(0deg)";
+    }
+    if (cardSwipeRef.current) {
+      cardSwipeRef.current.style.transition = "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)";
+      cardSwipeRef.current.style.transform = "translate3d(0px, 0, 0)";
     }
     if (isGalleryOpen || !start || e.changedTouches.length === 0) return;
 
@@ -410,13 +419,17 @@ function InspectionDialogContent({
         )}
       </div>
 
-      {/* RIGHT FLOATING PURCHASE CARD — Zero-scroll on mobile; complete details on desktop */}
+      {/* RIGHT FLOATING PURCHASE CARD — Zero-scroll on mobile; supports Tinder swipe anywhere on card */}
       <motion.div
+        ref={cardSwipeRef}
+        onTouchStart={handleStageTouchStart}
+        onTouchMove={handleStageTouchMove}
+        onTouchEnd={handleStageTouchEnd}
         initial={{ opacity: 0, y: 18, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto relative w-full max-w-md md:w-[365px] lg:w-[390px] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0"
+        className="pointer-events-auto relative w-full max-w-md md:w-[365px] lg:w-[390px] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0 touch-pan-y"
       >
         <div className="md:flex-1 md:min-h-0 md:overflow-y-auto no-scrollbar px-4 sm:px-6 pt-3.5 sm:pt-5 pb-2.5 sm:pb-3 space-y-2 sm:space-y-3">
           {/* Header Block */}
