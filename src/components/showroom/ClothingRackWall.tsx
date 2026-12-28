@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, PanInfo } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ClothingFilter, COLOR_SWATCH_MAP, Product } from "./types";
 
@@ -33,11 +33,10 @@ export function ClothingRackWall({
   isActiveWall,
 }: ClothingRackWallProps) {
   const [viewportWidth, setViewportWidth] = useState<number>(1280);
-  const [shouldReduceMotion, setShouldReduceMotion] = useState<boolean>(false);
-  const railContainerRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const isDraggingRef = useRef<boolean>(false);
-  const isTouchActiveRef = useRef<boolean>(false);
-  const touchStartRef = useRef<{ x: number; y: number; t: number } | null>(null);
+  const dragDeltaRef = useRef<number>(0);
+  const pointerStartRef = useRef<{ x: number; y: number; t: number; active: boolean } | null>(null);
   const wheelAccumRef = useRef<number>(0);
   const wheelLockRef = useRef<number>(0);
 
@@ -45,20 +44,23 @@ export function ClothingRackWall({
     const syncWidth = () => setViewportWidth(window.innerWidth);
     syncWidth();
     window.addEventListener("resize", syncWidth);
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const onMqChange = (e: MediaQueryListEvent) => setShouldReduceMotion(e.matches);
-    mq?.addEventListener?.("change", onMqChange);
-    return () => {
-      window.removeEventListener("resize", syncWidth);
-      mq?.removeEventListener?.("change", onMqChange);
-    };
+    return () => window.removeEventListener("resize", syncWidth);
   }, []);
 
   const isMobile = viewportWidth < 768;
   const isCompact = viewportWidth < 1024;
   const safeIndex = Math.min(activeIndex, Math.max(0, items.length - 1));
+  const slotSpacing = isMobile ? 168 : isCompact ? 228 : 268;
+  const baseTrackX = -safeIndex * slotSpacing;
 
-  // Preload adjacent garment images along the rail so sliding never shows blank/un-decoded WebPs
+  // Keep unified GPU track synchronized whenever activeIndex or viewport changes
+  useEffect(() => {
+    if (!trackRef.current) return;
+    trackRef.current.style.transition = "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)";
+    trackRef.current.style.transform = `translate3d(${baseTrackX}px, 0, 0)`;
+  }, [baseTrackX, filter]);
+
+  // Preload adjacent garment images along the rail
   useEffect(() => {
     if (typeof window === "undefined" || items.length === 0) return;
     const start = Math.max(0, safeIndex - 4);
@@ -77,6 +79,10 @@ export function ClothingRackWall({
     const next = Math.max(0, Math.min(items.length - 1, safeIndex + delta));
     if (next !== safeIndex) {
       onChangeIndex(next);
+    } else if (trackRef.current) {
+      // Rubber-band settle back to boundary
+      trackRef.current.style.transition = "transform 360ms cubic-bezier(0.22, 1, 0.36, 1)";
+      trackRef.current.style.transform = `translate3d(${baseTrackX}px, 0, 0)`;
     }
   };
 
@@ -87,10 +93,10 @@ export function ClothingRackWall({
     if (Math.abs(dominantDelta) < 4) return;
 
     const now = Date.now();
-    if (now - wheelLockRef.current < 140) return;
+    if (now - wheelLockRef.current < 130) return;
 
     wheelAccumRef.current += dominantDelta;
-    if (Math.abs(wheelAccumRef.current) < 36) return;
+    if (Math.abs(wheelAccumRef.current) < 34) return;
 
     const dir = wheelAccumRef.current > 0 ? 1 : -1;
     wheelAccumRef.current = 0;
@@ -99,92 +105,69 @@ export function ClothingRackWall({
     stepIndex(dir);
   };
 
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    if (isInspecting || event.touches.length !== 1) return;
-    isTouchActiveRef.current = true;
-    const touch = event.touches[0];
-    touchStartRef.current = { x: touch.clientX, y: touch.clientY, t: Date.now() };
+  // Unified touch & mouse-drag handlers: 1:1 finger tracking with zero opposing transforms
+  const startDrag = (clientX: number, clientY: number) => {
+    if (isInspecting) return;
+    pointerStartRef.current = { x: clientX, y: clientY, t: Date.now(), active: true };
+    dragDeltaRef.current = 0;
   };
 
-  const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
-    if (isInspecting || !touchStartRef.current || event.touches.length !== 1) return;
-    const touch = event.touches[0];
-    const dx = touch.clientX - touchStartRef.current.x;
-    const dy = touch.clientY - touchStartRef.current.y;
+  const moveDrag = (clientX: number, clientY: number) => {
+    const start = pointerStartRef.current;
+    if (isInspecting || !start || !start.active) return;
+    const dx = clientX - start.x;
+    const dy = clientY - start.y;
 
-    if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy) * 0.8) {
+    if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy) * 0.65) {
       isDraggingRef.current = true;
-      const clamped = Math.max(-180, Math.min(180, dx * 0.72));
-      const tilt = clamped * 0.025;
-      if (railContainerRef.current) {
-        railContainerRef.current.style.transition = "none";
-        railContainerRef.current.style.transform = `translate3d(${clamped}px, 0, 0) rotate(${tilt}deg)`;
+      // Rubber-band resistance at rail ends
+      const atStart = safeIndex === 0 && dx > 0;
+      const atEnd = safeIndex === items.length - 1 && dx < 0;
+      const dampedDx = atStart || atEnd ? dx * 0.28 : dx * 0.92;
+      dragDeltaRef.current = dampedDx;
+
+      if (trackRef.current) {
+        trackRef.current.style.transition = "none";
+        trackRef.current.style.transform = `translate3d(${baseTrackX + dampedDx}px, 0, 0)`;
       }
     }
   };
 
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    const start = touchStartRef.current;
-    touchStartRef.current = null;
-    if (railContainerRef.current) {
-      railContainerRef.current.style.transition = "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)";
-      railContainerRef.current.style.transform = "translate3d(0px, 0, 0) rotate(0deg)";
-    }
+  const endDrag = (clientX: number, clientY: number) => {
+    const start = pointerStartRef.current;
+    pointerStartRef.current = null;
 
     setTimeout(() => {
       isDraggingRef.current = false;
-      isTouchActiveRef.current = false;
     }, 60);
 
-    if (isInspecting || !start || event.changedTouches.length === 0) return;
-    const touch = event.changedTouches[0];
-    const dx = touch.clientX - start.x;
-    const dy = touch.clientY - start.y;
+    if (isInspecting || !start) return;
+    const dx = clientX - start.x;
+    const dy = clientY - start.y;
     const dt = Math.max(1, Date.now() - start.t);
     const velocity = dx / dt;
 
-    if (Math.abs(dx) >= Math.abs(dy) * 0.75) {
-      if (dx < -24 || velocity < -0.22) {
-        stepIndex(1);
-      } else if (dx > 24 || velocity > 0.22) {
-        stepIndex(-1);
+    if (Math.abs(dx) >= Math.abs(dy) * 0.65) {
+      // Allow multi-step momentum swipe on fast flicks, or single step on gentle swipe
+      const threshold = 28;
+      if (dx < -threshold || velocity < -0.22) {
+        const steps = Math.abs(dx) > slotSpacing * 1.15 ? 2 : 1;
+        stepIndex(steps);
+        return;
+      }
+      if (dx > threshold || velocity > 0.22) {
+        const steps = Math.abs(dx) > slotSpacing * 1.15 ? -2 : -1;
+        stepIndex(steps);
+        return;
       }
     }
-  };
 
-  const handlePan = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (isInspecting || isTouchActiveRef.current) return;
-    if (Math.abs(info.offset.x) > 6) {
-      isDraggingRef.current = true;
-    }
-    const clamped = Math.max(-160, Math.min(160, info.offset.x * 0.6));
-    const tilt = clamped * 0.02;
-    if (railContainerRef.current) {
-      railContainerRef.current.style.transition = "none";
-      railContainerRef.current.style.transform = `translate3d(${clamped}px, 0, 0) rotate(${tilt}deg)`;
+    // Settle smoothly back to current index if swipe didn't cross threshold
+    if (trackRef.current) {
+      trackRef.current.style.transition = "transform 320ms cubic-bezier(0.22, 1, 0.36, 1)";
+      trackRef.current.style.transform = `translate3d(${baseTrackX}px, 0, 0)`;
     }
   };
-
-  const handlePanEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (isTouchActiveRef.current) return;
-    if (railContainerRef.current) {
-      railContainerRef.current.style.transition = "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)";
-      railContainerRef.current.style.transform = "translate3d(0px, 0, 0) rotate(0deg)";
-    }
-    setTimeout(() => {
-      isDraggingRef.current = false;
-    }, 60);
-
-    if (isInspecting) return;
-    if (info.offset.x < -30 || info.velocity.x < -220) {
-      stepIndex(1);
-    } else if (info.offset.x > 30 || info.velocity.x > 220) {
-      stepIndex(-1);
-    }
-  };
-
-  const centerGap = isMobile ? 164 : isCompact ? 236 : 292;
-  const flankStep = isMobile ? 96 : isCompact ? 132 : 162;
 
   const activeItem = items[safeIndex];
   const activePrice = activeItem?.variants[0]?.recommendPrice ?? 0;
@@ -196,7 +179,7 @@ export function ClothingRackWall({
     { id: "hoodie", label: "Hoodies", count: hoodieCount },
   ];
 
-  const maxRenderedOffset = isMobile ? 3 : 5;
+  const maxRenderedOffset = isMobile ? 4 : 6;
 
   return (
     <section
@@ -204,7 +187,7 @@ export function ClothingRackWall({
       onWheel={handleWheel}
       className="relative w-full h-full flex flex-col items-center justify-center overflow-hidden select-none"
     >
-      {/* SUB-CATEGORY FILTER BAR (All / Shirts / Hoodies) — Solid CSS pill transition (no layoutId projection flicker) */}
+      {/* SUB-CATEGORY FILTER BAR (All / Shirts / Hoodies) */}
       <motion.div
         initial={false}
         animate={{
@@ -257,7 +240,7 @@ export function ClothingRackWall({
         )}
       </motion.div>
 
-      {/* ARCHITECTURAL WALL WATERMARK BEHIND THE RAIL */}
+      {/* ARCHITECTURAL WALL WATERMARK */}
       <motion.div
         aria-hidden="true"
         initial={false}
@@ -273,7 +256,7 @@ export function ClothingRackWall({
         </span>
       </motion.div>
 
-      {/* CENTRAL OVERHEAD SPOTLIGHT RIM-GLOW BEHIND FOCUSED GARMENT */}
+      {/* CENTRAL OVERHEAD SPOTLIGHT RIM-GLOW */}
       <motion.div
         aria-hidden="true"
         initial={false}
@@ -293,123 +276,114 @@ export function ClothingRackWall({
         <div className="absolute right-[9%] -top-1.5 w-3 h-5 rounded-sm bg-[#272D3B] border border-white/15 shadow-lg" />
       </div>
 
-      {/* 3D INTERACTIVE GARMENT RACK STAGE (Tinder-like 1:1 touch swipe + desktop pan) */}
-      <motion.div
-        ref={railContainerRef}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onPan={handlePan}
-        onPanEnd={handlePanEnd}
+      {/* UNIFIED SINGLE-TRACK GPU GARMENT RAIL (Zero opposing transforms, 120fps Apple-style glide) */}
+      <div
+        onTouchStart={(e) => {
+          if (e.touches.length === 1) {
+            startDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }}
+        onTouchMove={(e) => {
+          if (e.touches.length === 1) {
+            moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }}
+        onTouchEnd={(e) => {
+          if (e.changedTouches.length > 0) {
+            endDrag(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+          }
+        }}
+        onMouseDown={(e) => {
+          if (e.button === 0) startDrag(e.clientX, e.clientY);
+        }}
+        onMouseMove={(e) => {
+          if (pointerStartRef.current?.active) moveDrag(e.clientX, e.clientY);
+        }}
+        onMouseUp={(e) => {
+          if (pointerStartRef.current?.active) endDrag(e.clientX, e.clientY);
+        }}
+        onMouseLeave={(e) => {
+          if (pointerStartRef.current?.active) endDrag(e.clientX, e.clientY);
+        }}
         className="relative w-full h-full rack-perspective-stage z-30 cursor-grab active:cursor-grabbing touch-pan-y"
       >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={filter}
-            initial={shouldReduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={shouldReduceMotion ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className="relative w-full h-full"
-          >
-            {items.map((item, idx) => {
-              const offset = idx - safeIndex;
-              const absOffset = Math.abs(offset);
-              const isCenter = offset === 0;
-              const sign = Math.sign(offset);
+        <div
+          ref={trackRef}
+          style={{
+            transform: `translate3d(${baseTrackX}px, 0, 0)`,
+            willChange: "transform",
+          }}
+          className="relative w-full h-full"
+        >
+          {items.map((item, idx) => {
+            const offset = idx - safeIndex;
+            const absOffset = Math.abs(offset);
+            const isCenter = offset === 0;
+            const sign = Math.sign(offset);
 
-              // Keep 1 extra off-edge slot mounted at opacity 0 so entering/exiting items glide smoothly without popping
-              if (absOffset > maxRenderedOffset && !isCenter) return null;
+            if (absOffset > maxRenderedOffset && !isCenter) return null;
 
-              const baseX = isCenter
+            const scale = isCenter
+              ? 1
+              : Math.max(0.74, (isMobile ? 0.84 : 0.88) - (absOffset - 1) * 0.035);
+            const rotateY = isCenter ? 0 : -sign * (isMobile ? 28 : 34);
+            const zIndex = isCenter ? 35 : Math.max(1, 25 - absOffset);
+            const isEdgeFadeSlot = absOffset >= maxRenderedOffset;
+            const opacity = isInspecting
+              ? 0
+              : isEdgeFadeSlot
                 ? 0
-                : sign * (centerGap + (absOffset - 1) * flankStep);
+                : Math.max(0.55, 1 - absOffset * 0.12);
 
-              const x = isInspecting
-                ? isCenter
-                  ? isMobile
-                    ? 0
-                    : -viewportWidth * 0.14
-                  : sign * (Math.abs(baseX) + viewportWidth * 0.52)
-                : baseX;
-
-              const rotateY = isCenter ? 0 : -sign * (isMobile ? 32 : 38);
-              const scale =
-                isInspecting && isCenter
-                  ? 1.04
-                  : isCenter
-                    ? 1
-                    : Math.max(0.74, (isMobile ? 0.84 : 0.88) - (absOffset - 1) * 0.035);
-              const zIndex = isCenter ? 35 : Math.max(1, 25 - absOffset);
-              const isEdgeFadeSlot = absOffset >= maxRenderedOffset;
-              const opacity = isInspecting
-                ? 0
-                : isEdgeFadeSlot
-                  ? 0
-                  : Math.max(0.56, 1 - absOffset * 0.11);
-
-              return (
-                <motion.button
-                  key={item.id}
-                  type="button"
-                  data-testid={`rack-garment-${item.id}`}
-                  aria-label={
+            return (
+              <button
+                key={item.id}
+                type="button"
+                data-testid={`rack-garment-${item.id}`}
+                aria-label={
+                  isCenter
+                    ? `Inspect ${item.title}`
+                    : `Focus ${item.title} on rack`
+                }
+                aria-pressed={isCenter}
+                onClick={() => {
+                  if (isInspecting || isDraggingRef.current) return;
+                  if (isCenter) {
+                    onInspectProduct(item);
+                  } else {
+                    onChangeIndex(idx);
+                  }
+                }}
+                style={{
+                  left: `calc(50% + ${idx * slotSpacing}px)`,
+                  zIndex,
+                  opacity,
+                  transformOrigin: "50% 5%",
+                  transform: `translate3d(-50%, 0, 0) scale(${scale}) rotateY(${rotateY}deg)`,
+                  transition:
+                    "transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out",
+                  backfaceVisibility: "hidden",
+                  willChange: "transform, opacity",
+                }}
+                className={`absolute top-[20.2%] sm:top-[20.7%] h-[49dvh] sm:h-[52dvh] max-h-[520px] min-h-[260px] aspect-[3/4] flex items-start justify-center bg-transparent border-none p-0 focus:outline-none ${
+                  isInspecting || isEdgeFadeSlot ? "pointer-events-none" : "cursor-pointer"
+                } group`}
+              >
+                <img
+                  src={item.images[0]}
+                  alt={item.title}
+                  draggable={false}
+                  className={`w-full h-full object-contain transition-[filter] duration-300 ${
                     isCenter
-                      ? `Inspect ${item.title}`
-                      : `Focus ${item.title} on rack`
-                  }
-                  aria-pressed={isCenter}
-                  onClick={() => {
-                    if (isInspecting || isDraggingRef.current) return;
-                    if (isCenter) {
-                      onInspectProduct(item);
-                    } else {
-                      onChangeIndex(idx);
-                    }
-                  }}
-                  initial={false}
-                  animate={{
-                    x,
-                    rotateY,
-                    scale,
-                    opacity,
-                  }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0.01 }
-                      : {
-                          type: "spring",
-                          stiffness: 185,
-                          damping: 26,
-                          mass: 0.95,
-                        }
-                  }
-                  style={{
-                    zIndex,
-                    transformOrigin: "50% 5%",
-                    backfaceVisibility: "hidden",
-                    willChange: "transform, opacity",
-                  }}
-                  className={`absolute left-1/2 -translate-x-1/2 top-[20.2%] sm:top-[20.7%] h-[49dvh] sm:h-[52dvh] max-h-[520px] min-h-[260px] aspect-[3/4] flex items-start justify-center bg-transparent border-none p-0 focus:outline-none ${
-                    isInspecting || isEdgeFadeSlot ? "pointer-events-none" : "cursor-pointer"
-                  } group`}
-                >
-                  <img
-                    src={item.images[0]}
-                    alt={item.title}
-                    draggable={false}
-                    className={`w-full h-full object-contain transition-[filter] duration-300 ${
-                      isCenter
-                        ? "garment-active-shadow group-hover:brightness-110"
-                        : "garment-flank-shadow brightness-90 group-hover:brightness-105"
-                    }`}
-                  />
-                </motion.button>
-              );
-            })}
-          </motion.div>
-        </AnimatePresence>
-      </motion.div>
+                      ? "garment-active-shadow group-hover:brightness-110"
+                      : "brightness-90 group-hover:brightness-105"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* LEFT / RIGHT RACK NAVIGATION CHEVRONS */}
       {!isInspecting && items.length > 1 && (
@@ -435,14 +409,14 @@ export function ClothingRackWall({
         </>
       )}
 
-      {/* MINIMALIST CENTERED METADATA UNDERNEATH ACTIVE GARMENT — Smooth in-place opacity crossfade */}
+      {/* MINIMALIST CENTERED METADATA UNDERNEATH ACTIVE GARMENT */}
       <div className="pointer-events-none absolute bottom-[78px] sm:bottom-[94px] left-1/2 -translate-x-1/2 z-40 text-center w-full max-w-lg px-6">
         {activeItem && !isInspecting && (
           <motion.button
             key={activeItem.id}
             type="button"
             onClick={() => onInspectProduct(activeItem)}
-            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
             className="pointer-events-auto inline-flex flex-col items-center gap-1 bg-transparent border-none cursor-pointer group max-w-full"

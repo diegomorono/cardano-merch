@@ -196,7 +196,7 @@ function InspectionDialogContent({
     const dx = t.clientX - stageTouchRef.current.x;
     const dy = t.clientY - stageTouchRef.current.y;
 
-    if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy) * 0.8) {
+    if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy) * 0.6) {
       stageTouchRef.current.swiped = true;
       const clamped = Math.max(-160, Math.min(160, dx * 0.72));
       const tilt = clamped * 0.04;
@@ -206,7 +206,7 @@ function InspectionDialogContent({
       }
       if (cardSwipeRef.current) {
         cardSwipeRef.current.style.transition = "none";
-        cardSwipeRef.current.style.transform = `translate3d(${clamped * 0.28}px, 0, 0)`;
+        cardSwipeRef.current.style.transform = `translate3d(${clamped * 0.35}px, 0, 0)`;
       }
     }
   };
@@ -230,10 +230,10 @@ function InspectionDialogContent({
     const dt = Math.max(1, Date.now() - start.t);
     const velocity = dx / dt;
 
-    if (start.swiped && Math.abs(dx) >= Math.abs(dy) * 0.75) {
-      if (dx < -26 || velocity < -0.22) {
+    if (start.swiped && Math.abs(dx) >= Math.abs(dy) * 0.6) {
+      if (dx < -24 || velocity < -0.2) {
         stepSibling(1);
-      } else if (dx > 26 || velocity > 0.22) {
+      } else if (dx > 24 || velocity > 0.2) {
         stepSibling(-1);
       }
     }
@@ -322,7 +322,10 @@ function InspectionDialogContent({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-0 ${isGalleryOpen ? "z-[70]" : "z-40"} pointer-events-none flex flex-col md:flex-row items-center justify-between px-3.5 sm:px-8 lg:px-14 pt-[68px] sm:pt-[84px] pb-[70px] sm:pb-[88px] gap-2 md:gap-10`}
+      onTouchStart={handleStageTouchStart}
+      onTouchMove={handleStageTouchMove}
+      onTouchEnd={handleStageTouchEnd}
+      className={`fixed inset-0 ${isGalleryOpen ? "z-[70]" : "z-40"} pointer-events-auto flex flex-col md:flex-row items-center justify-between px-3.5 sm:px-8 lg:px-14 pt-[68px] sm:pt-[84px] pb-[70px] sm:pb-[88px] gap-2 md:gap-10 touch-pan-y`}
     >
       {/* Backdrop Click-Out Layer */}
       <div
