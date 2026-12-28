@@ -5,12 +5,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Images,
+  Info,
   Minus,
   Plus,
-  X,
 } from "lucide-react";
 import { COLOR_SWATCH_MAP, GarmentFit, Product, ProductVariant } from "./types";
 
@@ -78,6 +79,7 @@ function InspectionDialogContent({
   );
   const [quantity, setQuantity] = useState<number>(1);
   const [justAdded, setJustAdded] = useState<boolean>(false);
+  const [showMobileDetails, setShowMobileDetails] = useState<boolean>(false);
 
   // In-place photo gallery modal state
   const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(false);
@@ -311,7 +313,7 @@ function InspectionDialogContent({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-40 pointer-events-none flex flex-col md:flex-row items-center justify-between px-3.5 sm:px-8 lg:px-14 pt-[68px] sm:pt-[84px] pb-[70px] sm:pb-[88px] gap-2 md:gap-10"
+      className={`fixed inset-0 ${isGalleryOpen ? "z-[70]" : "z-40"} pointer-events-none flex flex-col md:flex-row items-center justify-between px-3.5 sm:px-8 lg:px-14 pt-[68px] sm:pt-[84px] pb-[70px] sm:pb-[88px] gap-2 md:gap-10`}
     >
       {/* Backdrop Click-Out Layer */}
       <div
@@ -437,13 +439,62 @@ function InspectionDialogContent({
             </div>
           </div>
 
-          {/* Desktop-only description & shipping line so mobile stays 100% scroll-free */}
+          {/* Desktop-only description & shipping line; on mobile use clean expandable Details accordion */}
           <p className="hidden md:line-clamp-2 text-xs text-white/55 leading-relaxed">
             {product.description}
           </p>
           <p className="hidden md:block text-[10px] text-emerald-300/85 font-medium tracking-wide">
             Free Standard Shipping (US &amp; Europe, 8-15d) · Global Express (3-7d)
           </p>
+
+          {/* Mobile Product Info Toggle (E-commerce PDP Accordion) */}
+          <div className="md:hidden">
+            <button
+              type="button"
+              onClick={() => setShowMobileDetails((v) => !v)}
+              aria-expanded={showMobileDetails}
+              className="w-full flex items-center justify-between gap-2 py-1 px-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] text-white/75 cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-1.5 truncate">
+                <Info className="w-3 h-3 text-[#6CA0FF] shrink-0" />
+                <span className="truncate">{product.fabricSpec}</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#6CA0FF] shrink-0">
+                <span>{showMobileDetails ? "Hide" : "Details"}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    showMobileDetails ? "rotate-180" : ""
+                  }`}
+                />
+              </span>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {showMobileDetails && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-1.5 p-2.5 rounded-xl bg-black/35 border border-white/8 space-y-1.5 max-h-[120px] overflow-y-auto text-[11px] text-white/65 leading-relaxed">
+                    <p>{product.description}</p>
+                    {product.specs.length > 0 && (
+                      <ul className="space-y-0.5 text-[10px] text-white/50">
+                        {product.specs.map((spec) => (
+                          <li key={spec}>• {spec}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <p className="text-[10px] text-emerald-300/85 font-medium">
+                      Free Standard Shipping (US &amp; Europe, 8-15d) · Global Express (3-7d)
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
           {/* Compact Configuration Controls: Fit + Colour + Size */}
           <div className="pt-2 border-t border-white/10 space-y-2 sm:space-y-2.5">
@@ -611,29 +662,30 @@ function InspectionDialogContent({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto fixed inset-0 z-[80] bg-black/88 backdrop-blur-xl flex flex-col items-center justify-between p-4 sm:p-8"
+            className="pointer-events-auto fixed inset-0 z-[100] bg-[#07090F]/95 backdrop-blur-2xl flex flex-col items-center justify-between px-4 pt-4 pb-6 sm:p-8"
           >
-            {/* Top Bar: Counter + Close */}
+            {/* Top Bar: Standard Top-Left Back Button */}
             <div className="w-full max-w-4xl flex items-center justify-between">
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-white/70">
-                {safeGalleryIdx + 1} / {activeGallery.length} · {selectedColor}
-              </span>
               <button
                 type="button"
                 onClick={() => setIsGalleryOpen(false)}
-                aria-label="Close photo gallery"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#050505] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Back to product"
+                className="inline-flex items-center gap-2 h-11 px-3.5 rounded-full bg-white/10 hover:bg-white text-white hover:text-[#050505] border border-white/16 backdrop-blur-xl text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back</span>
               </button>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55 truncate max-w-[55vw]">
+                {product.title}
+              </span>
             </div>
 
-            {/* Center Swipeable Photo Stage */}
+            {/* Center Swipeable Photo Stage + Tucked Counter Pill */}
             <div
               onTouchStart={handleGalleryTouchStart}
               onTouchMove={handleGalleryTouchMove}
               onTouchEnd={handleGalleryTouchEnd}
-              className="relative flex-1 w-full max-w-3xl flex items-center justify-center my-4 overflow-hidden touch-pan-y"
+              className="relative flex-1 min-h-0 w-full max-w-3xl flex flex-col items-center justify-center my-2 overflow-hidden touch-pan-y gap-2.5"
             >
               {activeGallery.length > 1 && (
                 <button
@@ -650,7 +702,7 @@ function InspectionDialogContent({
 
               <div
                 ref={galleryTrackRef}
-                className="w-full h-full max-h-[65dvh] flex items-center justify-center"
+                className="w-full flex-1 min-h-0 max-h-[60dvh] flex items-center justify-center"
               >
                 <img
                   src={activeGallery[safeGalleryIdx]}
@@ -661,6 +713,11 @@ function InspectionDialogContent({
                   }`}
                 />
               </div>
+
+              {/* Tucked Counter Pill Right Under the Photo */}
+              <span className="px-3 py-1 rounded-full bg-white/10 border border-white/12 text-[11px] font-mono uppercase tracking-[0.18em] text-white/80 shrink-0">
+                {safeGalleryIdx + 1} / {activeGallery.length} · {selectedColor}
+              </span>
 
               {activeGallery.length > 1 && (
                 <button
@@ -674,9 +731,9 @@ function InspectionDialogContent({
               )}
             </div>
 
-            {/* Bottom Thumbnail Strip */}
+            {/* Bottom Thumbnail Strip (Seated cleanly above bottom edge, completely above HUD) */}
             {activeGallery.length > 1 && (
-              <div className="w-full max-w-3xl overflow-x-auto no-scrollbar flex items-center justify-start sm:justify-center gap-2 pb-1">
+              <div className="w-full max-w-3xl overflow-x-auto no-scrollbar flex items-center justify-start sm:justify-center gap-2 py-1 shrink-0">
                 {activeGallery.map((src, idx) => {
                   const isCurrent = idx === safeGalleryIdx;
                   return (
@@ -685,10 +742,10 @@ function InspectionDialogContent({
                       type="button"
                       onClick={() => setGalleryIdx(idx)}
                       aria-label={`View photo ${idx + 1}`}
-                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer p-0.5 ${
+                      className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 border-2 transition-all cursor-pointer p-0.5 ${
                         isCurrent
-                          ? "border-[#0055FF] scale-105 bg-white"
-                          : "border-white/15 opacity-55 hover:opacity-90 bg-white/90"
+                          ? "border-[#0055FF] scale-105 bg-white shadow-[0_0_16px_rgba(0,85,255,0.5)]"
+                          : "border-white/15 opacity-60 hover:opacity-95 bg-white/90"
                       }`}
                     >
                       <img src={src} alt="" className="w-full h-full object-contain" />
