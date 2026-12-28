@@ -355,7 +355,7 @@ export function ClothingRackWall({
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="pointer-events-auto inline-flex flex-col items-center gap-0.5 bg-transparent border-none cursor-pointer group max-w-full"
           >
-            <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-white/40 truncate max-w-[82vw]">
+            <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-[#5C9AFF] truncate max-w-[82vw]">
               {activeItem.eyebrow} · {activeItem.era}
             </span>
             <span className="font-heading text-lg sm:text-xl font-black uppercase tracking-tight text-white group-hover:text-[#8BB4FF] transition-colors truncate max-w-[86vw] sm:max-w-md mt-0.5">

@@ -90,6 +90,7 @@ function InspectionDialogContent({
   const galleryTrackRef = useRef<HTMLDivElement | null>(null);
   const stageTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean } | null>(null);
   const galleryTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean } | null>(null);
+  const suppressGalleryClickRef = useRef<boolean>(false);
   const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -241,6 +242,7 @@ function InspectionDialogContent({
 
   // Swipe inside the in-place photo gallery modal -> flips between all product photos
   const handleGalleryTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    suppressGalleryClickRef.current = false;
     if (e.touches.length !== 1) return;
     const t = e.touches[0];
     galleryTouchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), swiped: false };
@@ -269,6 +271,9 @@ function InspectionDialogContent({
       galleryTrackRef.current.style.transform = "translate3d(0px, 0, 0)";
     }
     if (!start || e.changedTouches.length === 0) return;
+    if (start.swiped) {
+      suppressGalleryClickRef.current = true;
+    }
     const t = e.changedTouches[0];
     const dx = t.clientX - start.x;
     const dt = Math.max(1, Date.now() - start.t);
@@ -277,6 +282,22 @@ function InspectionDialogContent({
       setGalleryIdx((prev) => (prev + 1) % activeGallery.length);
     } else if (dx > 24 || velocity > 0.22) {
       setGalleryIdx((prev) => (prev - 1 + activeGallery.length) % activeGallery.length);
+    }
+  };
+
+  // Tap/click on left or right half of the gallery photo -> previous/next photo
+  const handleGalleryStageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (activeGallery.length <= 1) return;
+    if (suppressGalleryClickRef.current) {
+      suppressGalleryClickRef.current = false;
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    if (clickX < rect.width / 2) {
+      setGalleryIdx((prev) => (prev - 1 + activeGallery.length) % activeGallery.length);
+    } else {
+      setGalleryIdx((prev) => (prev + 1) % activeGallery.length);
     }
   };
 
@@ -718,7 +739,10 @@ function InspectionDialogContent({
 
               <div
                 ref={galleryTrackRef}
-                className="w-full flex-1 min-h-0 max-h-[60dvh] flex items-center justify-center"
+                onClick={handleGalleryStageClick}
+                className={`w-full flex-1 min-h-0 max-h-[60dvh] flex items-center justify-center ${
+                  activeGallery.length > 1 ? "cursor-pointer" : ""
+                }`}
               >
                 <img
                   src={activeGallery[safeGalleryIdx]}
