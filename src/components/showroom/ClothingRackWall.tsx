@@ -241,7 +241,7 @@ export function ClothingRackWall({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerEnd}
         onPointerCancel={handlePointerEnd}
-        className="relative w-full h-full rack-perspective-stage z-30 cursor-grab active:cursor-grabbing touch-pan-y"
+        className="relative w-full h-full rack-perspective-stage z-30 cursor-grab active:cursor-grabbing touch-none"
       >
         <div
           style={{

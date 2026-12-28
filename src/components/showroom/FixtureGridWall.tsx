@@ -181,7 +181,7 @@ export function FixtureGridWall({
   return (
     <section
       aria-label={`${title} Display Wall`}
-      className="relative w-full h-full flex flex-col items-center justify-center px-3 sm:px-10 pt-[84px] sm:pt-[94px] pb-[84px] sm:pb-[94px] overflow-y-auto no-scrollbar select-none"
+      className="relative w-full h-full flex flex-col items-center justify-center px-3 sm:px-10 pt-[84px] sm:pt-[94px] pb-[84px] sm:pb-[94px] overflow-hidden overscroll-none touch-none select-none"
     >
       <div className="w-full flex flex-col items-center justify-center my-auto">
         {/* Centered Wall Heading — Strictly bounded below Top HUD */}

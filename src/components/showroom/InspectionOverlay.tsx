@@ -88,8 +88,8 @@ function InspectionDialogContent({
   const stageImageRef = useRef<HTMLDivElement | null>(null);
   const cardSwipeRef = useRef<HTMLDivElement | null>(null);
   const galleryTrackRef = useRef<HTMLDivElement | null>(null);
-  const stageTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean } | null>(null);
-  const galleryTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean } | null>(null);
+  const stageTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean; axis: "h" | "v" | null } | null>(null);
+  const galleryTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean; axis: "h" | "v" | null } | null>(null);
   const suppressGalleryClickRef = useRef<boolean>(false);
   const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -184,11 +184,11 @@ function InspectionDialogContent({
   const studioSrc = activeGallery[0] || product.images[0];
   const safeGalleryIdx = Math.min(galleryIdx, Math.max(0, activeGallery.length - 1));
 
-  // Tinder-like horizontal swipe on the product stage -> switches between products
+  // Tinder-like horizontal swipe on product stage/card -> switches products; swipe down -> goes back
   const handleStageTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     if (isGalleryOpen || e.touches.length !== 1) return;
     const t = e.touches[0];
-    stageTouchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), swiped: false };
+    stageTouchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), swiped: false, axis: null };
   };
 
   const handleStageTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -197,7 +197,15 @@ function InspectionDialogContent({
     const dx = t.clientX - stageTouchRef.current.x;
     const dy = t.clientY - stageTouchRef.current.y;
 
-    if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy) * 0.6) {
+    if (!stageTouchRef.current.axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      if (dy > 0 && dy > Math.abs(dx) * 1.2) {
+        stageTouchRef.current.axis = "v";
+      } else if (Math.abs(dx) >= Math.abs(dy) * 0.75) {
+        stageTouchRef.current.axis = "h";
+      }
+    }
+
+    if (stageTouchRef.current.axis === "h") {
       stageTouchRef.current.swiped = true;
       const clamped = Math.max(-160, Math.min(160, dx * 0.72));
       const tilt = clamped * 0.04;
@@ -208,6 +216,17 @@ function InspectionDialogContent({
       if (cardSwipeRef.current) {
         cardSwipeRef.current.style.transition = "none";
         cardSwipeRef.current.style.transform = `translate3d(${clamped * 0.35}px, 0, 0)`;
+      }
+    } else if (stageTouchRef.current.axis === "v" && dy > 0) {
+      stageTouchRef.current.swiped = true;
+      const clampedY = Math.min(180, dy * 0.45);
+      if (stageImageRef.current) {
+        stageImageRef.current.style.transition = "none";
+        stageImageRef.current.style.transform = `translate3d(0, ${clampedY}px, 0)`;
+      }
+      if (cardSwipeRef.current) {
+        cardSwipeRef.current.style.transition = "none";
+        cardSwipeRef.current.style.transform = `translate3d(0, ${clampedY}px, 0)`;
       }
     }
   };
@@ -229,23 +248,31 @@ function InspectionDialogContent({
     const dx = t.clientX - start.x;
     const dy = t.clientY - start.y;
     const dt = Math.max(1, Date.now() - start.t);
-    const velocity = dx / dt;
 
+    if (start.axis === "v") {
+      const velocityY = dy / dt;
+      if (dy > 60 || (dy > 28 && velocityY > 0.32)) {
+        onClose();
+      }
+      return;
+    }
+
+    const velocityX = dx / dt;
     if (start.swiped && Math.abs(dx) >= Math.abs(dy) * 0.6) {
-      if (dx < -24 || velocity < -0.2) {
+      if (dx < -24 || velocityX < -0.2) {
         stepSibling(1);
-      } else if (dx > 24 || velocity > 0.2) {
+      } else if (dx > 24 || velocityX > 0.2) {
         stepSibling(-1);
       }
     }
   };
 
-  // Swipe inside the in-place photo gallery modal -> flips between all product photos
+  // Swipe inside the in-place photo gallery modal -> horizontal flips photos; swipe down goes back
   const handleGalleryTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     suppressGalleryClickRef.current = false;
     if (e.touches.length !== 1) return;
     const t = e.touches[0];
-    galleryTouchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), swiped: false };
+    galleryTouchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), swiped: false, axis: null };
   };
 
   const handleGalleryTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -253,12 +280,28 @@ function InspectionDialogContent({
     const t = e.touches[0];
     const dx = t.clientX - galleryTouchRef.current.x;
     const dy = t.clientY - galleryTouchRef.current.y;
-    if (Math.abs(dx) > 8 && Math.abs(dx) >= Math.abs(dy) * 0.8) {
+
+    if (!galleryTouchRef.current.axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      if (dy > 0 && dy > Math.abs(dx) * 1.2) {
+        galleryTouchRef.current.axis = "v";
+      } else if (Math.abs(dx) >= Math.abs(dy) * 0.8) {
+        galleryTouchRef.current.axis = "h";
+      }
+    }
+
+    if (galleryTouchRef.current.axis === "h") {
       galleryTouchRef.current.swiped = true;
       const clamped = Math.max(-140, Math.min(140, dx * 0.65));
       if (galleryTrackRef.current) {
         galleryTrackRef.current.style.transition = "none";
         galleryTrackRef.current.style.transform = `translate3d(${clamped}px, 0, 0)`;
+      }
+    } else if (galleryTouchRef.current.axis === "v" && dy > 0) {
+      galleryTouchRef.current.swiped = true;
+      const clampedY = Math.min(180, dy * 0.5);
+      if (galleryTrackRef.current) {
+        galleryTrackRef.current.style.transition = "none";
+        galleryTrackRef.current.style.transform = `translate3d(0, ${clampedY}px, 0)`;
       }
     }
   };
@@ -276,11 +319,21 @@ function InspectionDialogContent({
     }
     const t = e.changedTouches[0];
     const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
     const dt = Math.max(1, Date.now() - start.t);
-    const velocity = dx / dt;
-    if (dx < -24 || velocity < -0.22) {
+
+    if (start.axis === "v") {
+      const velocityY = dy / dt;
+      if (dy > 55 || (dy > 26 && velocityY > 0.3)) {
+        setIsGalleryOpen(false);
+      }
+      return;
+    }
+
+    const velocityX = dx / dt;
+    if (dx < -24 || velocityX < -0.22) {
       setGalleryIdx((prev) => (prev + 1) % activeGallery.length);
-    } else if (dx > 24 || velocity > 0.22) {
+    } else if (dx > 24 || velocityX > 0.22) {
       setGalleryIdx((prev) => (prev - 1 + activeGallery.length) % activeGallery.length);
     }
   };
@@ -346,7 +399,7 @@ function InspectionDialogContent({
       onTouchStart={handleStageTouchStart}
       onTouchMove={handleStageTouchMove}
       onTouchEnd={handleStageTouchEnd}
-      className={`fixed inset-0 ${isGalleryOpen ? "z-[70]" : "z-40"} pointer-events-auto flex flex-col md:flex-row items-center justify-between px-3.5 sm:px-8 lg:px-14 pt-[68px] sm:pt-[84px] pb-[70px] sm:pb-[88px] gap-2 md:gap-10 touch-pan-y`}
+      className={`fixed inset-0 ${isGalleryOpen ? "z-[70]" : "z-40"} pointer-events-auto flex flex-col md:flex-row items-center justify-between px-3.5 sm:px-8 lg:px-14 pt-[68px] sm:pt-[84px] pb-[70px] sm:pb-[88px] gap-2 md:gap-10 touch-none overscroll-none`}
     >
       {/* Backdrop Click-Out Layer */}
       <div
@@ -368,10 +421,7 @@ function InspectionDialogContent({
 
       {/* LEFT-CENTER STAGE: 3D Studio Hero + Tinder Swipe Between Products + Tap-to-Open Gallery */}
       <div
-        onTouchStart={handleStageTouchStart}
-        onTouchMove={handleStageTouchMove}
-        onTouchEnd={handleStageTouchEnd}
-        className="pointer-events-auto relative flex-1 min-h-0 w-full md:w-auto h-[45dvh] sm:h-[48dvh] md:h-[78dvh] flex flex-col items-center justify-center touch-pan-y"
+        className="pointer-events-auto relative flex-1 min-h-0 w-full md:w-auto h-[45dvh] sm:h-[48dvh] md:h-[78dvh] flex flex-col items-center justify-center touch-none"
       >
         {/* Subtle Spotlight Halo */}
         <div
@@ -446,14 +496,11 @@ function InspectionDialogContent({
       {/* RIGHT FLOATING PURCHASE CARD — Zero-scroll on mobile; supports Tinder swipe anywhere on card */}
       <motion.div
         ref={cardSwipeRef}
-        onTouchStart={handleStageTouchStart}
-        onTouchMove={handleStageTouchMove}
-        onTouchEnd={handleStageTouchEnd}
         initial={{ opacity: 0, y: 18, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto relative w-full max-w-md md:w-[365px] lg:w-[390px] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0 touch-pan-y"
+        className="pointer-events-auto relative w-full max-w-md md:w-[365px] lg:w-[390px] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0 touch-none"
       >
         <div className="md:flex-1 md:min-h-0 md:overflow-y-auto no-scrollbar px-4 sm:px-6 pt-3.5 sm:pt-5 pb-2.5 sm:pb-3 space-y-2 sm:space-y-3">
           {/* Header Block */}
@@ -699,7 +746,7 @@ function InspectionDialogContent({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto fixed inset-0 z-[100] bg-[#07090F]/95 backdrop-blur-2xl flex flex-col items-center justify-between px-4 pt-4 pb-6 sm:p-8"
+            className="pointer-events-auto fixed inset-0 z-[100] bg-[#07090F]/95 backdrop-blur-2xl flex flex-col items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 touch-none overscroll-none"
           >
             {/* Top Bar: Standard Top-Left Back Button */}
             <div className="w-full max-w-4xl flex items-center justify-between">
@@ -722,7 +769,7 @@ function InspectionDialogContent({
               onTouchStart={handleGalleryTouchStart}
               onTouchMove={handleGalleryTouchMove}
               onTouchEnd={handleGalleryTouchEnd}
-              className="relative flex-1 min-h-0 w-full max-w-3xl flex flex-col items-center justify-center my-2 overflow-hidden touch-pan-y gap-2.5"
+              className="relative flex-1 min-h-0 w-full max-w-3xl flex flex-col items-center justify-center my-2 overflow-hidden touch-none gap-2.5"
             >
               {activeGallery.length > 1 && (
                 <button

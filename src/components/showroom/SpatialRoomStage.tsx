@@ -64,6 +64,31 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
   const cartIconRef = useRef<HTMLButtonElement | null>(null);
   const { items: cartItems, addToCart } = useCart();
 
+  // Lock document scroll & overscroll while showroom is mounted so mobile walls never bounce or scroll vertically
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyOverscroll = body.style.overscrollBehavior;
+    const prevBodyHeight = body.style.height;
+
+    html.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    body.style.overflow = "hidden";
+    body.style.overscrollBehavior = "none";
+    body.style.height = "100dvh";
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      html.style.overscrollBehavior = prevHtmlOverscroll;
+      body.style.overflow = prevBodyOverflow;
+      body.style.overscrollBehavior = prevBodyOverscroll;
+      body.style.height = prevBodyHeight;
+    };
+  }, []);
+
   // Hydrate dynamically from /api/products while preserving instant zero-skeleton initial render
   useEffect(() => {
     let cancelled = false;
@@ -297,7 +322,7 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
   return (
     <main
       data-testid="spatial-showroom-stage"
-      className="relative h-[100dvh] w-screen overflow-hidden bg-[#0E1017] text-white font-body selection:bg-[#0033AD] selection:text-white"
+      className="fixed inset-0 h-[100dvh] w-screen overflow-hidden overscroll-none touch-none bg-[#0E1017] text-white font-body selection:bg-[#0033AD] selection:text-white"
     >
       {/* ARCHITECTURAL ROOM SHELL: Continuous 4-Wall Horizontal Panning Track */}
       <motion.div
