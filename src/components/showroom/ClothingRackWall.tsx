@@ -161,7 +161,7 @@ export function ClothingRackWall({
         <div
           role="tablist"
           aria-label="Filter clothing rack by garment type"
-          className="inline-flex items-center gap-1 p-1 rounded-full bg-[#0E111A]/85 border border-white/12 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+          className="inline-flex items-center gap-1 p-1 rounded-full bg-[#141824]/94 border border-white/22 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.55)]"
         >
           {filterTabs.map((tab) => {
             const isSelected = filter === tab.id;
@@ -174,14 +174,14 @@ export function ClothingRackWall({
                 onClick={() => onChangeFilter(tab.id)}
                 className={`px-3 sm:px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-200 ease-out cursor-pointer border-none whitespace-nowrap inline-flex items-center gap-1.5 ${
                   isSelected
-                    ? "bg-white text-[#050505] shadow-[0_2px_12px_rgba(255,255,255,0.22)]"
-                    : "bg-transparent text-white/60 hover:text-white hover:bg-white/[0.06]"
+                    ? "bg-white text-[#050505] shadow-[0_2px_12px_rgba(255,255,255,0.28)]"
+                    : "bg-transparent text-white/80 hover:text-white hover:bg-white/[0.08]"
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`text-[10px] font-mono ${
-                    isSelected ? "text-black/55" : "text-white/35"
+                    isSelected ? "text-black/60" : "text-white/55"
                   }`}
                 >
                   {tab.count}
@@ -193,7 +193,7 @@ export function ClothingRackWall({
 
         {/* Live Position Counter */}
         {items.length > 0 && (
-          <div className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-[#0E111A]/70 border border-white/10 text-[10px] font-mono tracking-[0.18em] text-white/55">
+          <div className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-[#141824]/88 border border-white/20 text-[10px] font-mono tracking-[0.18em] text-white/80">
             {String(safeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
           </div>
         )}
@@ -327,7 +327,7 @@ export function ClothingRackWall({
             disabled={safeIndex === 0}
             onClick={() => stepIndex(-1)}
             aria-label="Previous garment on rack"
-            className="flex absolute left-3 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#10131C]/80 hover:bg-white text-white/80 hover:text-[#050505] border border-white/14 backdrop-blur-xl items-center justify-center disabled:opacity-20 disabled:cursor-not-allowed transition-all cursor-pointer"
+            className="flex absolute left-3 sm:left-6 lg:left-8 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#161B28]/92 hover:bg-white text-white/90 hover:text-[#050505] border border-white/24 backdrop-blur-xl items-center justify-center disabled:opacity-25 disabled:cursor-not-allowed transition-all cursor-pointer shadow-lg"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -336,7 +336,7 @@ export function ClothingRackWall({
             disabled={safeIndex === items.length - 1}
             onClick={() => stepIndex(1)}
             aria-label="Next garment on rack"
-            className="flex absolute right-3 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#10131C]/80 hover:bg-white text-white/80 hover:text-[#050505] border border-white/14 backdrop-blur-xl items-center justify-center disabled:opacity-20 disabled:cursor-not-allowed transition-all cursor-pointer"
+            className="flex absolute right-3 sm:right-6 lg:right-8 top-1/2 -translate-y-1/2 z-40 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#161B28]/92 hover:bg-white text-white/90 hover:text-[#050505] border border-white/24 backdrop-blur-xl items-center justify-center disabled:opacity-25 disabled:cursor-not-allowed transition-all cursor-pointer shadow-lg"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -355,23 +355,23 @@ export function ClothingRackWall({
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="pointer-events-auto inline-flex flex-col items-center gap-0.5 bg-transparent border-none cursor-pointer group max-w-full"
           >
-            <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-[#5C9AFF] truncate max-w-[82vw]">
+            <span className="text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-[#7EB0FF] truncate max-w-[82vw]">
               {activeItem.eyebrow} · {activeItem.era}
             </span>
             <span className="font-heading text-lg sm:text-xl font-black uppercase tracking-tight text-white group-hover:text-[#8BB4FF] transition-colors truncate max-w-[86vw] sm:max-w-md mt-0.5">
               {activeItem.title}
             </span>
-            <div className="flex items-center justify-center gap-3 mt-1">
-              <span className="text-xs font-semibold text-white/75 tracking-wider">
+            <div className="inline-flex items-center justify-center gap-2.5 mt-1.5 px-3 py-1 rounded-full bg-[#151A28]/92 border border-white/22 shadow-[0_6px_18px_rgba(0,0,0,0.5)]">
+              <span className="text-xs font-bold text-white/95 tracking-wider">
                 ${activePrice.toFixed(2)} USD
               </span>
-              <span className="w-1 h-1 rounded-full bg-white/25" aria-hidden="true" />
+              <span className="w-1 h-1 rounded-full bg-white/40" aria-hidden="true" />
               <div className="inline-flex items-center gap-1.5" aria-label="Available colorways">
                 {activeColors.map((col) => (
                   <span
                     key={col}
                     title={col}
-                    className="w-2.5 h-2.5 rounded-full border border-white/35 shadow-sm"
+                    className="w-3.5 h-3.5 rounded-full ring-1 ring-white/70 shadow-[0_0_0_1px_rgba(0,0,0,0.65)]"
                     style={{ backgroundColor: COLOR_SWATCH_MAP[col] ?? activeItem.colorHex }}
                   />
                 ))}

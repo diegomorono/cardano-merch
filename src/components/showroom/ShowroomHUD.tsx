@@ -50,7 +50,7 @@ export function ShowroomHUD({
               CARDANO
             </span>
           </div>
-          <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.42em] uppercase text-white/45 group-hover:text-white/75 transition-colors">
+          <span className="text-[9px] sm:text-[10px] font-semibold tracking-[0.42em] uppercase text-white/65 group-hover:text-white/90 transition-colors">
             VIRTUAL STORE
           </span>
         </button>
@@ -69,7 +69,7 @@ export function ShowroomHUD({
               : { scale: 1 }
           }
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-auto relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#10131C]/80 hover:bg-[#171C29]/95 border border-white/14 backdrop-blur-xl flex items-center justify-center text-white shadow-[0_12px_32px_rgba(0,0,0,0.55)] transition-colors cursor-pointer"
+          className="pointer-events-auto relative w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#161B28]/92 hover:bg-[#1E2538]/95 border border-white/22 backdrop-blur-xl flex items-center justify-center text-white shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-colors cursor-pointer"
         >
           <ShoppingBag className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.9} />
           {totalCartItems > 0 && (
@@ -88,7 +88,7 @@ export function ShowroomHUD({
         aria-label="Showroom Wall Navigation"
         className="fixed bottom-4 sm:bottom-7 left-1/2 -translate-x-1/2 z-50 max-w-[94vw]"
       >
-        <div className="flex items-center gap-1 p-1.5 rounded-full bg-[#0E111A]/88 border border-white/14 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)]">
+        <div className="flex items-center gap-1 p-1.5 rounded-full bg-[#141824]/94 border border-white/22 backdrop-blur-2xl shadow-[0_18px_50px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]">
           {SHOWROOM_WALLS.map((wall) => {
             const isActive = activeWall === wall.id;
             return (
@@ -99,8 +99,8 @@ export function ShowroomHUD({
                 aria-current={isActive ? "page" : undefined}
                 className={`relative px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-semibold tracking-wide transition-all duration-200 ease-out cursor-pointer border-none whitespace-nowrap ${
                   isActive
-                    ? "bg-white text-[#050505] shadow-[0_4px_18px_rgba(255,255,255,0.28)]"
-                    : "bg-transparent text-white/65 hover:text-white hover:bg-white/[0.06]"
+                    ? "bg-white text-[#050505] shadow-[0_4px_18px_rgba(255,255,255,0.3)]"
+                    : "bg-transparent text-white/80 hover:text-white hover:bg-white/[0.08]"
                 }`}
               >
                 {wall.label}

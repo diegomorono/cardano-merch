@@ -73,7 +73,7 @@ export function StoreWall({
         <h1 className="font-heading font-black text-2xl sm:text-5xl md:text-6xl tracking-[-0.04em] uppercase text-white drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
           CARDANO MERCH
         </h1>
-        <p className="text-[11px] sm:text-sm text-white/50 mt-1 sm:mt-2.5 tracking-wide line-clamp-2">
+        <p className="text-[11px] sm:text-sm text-white/75 mt-1 sm:mt-2.5 tracking-wide line-clamp-2">
           Peer-reviewed apparel &amp; sovereign hardware. Enter a showroom wing or click any artifact to inspect.
         </p>
       </motion.div>
@@ -93,7 +93,7 @@ export function StoreWall({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative rounded-2xl sm:rounded-3xl bg-[#0F121B]/76 border border-white/10 hover:border-[#0055FF]/55 backdrop-blur-xl p-3 sm:p-5 flex sm:flex-col items-center sm:items-stretch justify-between gap-3 sm:gap-4 shadow-[0_24px_60px_rgba(0,0,0,0.58)] transition-all duration-300"
+            className="group relative rounded-2xl sm:rounded-3xl bg-[#141824]/88 border border-white/20 hover:border-[#0055FF]/65 backdrop-blur-xl p-3 sm:p-5 flex sm:flex-col items-center sm:items-stretch justify-between gap-3 sm:gap-4 shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] transition-all duration-300"
           >
             {/* Overhead Cone Wash */}
             <div
@@ -127,7 +127,7 @@ export function StoreWall({
                 <h2 className="font-heading text-sm sm:text-lg font-bold uppercase tracking-tight text-white">
                   {wing.label}
                 </h2>
-                <p className="text-[11px] sm:text-xs text-white/45 leading-snug line-clamp-1 sm:line-clamp-none">
+                <p className="text-[11px] sm:text-xs text-white/70 leading-snug line-clamp-1 sm:line-clamp-none">
                   {wing.caption}
                 </p>
               </div>
@@ -135,7 +135,7 @@ export function StoreWall({
               <button
                 type="button"
                 onClick={() => onNavigateWall(wing.wall)}
-                className="inline-flex items-center justify-between w-full px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/[0.06] hover:bg-white text-white hover:text-[#050505] border border-white/10 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 cursor-pointer"
+                className="inline-flex items-center justify-between w-full px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full bg-white/[0.1] hover:bg-white text-white hover:text-[#050505] border border-white/22 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 cursor-pointer"
               >
                 <span>Enter Wall</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

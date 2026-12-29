@@ -152,11 +152,11 @@ function StoreShelfRow({
               onClick={() => onInspectProduct(item)}
               className="group flex flex-col items-center text-center bg-transparent border-none p-1 cursor-pointer focus:outline-none"
             >
-              <div className="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#0C0F17]/85 border border-white/10 group-hover:border-[#0055FF]/55 backdrop-blur-md shadow-[0_10px_24px_rgba(0,0,0,0.6)] transition-colors w-full max-w-[190px]">
-                <p className="text-[10px] sm:text-xs font-semibold text-white/90 group-hover:text-[#8BB4FF] transition-colors line-clamp-2 leading-tight">
+              <div className="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-[#141824]/92 border border-white/22 group-hover:border-[#0055FF]/65 backdrop-blur-md shadow-[0_10px_24px_rgba(0,0,0,0.65)] transition-colors w-full max-w-[190px]">
+                <p className="text-[10px] sm:text-xs font-semibold text-white group-hover:text-[#8BB4FF] transition-colors line-clamp-2 leading-tight">
                   {item.title}
                 </p>
-                <p className="text-[10px] sm:text-[11px] font-medium text-white/55 mt-0.5">
+                <p className="text-[10px] sm:text-[11px] font-semibold text-white/80 mt-0.5">
                   ${price.toFixed(2)}
                 </p>
               </div>

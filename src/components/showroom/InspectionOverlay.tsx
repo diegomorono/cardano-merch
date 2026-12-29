@@ -405,7 +405,7 @@ function InspectionDialogContent({
       <div
         onClick={onClose}
         aria-hidden="true"
-        className="pointer-events-auto fixed inset-0 bg-[#07090F]/56 backdrop-blur-[4px] -z-10"
+        className="pointer-events-auto fixed inset-0 bg-[#07090F]/72 backdrop-blur-[8px] -z-10"
       />
 
       {/* TOP-LEFT BACK ARROW BUTTON (Standard mobile & desktop back navigation) */}
@@ -414,7 +414,7 @@ function InspectionDialogContent({
         onClick={onClose}
         aria-label="Back to showroom"
         data-testid="inspection-back-button"
-        className="pointer-events-auto fixed top-4 left-4 sm:top-6 sm:left-8 z-[55] w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#10131C]/85 hover:bg-white text-white hover:text-[#050505] border border-white/16 backdrop-blur-xl flex items-center justify-center shadow-[0_12px_32px_rgba(0,0,0,0.55)] transition-colors cursor-pointer"
+        className="pointer-events-auto fixed top-4 left-4 sm:top-6 sm:left-8 z-[55] w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#161B28]/92 hover:bg-white text-white hover:text-[#050505] border border-white/24 backdrop-blur-xl flex items-center justify-center shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-colors cursor-pointer"
       >
         <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" />
       </button>
@@ -473,8 +473,8 @@ function InspectionDialogContent({
               className="w-full h-full object-contain garment-active-shadow group-hover:scale-[1.02] transition-transform duration-300"
             />
             {activeGallery.length > 1 && (
-              <span className="absolute bottom-1 right-1 sm:bottom-3 sm:right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0E111A]/85 border border-white/15 backdrop-blur-md text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 shadow-lg">
-                <Images className="w-3 h-3 text-[#6CA0FF]" />
+              <span className="absolute bottom-1 right-1 sm:bottom-3 sm:right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#161B28]/92 border border-white/24 backdrop-blur-md text-[10px] font-semibold uppercase tracking-[0.14em] text-white/95 shadow-lg">
+                <Images className="w-3 h-3 text-[#7EB0FF]" />
                 <span>{activeGallery.length} Photos</span>
               </span>
             )}
@@ -500,12 +500,12 @@ function InspectionDialogContent({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 12, scale: 0.98 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-auto relative w-full max-w-md md:w-[365px] lg:w-[390px] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#10131C]/95 border border-white/14 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.08)] text-white shrink-0 touch-none"
+        className="pointer-events-auto relative w-full max-w-md md:w-[365px] lg:w-[390px] md:max-h-[76dvh] flex flex-col overflow-hidden rounded-3xl bg-[#161B28]/96 border border-white/24 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.86),inset_0_1px_0_rgba(255,255,255,0.16)] text-white shrink-0 touch-none"
       >
         <div className="md:flex-1 md:min-h-0 md:overflow-y-auto no-scrollbar px-4 sm:px-6 pt-3.5 sm:pt-5 pb-2.5 sm:pb-3 space-y-2 sm:space-y-3">
           {/* Header Block */}
           <div className="space-y-0.5">
-            <p className="hidden md:block text-[10px] font-bold uppercase tracking-[0.24em] text-[#6CA0FF]">
+            <p className="hidden md:block text-[10px] font-bold uppercase tracking-[0.24em] text-[#7EB0FF]">
               {product.eyebrow} · {product.era}
             </p>
             <div className="flex items-baseline justify-between gap-2">
@@ -516,7 +516,7 @@ function InspectionDialogContent({
                 <span className="font-heading text-lg sm:text-xl md:text-[22px] font-black text-white">
                   ${activeVariant.recommendPrice.toFixed(2)}
                 </span>
-                <span className="text-[9px] uppercase tracking-widest text-white/40">
+                <span className="text-[9px] uppercase tracking-widest text-white/65">
                   USD
                 </span>
               </div>
@@ -524,10 +524,10 @@ function InspectionDialogContent({
           </div>
 
           {/* Desktop-only description & shipping line; on mobile use clean expandable Details accordion */}
-          <p className="hidden md:line-clamp-2 text-xs text-white/55 leading-relaxed">
+          <p className="hidden md:line-clamp-2 text-xs text-white/80 leading-relaxed">
             {product.description}
           </p>
-          <p className="hidden md:block text-[10px] text-emerald-300/85 font-medium tracking-wide">
+          <p className="hidden md:block text-[10px] text-emerald-300 font-medium tracking-wide">
             Free Standard Shipping (US &amp; Europe, 8-15d) · Global Express (3-7d)
           </p>
 
@@ -537,13 +537,13 @@ function InspectionDialogContent({
               type="button"
               onClick={() => setShowMobileDetails((v) => !v)}
               aria-expanded={showMobileDetails}
-              className="w-full flex items-center justify-between gap-2 py-1 px-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] text-white/75 cursor-pointer"
+              className="w-full flex items-center justify-between gap-2 py-1.5 px-3 rounded-xl bg-white/[0.08] border border-white/22 text-[11px] text-white/90 cursor-pointer"
             >
               <span className="inline-flex items-center gap-1.5 truncate">
-                <Info className="w-3 h-3 text-[#6CA0FF] shrink-0" />
+                <Info className="w-3.5 h-3.5 text-[#7EB0FF] shrink-0" />
                 <span className="truncate">{product.fabricSpec}</span>
               </span>
-              <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#6CA0FF] shrink-0">
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[#7EB0FF] shrink-0">
                 <span>{showMobileDetails ? "Hide" : "Details"}</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -562,16 +562,21 @@ function InspectionDialogContent({
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-1.5 p-2.5 rounded-xl bg-black/35 border border-white/8 space-y-1.5 max-h-[120px] overflow-y-auto text-[11px] text-white/65 leading-relaxed">
+                  <div
+                    onTouchStart={(e) => e.stopPropagation()}
+                    onTouchMove={(e) => e.stopPropagation()}
+                    onTouchEnd={(e) => e.stopPropagation()}
+                    className="mt-1.5 p-2.5 rounded-xl bg-[#0B0E16]/92 border border-white/18 space-y-1.5 max-h-[120px] overflow-y-auto overscroll-contain touch-pan-y text-[11px] text-white/85 leading-relaxed"
+                  >
                     <p>{product.description}</p>
                     {product.specs.length > 0 && (
-                      <ul className="space-y-0.5 text-[10px] text-white/50">
+                      <ul className="space-y-0.5 text-[10px] text-white/75">
                         {product.specs.map((spec) => (
                           <li key={spec}>• {spec}</li>
                         ))}
                       </ul>
                     )}
-                    <p className="text-[10px] text-emerald-300/85 font-medium">
+                    <p className="text-[10px] text-emerald-300 font-medium">
                       Free Standard Shipping (US &amp; Europe, 8-15d) · Global Express (3-7d)
                     </p>
                   </div>
@@ -581,14 +586,14 @@ function InspectionDialogContent({
           </div>
 
           {/* Compact Configuration Controls: Fit + Colour + Size */}
-          <div className="pt-2 border-t border-white/10 space-y-2 sm:space-y-2.5">
+          <div className="pt-2 border-t border-white/18 space-y-2 sm:space-y-2.5">
             {/* Fit + Colour row on mobile for maximum vertical efficiency */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               {fitOptions.length > 1 && (
                 <div
                   role="radiogroup"
                   aria-label="Select Men or Women fit"
-                  className="inline-grid grid-cols-2 gap-1 p-0.5 rounded-full bg-white/[0.04] border border-white/12"
+                  className="inline-grid grid-cols-2 gap-1 p-0.5 rounded-full bg-white/[0.08] border border-white/22"
                 >
                   {fitOptions.map((fit) => {
                     const active = selectedFit === fit;
@@ -603,7 +608,7 @@ function InspectionDialogContent({
                         className={`py-1 px-3 rounded-full text-[11px] font-bold uppercase tracking-[0.14em] transition-all duration-200 cursor-pointer border-none ${
                           active
                             ? "bg-white text-[#050505] shadow-sm"
-                            : "bg-transparent text-white/65 hover:text-white"
+                            : "bg-transparent text-white/80 hover:text-white"
                         }`}
                       >
                         {fit}
@@ -614,7 +619,7 @@ function InspectionDialogContent({
               )}
 
               {colorOptions.length > 1 ? (
-                <div className="flex items-center gap-1.5" role="radiogroup" aria-label="Select colorway">
+                <div className="flex items-center gap-2 px-2 py-1 rounded-full bg-white/[0.06] border border-white/16" role="radiogroup" aria-label="Select colorway">
                   {colorOptions.map((col) => {
                     const isSelected = col === selectedColor;
                     return (
@@ -627,8 +632,8 @@ function InspectionDialogContent({
                         onClick={() => setSelectedColor(col)}
                         className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full cursor-pointer transition-all border ${
                           isSelected
-                            ? "ring-2 ring-white ring-offset-2 ring-offset-[#10131C] border-white/80 scale-110"
-                            : "border-white/30 hover:scale-105 opacity-80 hover:opacity-100"
+                            ? "ring-2 ring-white ring-offset-2 ring-offset-[#161B28] border-white scale-110"
+                            : "border-white/60 hover:scale-105 opacity-95 hover:opacity-100"
                         }`}
                         style={{ backgroundColor: COLOR_SWATCH_MAP[col] ?? product.colorHex }}
                       />
@@ -636,10 +641,10 @@ function InspectionDialogContent({
                   })}
                 </div>
               ) : (
-                <div className="flex items-center gap-1.5 text-[11px] text-white/60">
+                <div className="flex items-center gap-1.5 text-[11px] text-white/80">
                   <span
                     aria-hidden="true"
-                    className="w-2.5 h-2.5 rounded-full border border-white/35 shrink-0"
+                    className="w-3 h-3 rounded-full border border-white/60 shrink-0"
                     style={{ backgroundColor: COLOR_SWATCH_MAP[selectedColor] ?? product.colorHex }}
                   />
                   <span className="font-semibold text-white">{selectedColor}</span>
@@ -659,8 +664,8 @@ function InspectionDialogContent({
                     aria-pressed={isSelected}
                     className={`min-w-[38px] sm:min-w-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-all duration-200 cursor-pointer border ${
                       isSelected
-                        ? "bg-white text-[#050505] border-white shadow-[0_6px_18px_rgba(255,255,255,0.22)]"
-                        : "bg-white/[0.04] text-white/75 border-white/14 hover:border-white/35 hover:text-white"
+                        ? "bg-white text-[#050505] border-white shadow-[0_6px_18px_rgba(255,255,255,0.28)]"
+                        : "bg-white/[0.08] text-white/90 border-white/22 hover:border-white/45 hover:text-white"
                     }`}
                   >
                     {variant.size}
@@ -672,15 +677,15 @@ function InspectionDialogContent({
         </div>
 
         {/* PINNED ACTION FOOTER: Quantity + Cardano Blue Add to Bag */}
-        <div className="shrink-0 border-t border-white/10 bg-[#0C0F18]/98 px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center gap-2.5 md:flex-col md:items-stretch md:gap-2.5">
+        <div className="shrink-0 border-t border-white/18 bg-[#111521]/98 px-4 sm:px-6 py-2.5 sm:py-3.5 flex items-center gap-2.5 md:flex-col md:items-stretch md:gap-2.5">
           <div className="flex items-center justify-between md:w-full">
-            <span className="hidden md:inline text-xs font-medium text-white/65">Quantity</span>
-            <div className="inline-flex items-center rounded-full bg-white/[0.06] border border-white/14 p-0.5 shrink-0">
+            <span className="hidden md:inline text-xs font-medium text-white/80">Quantity</span>
+            <div className="inline-flex items-center rounded-full bg-white/[0.09] border border-white/22 p-0.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Decrease quantity"
-                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors cursor-pointer bg-transparent border-none"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:text-white hover:bg-white/12 transition-colors cursor-pointer bg-transparent border-none"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
