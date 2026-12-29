@@ -184,10 +184,10 @@ export function FixtureGridWall({
             className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
           />
 
-          {/* Products Standing Directly ON the Photographed Shelf Surface */}
+          {/* Products Standing Flush ON the Photographed Shelf Surface (Zero Floating) */}
           <div
             className={`absolute inset-x-0 ${
-              isGear ? "bottom-[34%]" : "bottom-[28.5%]"
+              isGear ? "bottom-[33.2%]" : "bottom-[26.8%]"
             } z-20 grid ${gridColsClass} gap-2 sm:gap-8 px-4 sm:px-14 items-end`}
           >
             {items.map((item) => {
@@ -198,7 +198,7 @@ export function FixtureGridWall({
                   key={item.id}
                   type="button"
                   data-testid={`fixture-item-${item.id}`}
-                  whileHover={{ y: -5, scale: 1.03 }}
+                  whileHover={{ y: -4, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 320, damping: 24 }}
                   onClick={() => onInspectProduct(item)}
@@ -211,21 +211,22 @@ export function FixtureGridWall({
                         : "h-[clamp(108px,23dvh,220px)]"
                     }`}
                   >
-                    {/* Realistic Cast & Contact Shadows on the Physical Shelf Surface */}
+                    {/* Soft Rear Cast Shadow on Shelf Surface Behind Base */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-1.5 w-[72%] max-w-[155px] h-3.5 rounded-full bg-black/80 blur-md transition-transform duration-300 group-hover:scale-90 group-hover:opacity-60"
+                      className="pointer-events-none absolute bottom-0 w-[68%] max-w-[145px] h-2.5 rounded-full bg-black/75 blur-[5px] transition-opacity duration-300 group-hover:opacity-55"
                     />
+                    {/* Tight Ambient-Occlusion Contact Shadow Directly Under Base */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -bottom-0.5 w-[54%] max-w-[120px] h-1.5 rounded-full bg-black/95 blur-[2px]"
+                      className="pointer-events-none absolute bottom-0 w-[52%] max-w-[115px] h-1 rounded-full bg-black/95 blur-[1.5px]"
                     />
                     <img
                       src={item.images[0]}
                       alt={item.title}
                       draggable={false}
                       style={{ height: `${Math.round(heightRatio * 1000) / 10}%` }}
-                      className="relative z-10 w-auto max-w-full object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.78)] group-hover:brightness-110 transition-[filter] duration-300"
+                      className="relative z-10 w-auto max-w-full object-contain object-bottom group-hover:brightness-110 transition-[filter] duration-300"
                     />
                   </div>
                 </motion.button>
