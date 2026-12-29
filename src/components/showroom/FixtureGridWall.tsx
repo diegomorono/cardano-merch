@@ -1,12 +1,12 @@
 /**
  * Pseudo-code Logical Map:
- * 1. Define RetailShelfTicket modeled after pure black-on-white retail shelf-edge labels:
- *    - Crisp white adhesive paper sticker with perforated serrated left & right tear edges.
- *    - Pure black typography: product title, volume/unit measure (FL OZ · ML or DESK MAT), bold price ($34^00), and UPC-style barcode.
- *    - Zero SKU text and zero QR code.
- * 2. Mount products directly on the photographed shelf deck (bottom-[28.5%] for Drinkware, bottom-[34%] for Gear).
- * 3. Anchor the top edge of the white sticker rail directly at the exact pixel-measured front lip of each shelf
- *    (top-[74.2%] for drinkware-shelf.jpg, top-[67.5%] for gear-shelf.jpg) so stickers never float or overlap products.
+ * 1. Define stripOuncesFromTitle to remove redundant oz labels from product titles (since FL OZ · ML is printed below).
+ * 2. Define RetailShelfTicket in pure white (#FFFFFF) with pure black (#000000) ink:
+ *    - Perforated paper tear edges on left/right.
+ *    - Bold black product title (without oz), black volume/unit line, bold black price, and crisp black UPC barcode.
+ * 3. Wrap the tickets inside a realistic continuous Clear PVC Shelf-Edge Data Strip (portaprecios):
+ *    - Top & bottom extruded plastic rail lips mounted flush at the shelf front edge (top-[74.2%] / top-[67.5%]).
+ *    - Diagonal & top-edge specular plastic film glare overlay spanning the rail and tickets inside it.
  */
 
 "use client";
@@ -34,6 +34,14 @@ function parseOunces(item: Product): number | null {
   return match ? Number(match[1]) : null;
 }
 
+function stripOuncesFromTitle(title: string): string {
+  return title
+    .replace(/\(\s*\d+\s*oz\s*\)/gi, "")
+    .replace(/\b\d+\s*oz\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function RetailShelfTicket({
   item,
   onClick,
@@ -47,12 +55,13 @@ function RetailShelfTicket({
   const oz = parseOunces(item);
   const ml = oz ? Math.round(oz * 29.5735) : null;
   const measureLabel = oz && ml ? `${oz} FL OZ · ${ml} ML` : "DESK MAT";
+  const cleanTitle = stripOuncesFromTitle(item.title);
 
   return (
     <button
       type="button"
       onClick={onClick}
-      className="group relative w-full max-w-[162px] sm:max-w-[225px] mx-auto bg-white hover:bg-[#FAFAFA] text-[#111111] shadow-[0_3px_8px_rgba(0,0,0,0.6),0_0_0_1px_rgba(0,0,0,0.28)] text-left transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer px-2 py-1 sm:px-3 sm:py-1.5"
+      className="group relative w-full max-w-[162px] sm:max-w-[225px] mx-auto bg-white text-black shadow-[0_1px_4px_rgba(0,0,0,0.45)] text-left transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer px-2 py-1 sm:px-3 sm:py-1.5"
     >
       {/* Left & Right Perforated Tear Edges */}
       <span
@@ -75,16 +84,16 @@ function RetailShelfTicket({
       />
 
       {/* Pure Black-on-White Retail Label Content */}
-      <div className="relative z-10 flex flex-col">
-        <p className="font-sans text-[7.5px] sm:text-[10px] font-black uppercase tracking-tight text-[#111111] line-clamp-1 leading-tight">
-          {item.title}
+      <div className="relative z-10 flex flex-col text-black">
+        <p className="font-sans text-[7.5px] sm:text-[10px] font-black uppercase tracking-tight text-black line-clamp-1 leading-tight">
+          {cleanTitle}
         </p>
-        <p className="font-sans text-[6px] sm:text-[7.5px] font-bold uppercase tracking-wider text-black/75 leading-tight mt-[1px]">
+        <p className="font-sans text-[6px] sm:text-[7.5px] font-bold uppercase tracking-wider text-black leading-tight mt-[1px]">
           {measureLabel}
         </p>
 
-        <div className="flex items-end justify-between gap-1.5 mt-0.5 pt-0.5 border-t border-black/15">
-          <div className="flex items-start leading-none text-[#050505]">
+        <div className="flex items-end justify-between gap-1.5 mt-0.5 pt-0.5 border-t border-black/25">
+          <div className="flex items-start leading-none text-black">
             <span className="text-[8px] sm:text-[10px] font-black mt-[1px] mr-[1px]">$</span>
             <span className="font-sans text-sm sm:text-xl font-black tracking-[-0.04em] leading-[0.88]">
               {whole}
@@ -95,7 +104,7 @@ function RetailShelfTicket({
           </div>
 
           {/* Crisp Black UPC-Style Barcode */}
-          <div aria-hidden="true" className="flex items-stretch gap-[1px] h-2.5 sm:h-3 opacity-90 mb-[1px]">
+          <div aria-hidden="true" className="flex items-stretch gap-[1px] h-2.5 sm:h-3 mb-[1px]">
             <span className="w-[1.5px] bg-black" />
             <span className="w-[1px] bg-black" />
             <span className="w-[2px] bg-black" />
@@ -212,20 +221,34 @@ export function FixtureGridWall({
             ))}
           </div>
 
-          {/* White Supermarket Stickers Anchored Starting Exactly at the Shelf Front Edge Line */}
+          {/* Continuous Clear PVC Shelf-Edge Data Strip (Portaprecios Rail + Plastic Film Sleeve) */}
           <div
             className={`absolute inset-x-0 ${
               isGear ? "top-[67.5%]" : "top-[74.2%]"
-            } z-30 px-2.5 sm:px-14`}
+            } z-30`}
           >
-            <div className={`grid ${gridColsClass} gap-1.5 sm:gap-8 items-start`}>
-              {items.map((item) => (
-                <RetailShelfTicket
-                  key={`${item.id}-sticker`}
-                  item={item}
-                  onClick={() => onInspectProduct(item)}
-                />
-              ))}
+            {/* Full-Width Clear Plastic Rail Housing */}
+            <div className="relative w-full bg-white/[0.08] border-t-2 border-t-white/45 border-b-2 border-b-white/30 shadow-[0_6px_14px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.4)] py-[3px] sm:py-1 px-2.5 sm:px-14">
+              {/* White Paper Tickets Slotted Inside the Plastic Film */}
+              <div className={`relative z-10 grid ${gridColsClass} gap-1.5 sm:gap-8 items-center`}>
+                {items.map((item) => (
+                  <RetailShelfTicket
+                    key={`${item.id}-sticker`}
+                    item={item}
+                    onClick={() => onInspectProduct(item)}
+                  />
+                ))}
+              </div>
+
+              {/* Continuous Clear Plastic Film Glare & Sleeve Reflection Over Everything */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-20"
+                style={{
+                  background:
+                    "linear-gradient(108deg, rgba(255,255,255,0) 12%, rgba(255,255,255,0.22) 24%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0) 64%, rgba(255,255,255,0.16) 76%, rgba(255,255,255,0) 88%), linear-gradient(180deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.02) 32%, rgba(0,0,0,0.08) 100%)",
+                }}
+              />
             </div>
           </div>
         </motion.div>
