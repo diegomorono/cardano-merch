@@ -88,8 +88,17 @@ function InspectionDialogContent({
   const stageImageRef = useRef<HTMLDivElement | null>(null);
   const cardSwipeRef = useRef<HTMLDivElement | null>(null);
   const galleryTrackRef = useRef<HTMLDivElement | null>(null);
+  const galleryZoomImgRef = useRef<HTMLImageElement | null>(null);
   const stageTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean; axis: "h" | "v" | null } | null>(null);
   const galleryTouchRef = useRef<{ x: number; y: number; t: number; swiped: boolean; axis: "h" | "v" | null } | null>(null);
+  const galleryPinchRef = useRef<{
+    startDist: number;
+    startMidX: number;
+    startMidY: number;
+    originX: number;
+    originY: number;
+    active: boolean;
+  } | null>(null);
   const suppressGalleryClickRef = useRef<boolean>(false);
   const confirmTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -267,15 +276,62 @@ function InspectionDialogContent({
     }
   };
 
-  // Swipe inside the in-place photo gallery modal -> horizontal flips photos; swipe down goes back
+  const startGalleryPinch = (t1: React.Touch, t2: React.Touch) => {
+    const startDist = Math.max(1, Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY));
+    const startMidX = (t1.clientX + t2.clientX) / 2;
+    const startMidY = (t1.clientY + t2.clientY) / 2;
+    let originX = 50;
+    let originY = 50;
+    if (galleryZoomImgRef.current) {
+      const rect = galleryZoomImgRef.current.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        originX = Math.max(0, Math.min(100, ((startMidX - rect.left) / rect.width) * 100));
+        originY = Math.max(0, Math.min(100, ((startMidY - rect.top) / rect.height) * 100));
+      }
+      galleryZoomImgRef.current.style.transformOrigin = `${originX}% ${originY}%`;
+    }
+    galleryTouchRef.current = null;
+    if (galleryTrackRef.current) {
+      galleryTrackRef.current.style.transition = "none";
+      galleryTrackRef.current.style.transform = "translate3d(0px, 0, 0)";
+    }
+    galleryPinchRef.current = { startDist, startMidX, startMidY, originX, originY, active: true };
+  };
+
+  // Swipe / Pinch inside the in-place photo gallery modal -> 2-finger pinch zooms (springs back on release); 1-finger horizontal flips photos; swipe down goes back
   const handleGalleryTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     suppressGalleryClickRef.current = false;
-    if (e.touches.length !== 1) return;
+    if (e.touches.length === 2) {
+      startGalleryPinch(e.touches[0], e.touches[1]);
+      return;
+    }
+    if (e.touches.length !== 1 || galleryPinchRef.current?.active) return;
     const t = e.touches[0];
     galleryTouchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), swiped: false, axis: null };
   };
 
   const handleGalleryTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 2) {
+      const t1 = e.touches[0];
+      const t2 = e.touches[1];
+      if (!galleryPinchRef.current) {
+        startGalleryPinch(t1, t2);
+      }
+      const pinch = galleryPinchRef.current;
+      if (pinch && galleryZoomImgRef.current) {
+        const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+        const midX = (t1.clientX + t2.clientX) / 2;
+        const midY = (t1.clientY + t2.clientY) / 2;
+        const scale = Math.max(1, Math.min(3.5, dist / pinch.startDist));
+        const panX = midX - pinch.startMidX;
+        const panY = midY - pinch.startMidY;
+        galleryZoomImgRef.current.style.transition = "none";
+        galleryZoomImgRef.current.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
+      }
+      return;
+    }
+
+    if (galleryPinchRef.current?.active) return;
     if (!galleryTouchRef.current || e.touches.length !== 1) return;
     const t = e.touches[0];
     const dx = t.clientX - galleryTouchRef.current.x;
@@ -307,6 +363,20 @@ function InspectionDialogContent({
   };
 
   const handleGalleryTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (galleryPinchRef.current?.active) {
+      if (e.touches.length < 2) {
+        suppressGalleryClickRef.current = true;
+        if (galleryZoomImgRef.current) {
+          galleryZoomImgRef.current.style.transition = "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)";
+          galleryZoomImgRef.current.style.transform = "translate3d(0px, 0px, 0) scale(1)";
+        }
+        if (e.touches.length === 0) {
+          galleryPinchRef.current = null;
+        }
+      }
+      return;
+    }
+
     const start = galleryTouchRef.current;
     galleryTouchRef.current = null;
     if (galleryTrackRef.current) {
@@ -652,8 +722,13 @@ function InspectionDialogContent({
               )}
             </div>
 
-            {/* Pill-Style Size / Specification Selector */}
-            <div className="flex flex-wrap gap-1.5">
+            {/* Single-Row Horizontal Size / Specification Selector */}
+            <div
+              onTouchStart={(e) => e.stopPropagation()}
+              onTouchMove={(e) => e.stopPropagation()}
+              onTouchEnd={(e) => e.stopPropagation()}
+              className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar overscroll-x-contain touch-pan-x snap-x snap-proximity py-0.5 -mx-1 px-1"
+            >
               {filteredVariants.map((variant) => {
                 const isSelected = variant.sku === activeVariant.sku;
                 return (
@@ -662,7 +737,7 @@ function InspectionDialogContent({
                     type="button"
                     onClick={() => setSelectedSize(variant.size)}
                     aria-pressed={isSelected}
-                    className={`min-w-[38px] sm:min-w-[42px] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider transition-all duration-200 cursor-pointer border ${
+                    className={`shrink-0 snap-start min-w-[44px] h-9 px-3 rounded-full text-xs font-bold tracking-wider transition-all duration-200 cursor-pointer border ${
                       isSelected
                         ? "bg-white text-[#050505] border-white shadow-[0_6px_18px_rgba(255,255,255,0.28)]"
                         : "bg-white/[0.08] text-white/90 border-white/22 hover:border-white/45 hover:text-white"
@@ -769,11 +844,12 @@ function InspectionDialogContent({
               </span>
             </div>
 
-            {/* Center Swipeable Photo Stage + Tucked Counter Pill */}
+            {/* Center Swipeable + Pinch-Zoomable Photo Stage + Tucked Counter Pill */}
             <div
               onTouchStart={handleGalleryTouchStart}
               onTouchMove={handleGalleryTouchMove}
               onTouchEnd={handleGalleryTouchEnd}
+              onTouchCancel={handleGalleryTouchEnd}
               className="relative flex-1 min-h-0 w-full max-w-3xl flex flex-col items-center justify-center my-2 overflow-hidden touch-none gap-2.5"
             >
               {activeGallery.length > 1 && (
@@ -797,10 +873,11 @@ function InspectionDialogContent({
                 }`}
               >
                 <img
+                  ref={galleryZoomImgRef}
                   src={activeGallery[safeGalleryIdx]}
                   alt={`${product.title} — Photo ${safeGalleryIdx + 1}`}
                   draggable={false}
-                  className={`max-h-full max-w-full object-contain rounded-2xl ${
+                  className={`max-h-full max-w-full object-contain rounded-2xl will-change-transform ${
                     safeGalleryIdx > 0 ? "bg-white/95 p-2 shadow-2xl" : "garment-active-shadow"
                   }`}
                 />
