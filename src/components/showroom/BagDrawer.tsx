@@ -176,23 +176,32 @@ export function BagDrawer({ isOpen, onClose, products }: BagDrawerProps) {
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-5 border-t border-white/10 bg-[#090B10]/90 space-y-4">
+            <div className="px-6 py-5 border-t border-white/18 bg-[#101420]/98 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-[0.2em] text-white/50">
+                <span className="text-xs uppercase tracking-[0.2em] text-white/75">
                   Estimated Subtotal
                 </span>
                 <span className="font-heading text-xl font-black text-white">
-                  ${total.toFixed(2)} <span className="text-xs font-normal text-white/40">USD</span>
+                  ${total.toFixed(2)} <span className="text-xs font-normal text-white/65">USD</span>
                 </span>
               </div>
-              <p className="text-[11px] text-white/40">
+              <p className="text-[11px] text-white/65">
                 Global POPCustoms fulfillment &amp; live shipping rates calculated at checkout.
               </p>
               <button
                 type="button"
                 disabled={items.length === 0}
                 onClick={handleCheckout}
-                className="w-full py-3.5 px-6 rounded-full bg-white text-[#050505] font-heading text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:bg-white/90 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer border-none"
+                style={
+                  items.length === 0
+                    ? { backgroundColor: "rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.45)" }
+                    : {
+                        background: "linear-gradient(135deg, #0055FF 0%, #0033AD 100%)",
+                        color: "#FFFFFF",
+                        boxShadow: "0 14px 36px rgba(0, 85, 255, 0.45)",
+                      }
+                }
+                className="w-full py-3.5 px-6 rounded-full font-heading text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:brightness-110 disabled:cursor-not-allowed transition-all cursor-pointer border-none"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-4 h-4" />
