@@ -1,14 +1,11 @@
 /**
  * Pseudo-code Logical Map:
- * 1. Define MiniQrSvg for a crisp deterministic black-on-white QR code on each retail sticker.
- * 2. Define RetailPriceSticker modeled after real Walmart/Target black-on-white shelf labels:
- *    - Pure white adhesive paper sticker with black condensed typography (no colored badges or $/oz sub-labels).
- *    - Top: bold black product title + volume/unit measure (e.g. "14 FL OZ · 414 ML" or "DESK MAT · 1 EA").
- *    - Middle: prominent bold black supermarket price with superscript cents ($34^00).
- *    - Bottom: UPC-style black barcode + SKU on the left, QR code on the right.
- * 3. Define PhotorealStoreShelf rendering the real photographed retail bay (drinkware-shelf.jpg / gear-shelf.jpg):
- *    - Transparent product cutouts seated directly on the photographed shelf surface with contact shadows.
- *    - Pure white supermarket price stickers mounted on the front shelf edge directly below each item.
+ * 1. Define MiniQrSvg for a crisp deterministic black-on-white QR code inside the shelf-edge ticket.
+ * 2. Define RetailShelfTicket modeled after real physical store shelf-edge paper labels (portaprecios):
+ *    - Horizontal low-profile white paper ticket with perforated serrated left & right tear edges.
+ *    - Pure black-on-white retail typography: SKU + volume (FL OZ · ML) or unit, product title, bold price, mini barcode, and QR code.
+ *    - Subtle clear-plastic shelf-rail gloss overlay so the ticket looks physically slotted onto the front lip of the shelf.
+ * 3. Mount products directly on the photographed shelf surface and clip the tickets directly onto the shelf's front edge lip (tope).
  */
 
 "use client";
@@ -66,7 +63,7 @@ function MiniQrSvg({ seed }: { seed: string }) {
     <svg
       viewBox="0 0 7 7"
       aria-hidden="true"
-      className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 bg-white"
+      className="w-4 h-4 sm:w-6 sm:h-6 shrink-0 bg-white"
     >
       {cells.map(([x, y]) => (
         <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="#111111" />
@@ -75,7 +72,7 @@ function MiniQrSvg({ seed }: { seed: string }) {
   );
 }
 
-function RetailPriceSticker({
+function RetailShelfTicket({
   item,
   onClick,
 }: {
@@ -95,32 +92,59 @@ function RetailPriceSticker({
     <button
       type="button"
       onClick={onClick}
-      className="group w-full max-w-[160px] sm:max-w-[205px] mx-auto bg-white hover:bg-[#FAFAFA] text-[#111111] rounded-[2px] border border-black/30 shadow-[0_3px_10px_rgba(0,0,0,0.55)] overflow-hidden text-left transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer px-1.5 py-1 sm:px-2 sm:py-1.5"
+      className="group relative w-full max-w-[165px] sm:max-w-[235px] mx-auto bg-[#FCFCFA] hover:bg-white text-[#111111] shadow-[0_2px_6px_rgba(0,0,0,0.65),0_0_0_1px_rgba(0,0,0,0.35)] text-left transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer px-2 py-1 sm:px-3 sm:py-1.5"
     >
-      {/* Product Name + Volume/Unit (Pure Black on White) */}
-      <p className="font-sans text-[8px] sm:text-[10px] font-black uppercase tracking-tight text-[#111111] line-clamp-1 leading-tight">
-        {item.title}
-      </p>
-      <p className="font-sans text-[6.5px] sm:text-[7.5px] font-bold uppercase tracking-wider text-black/75 leading-tight mt-[1px]">
-        {measureLabel}
-      </p>
+      {/* Left & Right Perforated Tear Edges (like real roll-paper shelf labels) */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 -left-[2px] w-[3px]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 0 50%, transparent 1.2px, #FCFCFA 1.4px)",
+          backgroundSize: "3px 4px",
+        }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 -right-[2px] w-[3px]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 100% 50%, transparent 1.2px, #FCFCFA 1.4px)",
+          backgroundSize: "3px 4px",
+        }}
+      />
 
-      {/* Big Supermarket Price + Barcode & QR */}
-      <div className="flex items-end justify-between gap-1 mt-0.5 pt-0.5 border-t border-black/20">
-        <div className="flex flex-col justify-end min-w-0">
-          <div className="flex items-start leading-none text-[#050505]">
-            <span className="text-[9px] sm:text-[11px] font-black mt-0.5 mr-[1px]">$</span>
-            <span className="font-sans text-base sm:text-[22px] font-black tracking-[-0.04em] leading-[0.88]">
-              {whole}
-            </span>
-            <span className="text-[8px] sm:text-[10px] font-black leading-none mt-0.5 ml-[1px]">
-              {cents}
-            </span>
+      {/* Clear Plastic Shelf-Channel Specular Gloss */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/35 via-transparent to-black/10"
+      />
+
+      {/* Horizontal Ticket Content: Compact & Crisp Black-on-White */}
+      <div className="relative z-10 flex items-center justify-between gap-1.5 sm:gap-2">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-1 text-[6px] sm:text-[7.5px] font-bold uppercase tracking-wider text-black/65 leading-none">
+            <span className="truncate">SKU {shortSku}</span>
+            <span className="shrink-0">{measureLabel}</span>
           </div>
 
-          {/* UPC-Style Barcode + SKU */}
-          <div className="flex items-center gap-1 mt-1">
-            <div aria-hidden="true" className="flex items-stretch gap-[1px] h-2 sm:h-2.5">
+          <p className="font-sans text-[7.5px] sm:text-[10px] font-black uppercase tracking-tight text-[#111111] line-clamp-1 leading-tight mt-0.5">
+            {item.title}
+          </p>
+
+          <div className="flex items-end justify-between gap-1 mt-0.5">
+            <div className="flex items-start leading-none text-[#050505]">
+              <span className="text-[8px] sm:text-[10px] font-black mt-[1px] mr-[1px]">$</span>
+              <span className="font-sans text-sm sm:text-xl font-black tracking-[-0.04em] leading-[0.88]">
+                {whole}
+              </span>
+              <span className="text-[7.5px] sm:text-[9.5px] font-black leading-none mt-[1px] ml-[1px]">
+                {cents}
+              </span>
+            </div>
+
+            {/* Mini UPC Barcode */}
+            <div aria-hidden="true" className="hidden sm:flex items-stretch gap-[1px] h-2.5 opacity-85 mb-[1px]">
               <span className="w-[1.5px] bg-black" />
               <span className="w-[1px] bg-black" />
               <span className="w-[2px] bg-black" />
@@ -131,13 +155,10 @@ function RetailPriceSticker({
               <span className="w-[1px] bg-black" />
               <span className="w-[1.5px] bg-black" />
             </div>
-            <span className="text-[6px] sm:text-[7px] font-mono font-bold text-black/80 leading-none truncate">
-              {shortSku}
-            </span>
           </div>
         </div>
 
-        {/* Bottom-Right QR Code */}
+        {/* Right Side Scannable QR Code */}
         <MiniQrSvg seed={item.popcustomsId ?? item.id} />
       </div>
     </button>
@@ -203,7 +224,7 @@ export function FixtureGridWall({
           {/* Products Standing Directly ON the Photographed Shelf Surface */}
           <div
             className={`absolute inset-x-0 ${
-              isGear ? "bottom-[31%]" : "bottom-[27%]"
+              isGear ? "bottom-[32.5%]" : "bottom-[27.5%]"
             } z-20 grid ${gridColsClass} gap-2 sm:gap-8 px-4 sm:px-14 items-end`}
           >
             {items.map((item) => (
@@ -244,19 +265,24 @@ export function FixtureGridWall({
             ))}
           </div>
 
-          {/* Pure Black-on-White Supermarket Stickers Stuck to the Front Edge of the Shelf */}
+          {/* Shelf-Edge Price Strip Holder + Perforated White Tickets Stuck Directly on the Shelf Lip (Tope) */}
           <div
             className={`absolute inset-x-0 ${
-              isGear ? "bottom-[5%] sm:bottom-[7%]" : "bottom-[4%] sm:bottom-[6%]"
-            } z-30 grid ${gridColsClass} gap-1.5 sm:gap-8 px-2.5 sm:px-14 items-start`}
+              isGear ? "bottom-[23%] sm:bottom-[24%]" : "bottom-[17.5%] sm:bottom-[18.5%]"
+            } z-30 px-2 sm:px-10`}
           >
-            {items.map((item) => (
-              <RetailPriceSticker
-                key={`${item.id}-sticker`}
-                item={item}
-                onClick={() => onInspectProduct(item)}
-              />
-            ))}
+            {/* Subtle Transparent Shelf-Edge Portaprecios Channel Backing */}
+            <div className="relative rounded-[2px] bg-black/25 border-y border-white/25 backdrop-blur-[1px] py-0.5 px-1 sm:px-4">
+              <div className={`grid ${gridColsClass} gap-1.5 sm:gap-8 items-center`}>
+                {items.map((item) => (
+                  <RetailShelfTicket
+                    key={`${item.id}-sticker`}
+                    item={item}
+                    onClick={() => onInspectProduct(item)}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
