@@ -23,7 +23,6 @@ export function StoreWall({
 
   const wings: Array<{
     wall: WallId;
-    indexLabel: string;
     label: string;
     caption: string;
     count: number;
@@ -31,7 +30,6 @@ export function StoreWall({
   }> = [
     {
       wall: "clothing",
-      indexLabel: "01",
       label: "Clothing Rail",
       caption: "Heavyweight Tees & Pullover Hoodies",
       count: clothingList.length,
@@ -39,7 +37,6 @@ export function StoreWall({
     },
     {
       wall: "drinkware",
-      indexLabel: "02",
       label: "Drinkware Shelves",
       caption: "Insulated Steel Mugs & Tumblers",
       count: drinkwareList.length,
@@ -47,7 +44,6 @@ export function StoreWall({
     },
     {
       wall: "gear",
-      indexLabel: "03",
       label: "Gear Shelves",
       caption: "Workstation Pads & Desk Hardware",
       count: gearList.length,
@@ -67,14 +63,11 @@ export function StoreWall({
         transition={{ duration: 0.4 }}
         className="text-center mb-3 sm:mb-9 max-w-2xl"
       >
-        <p className="text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.42em] text-[#6CA0FF] mb-1 sm:mb-2">
-          EPOCH 2026 · ARCHITECTURAL FLAGSHIP
-        </p>
         <h1 className="font-heading font-black text-2xl sm:text-5xl md:text-6xl tracking-[-0.04em] uppercase text-white drop-shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
           CARDANO MERCH
         </h1>
-        <p className="text-[11px] sm:text-sm text-white/75 mt-1 sm:mt-2.5 tracking-wide line-clamp-2">
-          Peer-reviewed apparel &amp; sovereign hardware. Enter a showroom wing or click any artifact to inspect.
+        <p className="text-[11px] sm:text-sm font-semibold text-[#7EB0FF] mt-1 sm:mt-2.5 tracking-wide">
+          Peer-reviewed apparel &amp; sovereign hardware
         </p>
       </motion.div>
 
@@ -122,7 +115,7 @@ export function StoreWall({
             <div className="flex-1 flex flex-col justify-between gap-2 sm:gap-3 text-left">
               <div className="space-y-0.5 sm:space-y-1">
                 <span className="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.26em] text-[#6CA0FF]">
-                  {wing.indexLabel} · {wing.count} Pieces
+                  {wing.count} {wing.count === 1 ? "Piece" : "Pieces"}
                 </span>
                 <h2 className="font-heading text-sm sm:text-lg font-bold uppercase tracking-tight text-white">
                   {wing.label}
