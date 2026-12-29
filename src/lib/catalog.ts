@@ -46,12 +46,14 @@ const drinkwareAndGearCatalog: Product[] = [
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-1-rYJcGaBkrJ.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-3-rYJcGaBkrJ.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-5-rYJcGaBkrJ.jpeg",
+        "/showroom/size-charts/1013998-size-chart.jpg",
       ],
       Black: [
         "/showroom/products/1013998-black.webp",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-2-rYJcGaBkrJ.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-4-rYJcGaBkrJ.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/20261124/1795468865-6-rYJcGaBkrJ.jpeg",
+        "/showroom/size-charts/1013998-size-chart.jpg",
       ],
     },
     category: "drinkware",
@@ -102,6 +104,7 @@ const drinkwareAndGearCatalog: Product[] = [
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ98/20261125/1795539111-1-ipQ7Mdz2Be.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ98/20261125/1795539111-3-ipQ7Mdz2Be.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ98/20261125/1795539111-7-ipQ7Mdz2Be.jpeg",
+        "/showroom/size-charts/1014001-size-chart.jpg",
       ],
     },
     category: "drinkware",
@@ -141,6 +144,7 @@ const drinkwareAndGearCatalog: Product[] = [
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ133/20261125/1795539204-2-ozXjmmhnFA.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ133/20261125/1795539204-4-ozXjmmhnFA.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/JJ133/20261125/1795539204-6-ozXjmmhnFA.jpeg",
+        "/showroom/size-charts/1014201-size-chart.jpg",
       ],
     },
     category: "drinkware",
@@ -184,6 +188,7 @@ const drinkwareAndGearCatalog: Product[] = [
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/V/20261124/1795526557-2-YOFEJdVWzV.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/V/20261124/1795526557-3-YOFEJdVWzV.jpeg",
         "https://pop-samples.oss-accelerate.aliyuncs.com/23551/V/20261124/1795526557-4-YOFEJdVWzV.jpeg",
+        "/showroom/size-charts/1014168-size-chart.jpg",
       ],
     },
     category: "gear",
@@ -210,7 +215,48 @@ const drinkwareAndGearCatalog: Product[] = [
   },
 ];
 
+function appendUniqueImage(list: string[], chartUrl: string): string[] {
+  return list.includes(chartUrl) ? list : [...list, chartUrl];
+}
+
+function withApparelSizeChart(product: Product): Product {
+  const chartUrl =
+    product.garmentType === "hoodie"
+      ? "/showroom/size-charts/hoodie-size-chart.jpg"
+      : "/showroom/size-charts/tee-size-chart.jpg";
+
+  const nextColorImages = product.colorImages
+    ? Object.fromEntries(
+        Object.entries(product.colorImages).map(([col, imgs]) => [
+          col,
+          appendUniqueImage(imgs, chartUrl),
+        ])
+      )
+    : undefined;
+
+  const nextFitColorImages = product.fitColorImages
+    ? Object.fromEntries(
+        Object.entries(product.fitColorImages).map(([fit, byColor]) => [
+          fit,
+          Object.fromEntries(
+            Object.entries(byColor ?? {}).map(([col, imgs]) => [
+              col,
+              appendUniqueImage(imgs ?? [], chartUrl),
+            ])
+          ),
+        ])
+      )
+    : undefined;
+
+  return {
+    ...product,
+    images: appendUniqueImage(product.images, chartUrl),
+    colorImages: nextColorImages,
+    fitColorImages: nextFitColorImages,
+  };
+}
+
 export const productsCatalog: Product[] = [
-  ...popcustomsApparelCatalog,
+  ...popcustomsApparelCatalog.map(withApparelSizeChart),
   ...drinkwareAndGearCatalog,
 ];

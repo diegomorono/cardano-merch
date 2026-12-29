@@ -12,6 +12,7 @@ import {
   Info,
   Minus,
   Plus,
+  Ruler,
 } from "lucide-react";
 import { COLOR_SWATCH_MAP, GarmentFit, Product, ProductVariant } from "./types";
 
@@ -192,6 +193,7 @@ function InspectionDialogContent({
 
   const studioSrc = activeGallery[0] || product.images[0];
   const safeGalleryIdx = Math.min(galleryIdx, Math.max(0, activeGallery.length - 1));
+  const sizeChartIdx = activeGallery.findIndex((src) => src.includes("/size-charts/"));
 
   // Tinder-like horizontal swipe on product stage/card -> switches products; swipe down -> goes back
   const handleStageTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
@@ -723,30 +725,50 @@ function InspectionDialogContent({
             </div>
 
             {/* Single-Row Horizontal Size / Specification Selector */}
-            <div
-              onTouchStart={(e) => e.stopPropagation()}
-              onTouchMove={(e) => e.stopPropagation()}
-              onTouchEnd={(e) => e.stopPropagation()}
-              className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar overscroll-x-contain touch-pan-x snap-x snap-proximity py-0.5 -mx-1 px-1"
-            >
-              {filteredVariants.map((variant) => {
-                const isSelected = variant.sku === activeVariant.sku;
-                return (
+            <div className="space-y-1.5">
+              {sizeChartIdx >= 0 && (
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/60">
+                    Size {isApparel ? "(Check chart — runs small)" : ""}
+                  </span>
                   <button
-                    key={variant.sku}
                     type="button"
-                    onClick={() => setSelectedSize(variant.size)}
-                    aria-pressed={isSelected}
-                    className={`shrink-0 snap-start min-w-[44px] h-9 px-3 rounded-full text-xs font-bold tracking-wider transition-all duration-200 cursor-pointer border ${
-                      isSelected
-                        ? "bg-white text-[#050505] border-white shadow-[0_6px_18px_rgba(255,255,255,0.28)]"
-                        : "bg-white/[0.08] text-white/90 border-white/22 hover:border-white/45 hover:text-white"
-                    }`}
+                    onClick={() => {
+                      setGalleryIdx(sizeChartIdx);
+                      setIsGalleryOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#7EB0FF] hover:text-white transition-colors cursor-pointer bg-transparent border-none p-0"
                   >
-                    {variant.size}
+                    <Ruler className="w-3 h-3" />
+                    <span>Size Guide</span>
                   </button>
-                );
-              })}
+                </div>
+              )}
+              <div
+                onTouchStart={(e) => e.stopPropagation()}
+                onTouchMove={(e) => e.stopPropagation()}
+                onTouchEnd={(e) => e.stopPropagation()}
+                className="flex flex-nowrap items-center gap-1.5 overflow-x-auto no-scrollbar overscroll-x-contain touch-pan-x snap-x snap-proximity py-0.5 -mx-1 px-1"
+              >
+                {filteredVariants.map((variant) => {
+                  const isSelected = variant.sku === activeVariant.sku;
+                  return (
+                    <button
+                      key={variant.sku}
+                      type="button"
+                      onClick={() => setSelectedSize(variant.size)}
+                      aria-pressed={isSelected}
+                      className={`shrink-0 snap-start min-w-[44px] h-9 px-3 rounded-full text-xs font-bold tracking-wider transition-all duration-200 cursor-pointer border ${
+                        isSelected
+                          ? "bg-white text-[#050505] border-white shadow-[0_6px_18px_rgba(255,255,255,0.28)]"
+                          : "bg-white/[0.08] text-white/90 border-white/22 hover:border-white/45 hover:text-white"
+                      }`}
+                    >
+                      {variant.size}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
