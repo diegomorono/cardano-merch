@@ -23,6 +23,13 @@ interface FixtureGridWallProps {
   isInspecting: boolean;
 }
 
+const PHYSICAL_HEIGHT_RATIO: Record<string, number> = {
+  "1013998": 1.0, // 14oz Travel Mug: 15.0 cm tall
+  "1014001": 11.3 / 15.0, // 12oz Coffee Mug: 11.3 cm tall (0.753)
+  "1014201": 11.5 / 15.0, // 12oz Tumbler: 11.5 cm tall (0.767)
+  "1014168": 1.0, // Desk Mat
+};
+
 function formatRetailPrice(price: number): { whole: string; cents: string } {
   const fixed = price.toFixed(2);
   const [whole, cents] = fixed.split(".");
@@ -183,42 +190,47 @@ export function FixtureGridWall({
               isGear ? "bottom-[34%]" : "bottom-[28.5%]"
             } z-20 grid ${gridColsClass} gap-2 sm:gap-8 px-4 sm:px-14 items-end`}
           >
-            {items.map((item) => (
-              <motion.button
-                key={item.id}
-                type="button"
-                data-testid={`fixture-item-${item.id}`}
-                whileHover={{ y: -5, scale: 1.03 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                onClick={() => onInspectProduct(item)}
-                className="group relative flex flex-col items-center bg-transparent border-none p-0 cursor-pointer focus:outline-none"
-              >
-                <div
-                  className={`relative flex items-end justify-center w-full ${
-                    isGear
-                      ? "h-[clamp(112px,23dvh,215px)] max-w-[260px]"
-                      : "h-[clamp(96px,22dvh,205px)]"
-                  }`}
+            {items.map((item) => {
+              const heightRatio =
+                PHYSICAL_HEIGHT_RATIO[item.popcustomsId ?? ""] ?? 1;
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  data-testid={`fixture-item-${item.id}`}
+                  whileHover={{ y: -5, scale: 1.03 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                  onClick={() => onInspectProduct(item)}
+                  className="group relative flex flex-col items-center justify-end bg-transparent border-none p-0 cursor-pointer focus:outline-none"
                 >
-                  {/* Realistic Cast & Contact Shadows on the Physical Shelf Surface */}
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-1.5 w-[72%] max-w-[155px] h-3.5 rounded-full bg-black/80 blur-md transition-transform duration-300 group-hover:scale-90 group-hover:opacity-60"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-0.5 w-[54%] max-w-[120px] h-1.5 rounded-full bg-black/95 blur-[2px]"
-                  />
-                  <img
-                    src={item.images[0]}
-                    alt={item.title}
-                    draggable={false}
-                    className="relative z-10 max-h-full max-w-full object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.78)] group-hover:brightness-110 transition-[filter] duration-300"
-                  />
-                </div>
-              </motion.button>
-            ))}
+                    className={`relative flex items-end justify-center w-full ${
+                      isGear
+                        ? "h-[clamp(112px,23dvh,215px)] max-w-[260px]"
+                        : "h-[clamp(108px,23dvh,220px)]"
+                    }`}
+                  >
+                    {/* Realistic Cast & Contact Shadows on the Physical Shelf Surface */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-1.5 w-[72%] max-w-[155px] h-3.5 rounded-full bg-black/80 blur-md transition-transform duration-300 group-hover:scale-90 group-hover:opacity-60"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-0.5 w-[54%] max-w-[120px] h-1.5 rounded-full bg-black/95 blur-[2px]"
+                    />
+                    <img
+                      src={item.images[0]}
+                      alt={item.title}
+                      draggable={false}
+                      style={{ height: `${Math.round(heightRatio * 1000) / 10}%` }}
+                      className="relative z-10 w-auto max-w-full object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.78)] group-hover:brightness-110 transition-[filter] duration-300"
+                    />
+                  </div>
+                </motion.button>
+              );
+            })}
           </div>
 
           {/* Continuous Clear PVC Shelf-Edge Data Strip (Portaprecios Rail + Plastic Film Sleeve) */}
