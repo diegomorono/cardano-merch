@@ -170,15 +170,9 @@ export function SpatialRoomStage({ initialProductId = null }: SpatialRoomStagePr
   const handleChangeClothingFilter = useCallback(
     (nextFilter: ClothingFilter) => {
       setClothingFilter(nextFilter);
-      const nextCount =
-        nextFilter === "all"
-          ? allClothingItems.length
-          : nextFilter === "hoodie"
-            ? hoodieCount
-            : shirtCount;
-      setActiveRackIndex(Math.min(2, Math.max(0, nextCount - 1)));
+      setActiveRackIndex(0);
     },
-    [allClothingItems.length, hoodieCount, shirtCount]
+    []
   );
 
   const handleInspectProduct = useCallback(

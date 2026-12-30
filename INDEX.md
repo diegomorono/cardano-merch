@@ -19,13 +19,14 @@ This index maps the files, routes, and logical directories of the `cardano-merch
 *   [src/components/showroom/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/src/components/showroom/) — Spatial Virtual Showroom architectural walls, interactive 3D clothing rack, inspection mode, HUD, and fly-to-bag portal.
 *   [src/lib/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/src/lib/) — Helper libraries, APIs, and shared utility modules.
 *   [src/context/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/src/context/) — React context state providers for cart persistence.
-*   [productos/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/productos/) — Excel spreadsheets managing catalog product attributes.
-*   [delivery_data/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/delivery_data/) — Directory containing shipping rates and quotes datasets.
+*   [data/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/data/) — Unified POPCustoms catalog spreadsheets (`popcustoms_catalog/`) and shipping rate quotes (`shipping_quotes/`).
+*   [marketing/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/marketing/) — Structured X/Twitter & video engine (`01_scripts/`, `02_data/`, `03_storyboards/`, `04_flow_prompts/`, `05_rendered_videos/`, `06_ready_to_post/`).
 *   [public/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/public/) — Static brand assets, mockup images, and logos.
 *   [public/showroom/products/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/public/showroom/products/) — Studio-isolated Drinkware & Gear transparent PNG artifacts.
-*   [public/showroom/apparel/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/public/showroom/apparel/) — Hanger-aligned transparent WebP studio garments extracted from POPCustoms `productos/` mockups across all colorways.
-*   [branding/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/) — High-fidelity brand assets, designs, logos, and promotional video assets.
-*   [scripts/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/scripts/) — Developer automation and interceptor scripts.
+*   [public/showroom/apparel/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/public/showroom/apparel/) — Hanger-aligned transparent WebP studio garments extracted from POPCustoms catalog across all colorways.
+*   [branding/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/) — Brand identity (`logo/`) and staged design pipeline (`designs/01_raw/`, `02_staged/`, `03_metadata/`, `04_mockups/`, `05_approved/`).
+*   [scripts/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/scripts/) — Developer automation, mockup compositing, SVG rendering, and debug scripts (`scripts/debug/`).
+*   [tools/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/tools/) — Local CLI binaries (`stripe.exe`).
 *   [supabase/](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/supabase/) — Local Supabase migrations database schema folder.
 
 ---
@@ -81,7 +82,7 @@ This index maps the files, routes, and logical directories of the `cardano-merch
 *   [src/lib/countries-data.json](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/src/lib/countries-data.json) — **Countries Database:** Standard ISO country codes mapped to English names.
 *   [scripts/capture-shipping-api.js](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/scripts/capture-shipping-api.js) — **Developer Shipping API Interceptor:** Scrapes outgoing network requests to discover POPCustoms' private shipping calculator endpoint.
 *   [scripts/upscale_all_staged.js](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/scripts/upscale_all_staged.js) — **Automated Staged Designs Upscaler:** Scans, validates, and upscales staged design PNG/JPEG files using the high-fidelity Lanczos3 filter to match their target upload resolutions exactly, preventing print quality warnings in POPCustoms.
-*   [debug_popcustoms.ts](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/debug_popcustoms.ts) — **Troubleshooting Script:** Root-level script to test credentials and POPCustoms bearer token flows.
+*   [scripts/debug/debug_popcustoms.ts](file:///c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/scripts/debug/debug_popcustoms.ts) — **Troubleshooting Script:** Debug script to test credentials and POPCustoms bearer token flows.
 
 ---
 

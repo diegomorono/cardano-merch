@@ -40,6 +40,28 @@ function findSkuByCodePrefix(popcustomsId: string): string {
   return product.variants[0].sku;
 }
 
+// Ephemeral GC1211 fixture in test-file scope so lazy SKU index in resolver/popcustoms-sync includes 1013998
+if (!productsCatalog.some((p) => p.popcustomsId === "1013998")) {
+  productsCatalog.push({
+    id: "pc-1013998-test-fixture",
+    popcustomsId: "1013998",
+    title: "Test Fixture Mug (14 oz)",
+    description: "Test fixture",
+    color: "Silver",
+    colorHex: "#C0C7D2",
+    category: "drinkware",
+    eyebrow: "Test Fixture",
+    era: "Genesis",
+    fabricSpec: "Stainless Steel",
+    specs: ["14oz Test Fixture"],
+    images: [
+      "/showroom/products/1013998-silver.webp",
+      "https://pop-samples.oss-accelerate.aliyuncs.com/23551/GC1211/fixture.jpeg",
+    ],
+    variants: [{ sku: "W086JG2N-1", size: "Universal", color: "Silver", weight: 400, dropshippingPrice: 16.63, recommendPrice: 34.0 }],
+  });
+}
+
 describe("Shipping Architecture: Resolver, Sync, Fallback & Server Integrity", () => {
   const originalEnv = process.env;
 

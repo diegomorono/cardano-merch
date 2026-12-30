@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "name": "HYDRA_TRIDENT_CREST_HOODIE",
+  "title": "Hydra Isomorphic Crest Heavyweight Hoodie",
+  "prompt": "Direction B Modern Graphic Statement: 100% text-free sculptural 3-headed Hydra isomorphic crest in crisp bone-white (#F5F5F7) and Cardano electric blue (#0033AD) shards on pure black, paired with minimal HYDRA // L2 front left-chest mark.",
+  "description": "Isomorphic state channels—when one head isn't enough for global scale. Floating transparently on 500 GSM obsidian cotton fleece.\n\nSpecs: 500 GSM heavyweight cotton fleece, boxy drop-shoulder fit, double-layered structured hood, reinforced kangaroo pocket, ribbed cuffs & hem. High-density matte DTG print (front left-chest + back below hood drape).\n\nCare: Machine wash cold inside-out, hang dry.",
+  "tags": [
+    "Heavyweight Hoodie",
+    "500 GSM",
+    "Direction B",
+    "Modern Graphic",
+    "Hydra",
+    "Layer 2",
+    "Cardano",
+    "ADA",
+    "Streetwear",
+    "Obsidian",
+    "Transparent DTG",
+    "Back Print"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/02_staged/hydra_trident_crest_hoodie.png",
+    "optimal_garment": "500 GSM Heavyweight Boxy Hoodie (Obsidian Black)",
+    "target_side": "Back",
+    "canvas_size": [
+      3600,
+      4800
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 7,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Back print dropped below double-layered hood drape (7 in); paired with minimal left-chest front PNG."
+  },
+  "creative_brief": {
+    "visualStyle": "Bold Vector Geometry",
+    "loreAnchor": "Hydra Isomorphic State Channels",
+    "storyHook": "Scale horizontally without breaking Layer-1 security.",
+    "socialHeadline": "Scale horizontally. Hydra Crest 500 GSM Hoodie."
+  },
+  "wearability_audit": {
+    "wearability_passed": true
+  },
+  "social_distribution": {
+    "x_post": "Scale horizontally without breaking Layer-1 security. Hydra Crest 500 GSM Hoodie."
+  }
+}

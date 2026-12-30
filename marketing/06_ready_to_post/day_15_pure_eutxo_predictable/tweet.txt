@@ -1,0 +1,3 @@
+Nothing beats knowing whether a transaction will succeed before it ever hits the mempool.
+
+Deterministic eUTXO is underrated.

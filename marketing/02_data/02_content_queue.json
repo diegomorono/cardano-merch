@@ -1,0 +1,42 @@
+[
+  {
+    "id": "x_post_001",
+    "status": "ready_for_review",
+    "register": "Builder Lore / Contrarian",
+    "lore_anchor": "Ghostchain 100% Uptime vs VC Chains",
+    "productId": "ouroboros-epoch-command-mat",
+    "tweet_text": "VC chains halt for 6 hours and call it an upgrade.\n\nCardano hasn't dropped a single epoch since 2017.\n\nBuilt for builders who actually run nodes.\n\nhttps://cardano-merch.vercel.app",
+    "media_asset": "cardano-merch/branding/designs/02_staged/ouroboros_epoch_command_mat.png",
+    "media_type": "image"
+  },
+  {
+    "id": "x_post_002",
+    "status": "ready_for_review",
+    "register": "Liquid Staking / Tribe",
+    "lore_anchor": "Shelley Era Zero Lockups",
+    "productId": "shelley-staking-forge-mug",
+    "tweet_text": "Imagine locking your coins for 28 days just to earn staking yield and praying you don't get slashed.\n\nLiquid since Shelley. Morning coffee for SPOs.\n\nhttps://cardano-merch.vercel.app",
+    "media_asset": "cardano-merch/branding/designs/02_staged/shelley_staking_forge_mug.png",
+    "media_type": "image"
+  },
+  {
+    "id": "x_post_003",
+    "status": "ready_for_review",
+    "register": "Privacy / ZKP",
+    "lore_anchor": "Midnight Sidechain",
+    "productId": "midnight-zkp-crescent-case",
+    "tweet_text": "Public blockchains shouldn't mean leaking your entire wallet history to every coffee shop.\n\nRational privacy on Midnight.\n\nhttps://cardano-merch.vercel.app",
+    "media_asset": "cardano-merch/branding/designs/02_staged/midnight_zkp_crescent_case.png",
+    "media_type": "image"
+  },
+  {
+    "id": "x_post_004",
+    "status": "ready_for_review",
+    "register": "Contrast / Everyday Peace",
+    "lore_anchor": "Wyoming Low Time-Preference & Sovereign Calm",
+    "productId": "wyoming-ranch-horse-tee",
+    "tweet_text": "Half the room is refreshing a 1-minute candle.\n\nThe other half just wants to drink their coffee in peace.",
+    "media_asset": "cardano-merch/marketing/05_rendered_videos/flow_pilot_01_cafe.mp4",
+    "media_type": "video"
+  }
+]

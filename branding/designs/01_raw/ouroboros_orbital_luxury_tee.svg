@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 4800" width="3600" height="4800">
+  <!-- Transparent background: floats directly on Obsidian/Black 250 GSM Tee -->
+  <!-- Asymmetric Orbital Tension: upper-middle third focus per tees.md -->
+
+  <!-- Vertical architectural spine (off-center left for asymmetric tension) -->
+  <line x1="920" y1="360" x2="920" y2="3950" stroke="#3F3F46" stroke-width="10"/>
+  <line x1="920" y1="360" x2="1240" y2="360" stroke="#F4F4F6" stroke-width="14"/>
+  <line x1="920" y1="3950" x2="2960" y2="3950" stroke="#3F3F46" stroke-width="10"/>
+
+  <!-- Micro coordinate markers -->
+  <text x="970" y="340" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" letter-spacing="14" fill="#A1A1AA">00 // OUROBOROS</text>
+  <text x="2960" y="340" text-anchor="end" font-family="Consolas, monospace" font-size="64" font-weight="700" letter-spacing="8" fill="#00F0FF">d = 0.0</text>
+
+  <!-- Primary Vanguard Sculptural Orbital Rings (broken asymmetric arcs) -->
+  <circle cx="1920" cy="1820" r="980" fill="none" stroke="#27272A" stroke-width="14"/>
+  <path d="M 1920 660 A 1160 1160 0 1 1 820 2180" fill="none" stroke="#F4F4F6" stroke-width="26" stroke-linecap="butt"/>
+  <path d="M 2760 1200 A 1040 1040 0 0 1 1920 2860" fill="none" stroke="#0033AD" stroke-width="44" stroke-linecap="butt"/>
+  <path d="M 1180 1240 A 920 920 0 0 1 2580 1180" fill="none" stroke="#00F0FF" stroke-width="18" stroke-linecap="butt"/>
+
+  <!-- Inner Precision eUTXO Node Constellation (Cardano geometric heart, clean & modern) -->
+  <circle cx="1920" cy="1820" r="320" fill="none" stroke="#F4F4F6" stroke-width="20"/>
+  <circle cx="1920" cy="1820" r="110" fill="#0033AD"/>
+  <circle cx="1920" cy="1820" r="42" fill="#00F0FF"/>
+
+  <!-- 6 outer precision orbital nodes -->
+  <circle cx="1920" cy="1340" r="44" fill="#F4F4F6"/>
+  <circle cx="2335" cy="1580" r="44" fill="#0033AD"/>
+  <circle cx="2335" cy="2060" r="44" fill="#F4F4F6"/>
+  <circle cx="1920" cy="2300" r="44" fill="#00F0FF"/>
+  <circle cx="1505" cy="2060" r="44" fill="#F4F4F6"/>
+  <circle cx="1505" cy="1580" r="44" fill="#0033AD"/>
+
+  <!-- Diagonal surgical vector cut -->
+  <line x1="1260" y1="2480" x2="2620" y2="1120" stroke="#F4F4F6" stroke-width="12"/>
+  <circle cx="2620" cy="1120" r="28" fill="#00F0FF"/>
+
+  <!-- Sleek Minimalist Typography Lockup (Bottom Right Balance) -->
+  <text x="2960" y="3460" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="800" letter-spacing="18" fill="#F4F4F6">PERMISSIONLESS</text>
+  <text x="2960" y="3660" text-anchor="end" font-family="Consolas, monospace" font-size="72" font-weight="700" letter-spacing="12" fill="#A1A1AA">EPOCH 432K · SELF-CUSTODY</text>
+  <rect x="2560" y="3760" width="400" height="18" fill="#0033AD"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 4800" width="3600" height="4800">
+      <path d="M 1050 1850 A 750 750 0 1 1 2550 1850" fill="none" stroke="#F4F4F6" stroke-width="32"/>
+      <path d="M 2550 2050 A 750 750 0 1 1 1050 2050" fill="none" stroke="#0033AD" stroke-width="44"/>
+      <rect x="1720" y="1280" width="160" height="1340" fill="#00F0FF"/>
+      <text x="1800" y="3180" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="152" font-weight="800" letter-spacing="18" fill="#F4F4F6">LIQUID STAKING</text>
+      <text x="1800" y="3380" text-anchor="middle" font-family="Consolas, monospace" font-size="72" font-weight="700" letter-spacing="12" fill="#A1A1AA">SHELLEY ERA · NO SLASHING</text>
+    </svg>

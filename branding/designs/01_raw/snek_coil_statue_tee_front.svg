@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <circle cx="240" cy="600" r="68" fill="none" stroke="#0033AD" stroke-width="24"/>
+  <circle cx="350" cy="600" r="68" fill="none" stroke="#F4F4F6" stroke-width="20"/>
+  <text x="470" y="624" font-family="Consolas, monospace" font-size="74" font-weight="700" fill="#F4F4F6">SNEK</text>
+</svg>

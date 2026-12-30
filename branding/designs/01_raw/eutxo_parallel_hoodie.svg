@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 4800" width="3600" height="4800">
+      <!-- Dropped below hood drape -->
+      <line x1="680" y1="1260" x2="2920" y2="1260" stroke="#3F3F46" stroke-width="10"/>
+      <line x1="680" y1="1680" x2="1520" y2="1680" stroke="#F4F4F6" stroke-width="24"/>
+      <line x1="1520" y1="1680" x2="1940" y2="1420" stroke="#00F0FF" stroke-width="24"/>
+      <line x1="1940" y1="1420" x2="2920" y2="1420" stroke="#00F0FF" stroke-width="24"/>
+      <line x1="1520" y1="1680" x2="1940" y2="1940" stroke="#0033AD" stroke-width="28"/>
+      <line x1="1940" y1="1940" x2="2920" y2="1940" stroke="#0033AD" stroke-width="28"/>
+      <line x1="680" y1="2260" x2="2920" y2="2260" stroke="#F4F4F6" stroke-width="18"/>
+      <circle cx="1520" cy="1680" r="54" fill="#F4F4F6"/>
+      <circle cx="1940" cy="1420" r="46" fill="#00F0FF"/>
+      <circle cx="1940" cy="1940" r="46" fill="#0033AD"/>
+      <circle cx="2420" cy="2260" r="46" fill="#F4F4F6"/>
+      <text x="680" y="2940" font-family="Arial, Helvetica, sans-serif" font-size="164" font-weight="800" letter-spacing="16" fill="#F4F4F6">DETERMINISTIC</text>
+      <text x="680" y="3140" font-family="Consolas, monospace" font-size="74" font-weight="700" letter-spacing="12" fill="#A1A1AA">PARALLEL eUTXO EXECUTION</text>
+    </svg>

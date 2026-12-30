@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "name": "OUROBOROS_ORBITAL_LUXURY_TEE",
+  "title": "Ouroboros Permissionless Orbital Heavyweight Tee",
+  "prompt": "Programmatic SVG Architectural Tech / Quiet Luxury back print floating transparently on obsidian 250 GSM heavyweight cotton: asymmetric broken Ouroboros orbital arcs in titanium white (#F4F4F6), Cardano cobalt (#0033AD), and electric cyan (#00F0FF) with precision eUTXO center node and sleek 'PERMISSIONLESS / EPOCH 432K · SELF-CUSTODY' typography.",
+  "description": "Sleek architectural streetwear built on transparent binary-alpha DTG physics—no rectangular poster box, just precision Ouroboros geometry and Cardano's core permissionless ethos.\n\nSpecs: 250 GSM 100% combed ringspun cotton, boxy drop-shoulder fit, structured ribbed crew collar. High-density matte DTG print (front left-chest + back).\n\nCare: Machine wash cold inside-out, hang dry.",
+  "tags": [
+    "Heavyweight Tee",
+    "250 GSM",
+    "Quiet Luxury",
+    "Architectural Tech",
+    "Transparent DTG",
+    "Ouroboros",
+    "Permissionless",
+    "Self Custody",
+    "Cardano",
+    "ADA",
+    "Streetwear",
+    "Back Print"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/not_approved/ouroboros_orbital_luxury_tee.png",
+    "optimal_garment": "250 GSM Heavyweight Boxy Tee (Obsidian Black)",
+    "target_side": "Back",
+    "canvas_size": [
+      3600,
+      4800
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 4,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Asymmetric off-axis orbital focal point in upper-middle third on 100% transparent background."
+  },
+  "creative_brief": {
+    "visualStyle": "Bold Vector Geometry",
+    "loreAnchor": "Permissionless Freedom & Ouroboros Consensus (d = 0.0)",
+    "storyHook": "Quiet architectural conviction: zero lockups, zero permission, 100% self-custody.",
+    "socialHeadline": "Permissionless. Epoch 432K. Built on Cardano."
+  },
+  "wearability_audit": {
+    "wearability_passed": true
+  },
+  "social_distribution": {
+    "x_post": "Zero permission. Zero lockups. Quiet architectural conviction.\n\nOuroboros Orbital Heavyweight Tee."
+  }
+}

@@ -8,6 +8,7 @@
  */
 
 import { NextResponse } from "next/server";
+import Stripe from "stripe";
 import { productsCatalog } from "@/lib/catalog";
 import { submitOrderToPopCustoms, CartItem, ShippingData } from "@/lib/popcustoms";
 import { resolveShippingQuote } from "@/lib/shipping";
@@ -16,6 +17,7 @@ interface OrdersRequestBody {
   cart?: CartItem[];
   shipping?: ShippingData;
   shippingMethod?: "Standard" | "Express";
+  paymentIntentId?: string;
 }
 
 export async function POST(req: Request) {
@@ -37,6 +39,28 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { message: "VALIDATION ERROR: Cart is empty." },
         { status: 400 }
+      );
+    }
+
+    // Fail-closed payment verification: require a succeeded Stripe PaymentIntent
+    if (!process.env.STRIPE_SECRET_KEY) {
+      return NextResponse.json(
+        { message: "STRIPE CONFIGURATION ERROR: Secret key is missing." },
+        { status: 500 }
+      );
+    }
+    if (!body.paymentIntentId || !body.paymentIntentId.startsWith("pi_")) {
+      return NextResponse.json(
+        { message: "UNAUTHORIZED: Verified Stripe paymentIntentId is required." },
+        { status: 402 }
+      );
+    }
+    const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+    const intent = await stripe.paymentIntents.retrieve(body.paymentIntentId);
+    if (intent.status !== "succeeded") {
+      return NextResponse.json(
+        { message: `PAYMENT REQUIRED: PaymentIntent status is '${intent.status}'.` },
+        { status: 402 }
       );
     }
 

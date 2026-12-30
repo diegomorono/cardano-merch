@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "name": "EPOCH_432K_CYCLE_TEE",
+  "title": "Epoch 432K 5-Day Cycle Heavyweight Tee",
+  "prompt": "Programmatic SVG Direction A (Architectural Tech / Quiet Luxury) for 250 GSM Heavyweight Boxy Tee (Obsidian Black) featuring 5-Day Epoch Rhythms (432,000 Slots).",
+  "description": "Time measured in 432,000-slot epochs. Rewards every 5 days without lockups. Rendered on 100% transparent binary-alpha PNG for obsidian heavyweight cotton.\n\nSpecs: 250 GSM 100% combed ringspun cotton, boxy drop-shoulder fit, structured ribbed crew collar. High-density matte DTG print (front left-chest + back).\n\nCare: Machine wash cold inside-out, hang dry.",
+  "tags": [
+    "Cardano",
+    "ADA",
+    "Quiet Luxury",
+    "Architectural Tech",
+    "Streetwear",
+    "Heavyweight",
+    "Direction A",
+    "Transparent DTG",
+    "Self Custody",
+    "Obsidian",
+    "Minimalist",
+    "Back Print"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/02_staged/epoch_432k_cycle_tee.png",
+    "optimal_garment": "250 GSM Heavyweight Boxy Tee (Obsidian Black)",
+    "target_side": "Back",
+    "canvas_size": [
+      3600,
+      4800
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 4,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Back print anchored in upper-middle third (4 in drop); paired with minimal left-chest front PNG."
+  },
+  "creative_brief": {
+    "visualStyle": "Bold Vector Geometry",
+    "loreAnchor": "5-Day Epoch Rhythms (432,000 Slots)",
+    "storyHook": "Time measured in 432,000-slot epochs. Rewards every 5 days without lockups.",
+    "socialHeadline": "Time measured in 432,000-slot epochs. Rewards every 5 days without lockups."
+  },
+  "wearability_audit": {
+    "wearability_passed": true
+  },
+  "social_distribution": {
+    "x_post": "Time measured in 432,000-slot epochs. Rewards every 5 days without lockups.\n\nEpoch 432K 5-Day Cycle Heavyweight Tee."
+  }
+}

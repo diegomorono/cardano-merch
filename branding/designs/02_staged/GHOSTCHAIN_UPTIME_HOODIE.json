@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "name": "GHOSTCHAIN_UPTIME_HOODIE",
+  "title": "100% Uptime Since 2017 Heavyweight Hoodie",
+  "prompt": "Programmatic SVG Direction A (Architectural Tech / Quiet Luxury) for 500 GSM Heavyweight Boxy Hoodie (Obsidian Black) featuring Unbroken Uptime Since Genesis (2017).",
+  "description": "Quietly producing blocks every 20 seconds since 2017. Rendered on 100% transparent binary-alpha PNG for obsidian heavyweight cotton.\n\nSpecs: 500 GSM heavyweight cotton fleece, boxy drop-shoulder fit, double-layered structured hood, reinforced kangaroo pocket, ribbed cuffs & hem. High-density matte DTG print (front left-chest + back below hood drape).\n\nCare: Machine wash cold inside-out, hang dry.",
+  "tags": [
+    "Cardano",
+    "ADA",
+    "Quiet Luxury",
+    "Architectural Tech",
+    "Streetwear",
+    "Heavyweight",
+    "Direction A",
+    "Transparent DTG",
+    "Self Custody",
+    "Obsidian",
+    "Minimalist",
+    "Back Print"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/02_staged/ghostchain_uptime_hoodie.png",
+    "optimal_garment": "500 GSM Heavyweight Boxy Hoodie (Obsidian Black)",
+    "target_side": "Back",
+    "canvas_size": [
+      3600,
+      4800
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 7,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Back print dropped below double-layered hood drape (7 in); paired with minimal left-chest front PNG."
+  },
+  "creative_brief": {
+    "visualStyle": "Bold Vector Geometry",
+    "loreAnchor": "Unbroken Uptime Since Genesis (2017)",
+    "storyHook": "Quietly producing blocks every 20 seconds since 2017.",
+    "socialHeadline": "Quietly producing blocks every 20 seconds since 2017."
+  },
+  "wearability_audit": {
+    "wearability_passed": true
+  },
+  "social_distribution": {
+    "x_post": "Quietly producing blocks every 20 seconds since 2017.\n\n100% Uptime Since 2017 Heavyweight Hoodie."
+  }
+}

@@ -4,7 +4,7 @@ const path = require('path');
 const sharp = require('sharp');
 
 const workspaceRoot = 'C:\\Users\\User\\.gemini\\antigravity-ide\\scratch';
-const notApprovedDir = path.join(workspaceRoot, 'cardano-merch', 'branding', 'designs', 'not_approved');
+const notApprovedDir = path.join(workspaceRoot, 'cardano-merch', 'branding', 'designs', '02_staged');
 
 function getPngDimensions(filePath) {
   const buffer = Buffer.alloc(8);
@@ -75,12 +75,24 @@ function getImageDimensions(filePath) {
 
 async function upscaleImage(inputPath, targetWidth, targetHeight) {
   const tempPath = inputPath + '.tmp.png';
-  await sharp(inputPath)
-    .resize(targetWidth, targetHeight, {
-      kernel: 'lanczos3',
-      fit: 'fill'
-    })
-    .toFile(tempPath);
+  const meta = await sharp(inputPath).metadata();
+  const resized = sharp(inputPath).resize(targetWidth, targetHeight, {
+    kernel: 'lanczos3',
+    fit: 'contain',
+    background: { r: 0, g: 0, b: 0, alpha: 0 }
+  });
+
+  if (meta.hasAlpha) {
+    const { data, info } = await resized.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (let i = 3; i < data.length; i += 4) {
+      data[i] = data[i] >= 128 ? 255 : 0;
+    }
+    await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } })
+      .png()
+      .toFile(tempPath);
+  } else {
+    await resized.toFile(tempPath);
+  }
   
   if (fs.existsSync(inputPath)) {
     fs.unlinkSync(inputPath);

@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "name": "MIDNIGHT_ECLIPSE_OWL_HOODIE",
+  "title": "Midnight Eclipse Owl Heavyweight Hoodie",
+  "prompt": "Direction B Modern Graphic Statement: 100% text-free architectural nocturnal owl inside a crescent eclipse ring in bone-white (#F5F5F7), silver-slate (#8A99AD), and deep indigo (#3B5BDB) on pure black, paired with minimal MIDNIGHT // ZKP front left-chest mark.",
+  "description": "Rational privacy without hiding in the dark—inspired by Midnight zero-knowledge proofs. Floating transparently on 500 GSM obsidian cotton fleece.\n\nSpecs: 500 GSM heavyweight cotton fleece, boxy drop-shoulder fit, double-layered structured hood, reinforced kangaroo pocket, ribbed cuffs & hem. High-density matte DTG print (front left-chest + back below hood drape).\n\nCare: Machine wash cold inside-out, hang dry.",
+  "tags": [
+    "Heavyweight Hoodie",
+    "500 GSM",
+    "Direction B",
+    "Modern Graphic",
+    "Midnight",
+    "ZKP",
+    "Privacy",
+    "Cardano",
+    "ADA",
+    "Streetwear",
+    "Transparent DTG",
+    "Back Print"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/02_staged/midnight_eclipse_owl_hoodie.png",
+    "optimal_garment": "500 GSM Heavyweight Boxy Hoodie (Obsidian Black)",
+    "target_side": "Back",
+    "canvas_size": [
+      3600,
+      4800
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 7,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Back print dropped below double-layered hood drape (7 in); paired with minimal left-chest front PNG."
+  },
+  "creative_brief": {
+    "visualStyle": "Bold Vector Geometry",
+    "loreAnchor": "Midnight Rational Privacy & ZKP",
+    "storyHook": "Verify everything. Reveal nothing.",
+    "socialHeadline": "Verify everything. Reveal nothing."
+  },
+  "wearability_audit": {
+    "wearability_passed": true
+  },
+  "social_distribution": {
+    "x_post": "Verify everything. Reveal nothing. Midnight Eclipse Owl 500 GSM Heavyweight Hoodie."
+  }
+}

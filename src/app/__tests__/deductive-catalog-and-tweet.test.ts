@@ -48,7 +48,7 @@ describe("Deductive Catalog Schema & X Distribution API", () => {
     expect(sampleBrief.emotionalAxis).toBe("contrarian-edge");
     expect(sampleBrief.visualStyle).toBe("Bold Vector Geometry");
     expect(sampleBrief.loreAnchor).toBe("Shelley Zero-Slashing Liquid Staking");
-    expect(productsCatalog.length).toBeGreaterThanOrEqual(30);
+    expect(productsCatalog.length).toBeGreaterThanOrEqual(18);
     expect(productsCatalog[0].variants.length).toBeGreaterThan(0);
 
     const retro: ProductCreativeBrief = {
@@ -69,7 +69,7 @@ describe("Deductive Catalog Schema & X Distribution API", () => {
       emotionalAxis: "bold-statement",
     };
     expect(boldAxis.emotionalAxis).toBe("bold-statement");
-    expect(productsCatalog.length).toBeGreaterThanOrEqual(30);
+    expect(productsCatalog.length).toBeGreaterThanOrEqual(18);
     expect(productsCatalog[0].variants.length).toBeGreaterThan(0);
   });
 
@@ -79,26 +79,26 @@ describe("Deductive Catalog Schema & X Distribution API", () => {
     const fullJson = (await fullRes.json()) as typeof productsCatalog;
     expect(fullJson.length).toBe(productsCatalog.length);
 
-    const drinkwareRes = await getProducts(
-      new Request("http://localhost:3000/api/products?category=drinkware")
+    const clothingRes = await getProducts(
+      new Request("http://localhost:3000/api/products?category=clothing")
     );
-    const drinkwareJson = (await drinkwareRes.json()) as typeof productsCatalog;
-    expect(drinkwareJson.length).toBeGreaterThan(0);
-    expect(drinkwareJson.every((p) => p.category === "drinkware")).toBe(true);
+    const clothingJson = (await clothingRes.json()) as typeof productsCatalog;
+    expect(clothingJson.length).toBeGreaterThan(0);
+    expect(clothingJson.every((p) => p.category === "clothing")).toBe(true);
 
     const byIdRes = await getProducts(
-      new Request("http://localhost:3000/api/products?id=pc-1013998-ghostchain-mug")
+      new Request("http://localhost:3000/api/products?id=pc-967738-wyoming-bison-stencil")
     );
     const byIdJson = (await byIdRes.json()) as typeof productsCatalog;
     expect(byIdJson).toHaveLength(1);
-    expect(byIdJson[0].id).toBe("pc-1013998-ghostchain-mug");
+    expect(byIdJson[0].id).toBe("pc-967738-wyoming-bison-stencil");
   });
 
   test("3. POST /api/post-tweet fails closed when secret is missing or mismatched", async () => {
     const unconfiguredRes = await postTweet(
       new Request("http://localhost:3000/api/post-tweet", {
         method: "POST",
-        body: JSON.stringify({ productId: "pc-1013998-ghostchain-mug", dryRun: true }),
+        body: JSON.stringify({ productId: "pc-967738-wyoming-bison-stencil", dryRun: true }),
       })
     );
     expect(unconfiguredRes.status).toBe(503);
@@ -108,7 +108,7 @@ describe("Deductive Catalog Schema & X Distribution API", () => {
       new Request("http://localhost:3000/api/post-tweet", {
         method: "POST",
         headers: { Authorization: "Bearer wrong-secret" },
-        body: JSON.stringify({ productId: "pc-1013998-ghostchain-mug", dryRun: true }),
+        body: JSON.stringify({ productId: "pc-967738-wyoming-bison-stencil", dryRun: true }),
       })
     );
     expect(unauthorizedRes.status).toBe(401);
@@ -163,8 +163,8 @@ describe("Deductive Catalog Schema & X Distribution API", () => {
         method: "POST",
         headers: { Authorization: "Bearer test-secret-123" },
         body: JSON.stringify({
-          productId: "pc-1013998-ghostchain-mug",
-          customText: "14oz insulated steel mug built for 100% genesis uptime.",
+          productId: "pc-967738-wyoming-bison-stencil",
+          customText: "Wyoming Bison heavyweight tee built for 100% genesis uptime.",
           dryRun: true,
         }),
       })
@@ -179,8 +179,8 @@ describe("Deductive Catalog Schema & X Distribution API", () => {
     };
     expect(data.ok).toBe(true);
     expect(data.dryRun).toBe(true);
-    expect(data.productId).toBe("pc-1013998-ghostchain-mug");
-    expect(data.text).toContain("https://cardano-merch.vercel.app/productos/pc-1013998-ghostchain-mug");
+    expect(data.productId).toBe("pc-967738-wyoming-bison-stencil");
+    expect(data.text).toContain("https://cardano-merch.vercel.app/productos/pc-967738-wyoming-bison-stencil");
     expect(data.weightedLength).toBeLessThanOrEqual(280);
   });
 });

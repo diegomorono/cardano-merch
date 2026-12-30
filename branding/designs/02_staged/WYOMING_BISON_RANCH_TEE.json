@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "name": "WYOMING_BISON_RANCH_TEE",
+  "title": "Wyoming Sovereign Bison Heavyweight Tee",
+  "prompt": "Direction B Modern Graphic Statement: 100% text-free woodcut/neo-heritage etching of a standing American Bison in warm antique gold (#D4AF37) and bone-cream (#F4F1EA) on pure black, paired with minimal WYO // ADA front left-chest mark.",
+  "description": "Unstoppable Wyoming frontier grit meets sovereign digital self-custody. Floating transparently on 250 GSM obsidian cotton.\n\nSpecs: 250 GSM 100% combed ringspun cotton, boxy drop-shoulder fit, structured ribbed crew collar. High-density matte DTG print (front left-chest + back).\n\nCare: Machine wash cold inside-out, hang dry.",
+  "tags": [
+    "Heavyweight Tee",
+    "250 GSM",
+    "Direction B",
+    "Modern Graphic",
+    "Wyoming",
+    "Bison",
+    "Woodcut",
+    "Gold",
+    "Cardano",
+    "ADA",
+    "Streetwear",
+    "Back Print"
+  ],
+  "layout": {
+    "background_color": [
+      0,
+      0,
+      0
+    ],
+    "exclude_from_foreground": true,
+    "aggressiveness": 4
+  },
+  "placement": {
+    "target_asset_path": "c:/Users/User/.gemini/antigravity-ide/scratch/cardano-merch/branding/designs/02_staged/wyoming_bison_ranch_tee.png",
+    "optimal_garment": "250 GSM Heavyweight Boxy Tee (Obsidian Black)",
+    "target_side": "Back",
+    "canvas_size": [
+      3600,
+      4800
+    ],
+    "x_axis_alignment": 0,
+    "y_axis_drop": 4,
+    "scaling_percentage": 100,
+    "visual_weight_adjustment": "Centered upper-middle third back graphic paired with minimal left-chest front mark."
+  },
+  "creative_brief": {
+    "visualStyle": "Bold Vector Geometry",
+    "loreAnchor": "Wyoming Heritage & Sovereign Frontier",
+    "storyHook": "Built to weather every cycle without flinching.",
+    "socialHeadline": "Built to weather every cycle. Wyoming Bison Heavyweight Tee."
+  },
+  "wearability_audit": {
+    "wearability_passed": true
+  },
+  "social_distribution": {
+    "x_post": "Built to weather every cycle without flinching. Wyoming Bison 250 GSM Heavyweight Tee."
+  }
+}

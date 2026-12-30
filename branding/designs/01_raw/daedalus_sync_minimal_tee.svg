@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 4800" width="3600" height="4800">
+      <circle cx="1800" cy="1820" r="960" fill="none" stroke="#27272A" stroke-width="48"/>
+      <path d="M 1800 860 A 960 960 0 1 1 1680 868" fill="none" stroke="#F4F4F6" stroke-width="48" stroke-linecap="butt"/>
+      <circle cx="1680" cy="868" r="44" fill="#B03A2E"/>
+      <circle cx="1800" cy="1820" r="140" fill="none" stroke="#0033AD" stroke-width="28"/>
+      <text x="1800" y="1875" text-anchor="middle" font-family="Consolas, monospace" font-size="140" font-weight="700" fill="#F4F4F6">99.87%</text>
+      <line x1="840" y1="3220" x2="2760" y2="3220" stroke="#3F3F46" stroke-width="10"/>
+      <text x="840" y="3460" font-family="Arial, Helvetica, sans-serif" font-size="140" font-weight="800" letter-spacing="18" fill="#F4F4F6">DAEDALUS</text>
+      <text x="2760" y="3460" text-anchor="end" font-family="Consolas, monospace" font-size="72" font-weight="700" letter-spacing="8" fill="#A1A1AA">FULL NODE</text>
+    </svg>

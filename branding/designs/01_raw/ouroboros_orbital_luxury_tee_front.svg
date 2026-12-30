@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
+  <!-- Left-chest 4x4 inch print (1200x1200 @ 300 DPI) for Obsidian 250 GSM Tee -->
+  <circle cx="300" cy="600" r="115" fill="none" stroke="#F4F4F6" stroke-width="18"/>
+  <circle cx="300" cy="600" r="46" fill="#00F0FF"/>
+  <text x="470" y="622" font-family="Consolas, monospace" font-size="78" font-weight="700" letter-spacing="8" fill="#F4F4F6">d = 0.0</text>
+</svg>

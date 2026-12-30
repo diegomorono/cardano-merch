@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 4800" width="3600" height="4800">
+      <rect x="1680" y="1060" width="240" height="1480" fill="#F4F4F6"/>
+      <rect x="1680" y="1060" width="240" height="320" fill="#0033AD"/>
+      <line x1="720" y1="1800" x2="2880" y2="1800" stroke="#00F0FF" stroke-width="18"/>
+      <text x="1800" y="3040" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="160" font-weight="800" letter-spacing="16" fill="#F4F4F6">ZERO HALT</text>
+      <text x="1800" y="3240" text-anchor="middle" font-family="Consolas, monospace" font-size="72" font-weight="700" letter-spacing="12" fill="#A1A1AA">UPTIME 100.00% · GENESIS 2017</text>
+    </svg>

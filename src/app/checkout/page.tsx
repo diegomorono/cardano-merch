@@ -211,7 +211,8 @@ function CheckoutContent() {
     };
 
     fetchShippingOptions();
-  }, [shipping.country_code, itemsDependency]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shipping.country_code, shipping.state, itemsDependency]);
 
   const handleMethodChange = (method: "Standard" | "Express") => {
     setSelectedMethod(method);
@@ -224,7 +225,7 @@ function CheckoutContent() {
   };
 
   // STEP 1: Triggered when user submits the shipping manifest.
-  // Fetches a payment intent client secret from /api/checkout.
+  // Creates a Stripe Checkout Session (Test Mode when STRIPE_SECRET_KEY=sk_test_...) and redirects.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (items.length === 0) return;
@@ -232,7 +233,7 @@ function CheckoutContent() {
     setLoading(true);
     setOrderStatus(null);
     try {
-      const res = await fetch("/api/checkout", {
+      const res = await fetch("/api/checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -242,10 +243,8 @@ function CheckoutContent() {
         }),
       });
       const data = await res.json();
-      if (res.ok && data.clientSecret) {
-        setClientSecret(data.clientSecret);
-        // Show payment modal overlay
-        setShowStripeOverlay(true);
+      if (res.ok && data.url) {
+        window.location.href = data.url;
       } else {
         setOrderStatus({ ok: false, msg: `GATEWAY ERROR: ${data.message || 'Unknown'}` });
       }

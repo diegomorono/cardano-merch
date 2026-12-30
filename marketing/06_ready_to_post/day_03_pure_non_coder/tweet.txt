@@ -1,0 +1,3 @@
+Saw someone on the Cardano forum build a simple family chore and savings token with zero coding background.
+
+That's the whole point of permissionless infrastructure: normal people actually using it.
